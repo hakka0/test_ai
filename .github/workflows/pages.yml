@@ -1,11 +1,11 @@
-name: Deploy game to GitHub Pages
+name: Deploy Bachess to GitHub Pages
 
 on:
   push:
     branches: [main]
-    paths-ignore:
-      - 'docs/**'
-      - '*.md'
+    paths:
+      - 'bachess/public/**'
+      - '.github/workflows/pages.yml'
   workflow_dispatch:
 
 permissions:
@@ -17,20 +17,24 @@ concurrency:
 
 jobs:
   build:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-          cache: npm
-      - run: npm ci
-      - run: npm test
-      - name: Build serverless game
-        run: npm run build:pages
-      - name: Record source version
+      - name: Check browser modules
         run: |
-          node -e 'require("node:fs").writeFileSync("dist-pages/source-version.json", JSON.stringify({commit: process.env.GITHUB_SHA, mode: "pages"}))'
+          test -f bachess/public/index.html
+          for module in bachess/public/js/*.js; do
+            node --check "$module"
+          done
+      - name: Prepare the Pages artifact
+        run: |
+          mkdir -p dist-pages
+          cp -a bachess/public/. dist-pages/
+          node -e 'require("node:fs").writeFileSync("dist-pages/source-version.json", JSON.stringify({commit: process.env.GITHUB_SHA, mode: "pages", app: "bachess"}) + "\n")'
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist-pages

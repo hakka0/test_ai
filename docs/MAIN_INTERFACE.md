@@ -1,4 +1,9 @@
-# GitHub Pages PC 유닛 이미지
+# 공개 GitHub Pages
+
+- `main`의 `bachess/public/index.html`을 [공개 게임 주소](https://hakka0.github.io/test_ai/)의 첫 화면으로 사용합니다. Pages의 PVP 경기는 사용자 1명과 봇 7명이 참가합니다.
+- 저장소 루트의 별빛 전술 프로젝트는 로컬 6인 UI 연습과 실제 서버 2인 경기를 지원합니다.
+
+# 별빛 전술 연습판 GitHub Pages 이미지 적용 당시 기록
 
 - Pages PC 연습판의 로비·상점·대기석·유닛 상세·전투 기록과 전장에서 Sites와 같은 도트 원본을 표시합니다. 전장은 256×256 프레임 6개를 가진 유닛 시트를 사용합니다.
 - `bachess/public/units/toon-pixel-test-20261117`에서 유닛 ID와 같은 이름의 시트와 `icons/` 초상화를 갱신하면 `main`의 Pages 빌드에 자동으로 반영됩니다. 기존 GitHub Actions 워크플로가 Pages 배포를 실행합니다.
