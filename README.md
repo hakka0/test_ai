@@ -1,3 +1,11 @@
+# 샬레 오토 배틀 GitHub Pages
+
+[공개 게임](https://hakka0.github.io/test_ai/)은 `main`의 `bachess/public`을 사이트 루트에 배포합니다. GitHub Pages의 소스는 **GitHub Actions**이며, 게임 파일이나 [배포 워크플로](.github/workflows/pages.yml)가 `main`에서 바뀌면 자동 배포합니다. 배포한 커밋은 [source-version.json](https://hakka0.github.io/test_ai/source-version.json)에 표시합니다.
+
+이 브라우저판의 PVP는 사용자 1명과 봇 7명으로 진행됩니다. [화면 안내](docs/MAIN_INTERFACE.md) · [검증 기록](docs/VALIDATION.md)
+
+---
+
 # 블루 아카이브 팬게임 테마 (v0.23.0)
 
 게임 화면을 하늘색·남색·노랑의 블루 아카이브 팬게임 분위기로 바꿨습니다. 헤더·로비·패널·전투 타이머·진행 버튼·전장 색을 갱신했고 규칙은 그대로입니다. 로비 문구와 푸터에 **비공식 팬 2차 창작** 안내를 표시합니다. 원작 로고·공식 UI 에셋은 사용하지 않았습니다. 바꾼 내용과 색 수정 방법은 [docs/BLUE_ARCHIVE_THEME.md](docs/BLUE_ARCHIVE_THEME.md)에 있습니다.
@@ -6,38 +14,27 @@
 
 ---
 
-# 기본 유닛 20종 · GitHub Pages 자동 배포 (v0.22.0)
+# 별빛 전술 기본 유닛 20종 (v0.22.0 당시 기록)
 
 별도 **블루 아카이브 20인 테스트** 시작 항목을 제거하고, 기존 18종을 새 20종으로 교체했습니다. **혼자 연습하기**와 **봇 5명과 연습**, 서버용 사람 대전이 같은 기본 유닛 목록을 사용합니다. 일반 시작은 기존처럼 **1레벨·10골드·빈 전장/대기석**이며 상점에서 유닛을 구매합니다. 캐릭터의 능력치·개별 자동 스킬·20종 그림은 기존 20인 테스트 데이터를 그대로 사용합니다.
 
 기존 18종의 정의와 SVG는 제거했습니다. 상점·봇·공유 풀은 20종 전체를 사용하고, 보상의 기존 레어도 확률(유닛 보상 1~3등급)은 유지합니다. 수호 5종·정찰 8종·비전 7종이며 조합의 기존 2/4/6 기준은 유지합니다. 이전 버전의 연습 저장은 유닛 교체 후 새 경기로 시작합니다.
 
-## 자동 갱신
-
-저장소 **Settings → Pages → Source**를 **GitHub Actions**로 설정합니다. 이후 `main` 브랜치에 소스 변경을 **커밋·푸시**하면 `.github/workflows/pages.yml`이 테스트 → Pages 빌드 → 배포를 실행합니다. 로컬 파일 저장만으로는 배포되지 않습니다. GitHub의 `github-pages` 환경에 배포 브랜치 보호 규칙이 있다면 **Settings → Environments → github-pages → Deployment branches and tags**에서 `main`을 허용해야 합니다. 기존 허용 브랜치와 다른 보호 규칙은 유지합니다. 문서만 바뀐 푸시는 게임 빌드에서 제외합니다. 배포 결과는 저장소 Actions에서 확인합니다.
-
-Pages 주소는 `https://hakka0.github.io/test_ai/`입니다. 배포된 소스 커밋은 `source-version.json`으로 확인합니다. 기존 **Deploy from a branch / gh-pages** 설정을 사용하는 동안에는 `npm run publish:pages`로 수동 갱신할 수 있습니다. 아래 v0.21.2 설명의 브랜치 활성화 방법은 이 수동 방식에 해당합니다.
-
 검증용 전체 배치를 보려면 경기 안의 **정보 → 개발 디버깅 → 기본 20종 배치 확인**을 사용합니다. 일반 시작 메뉴와 별개인 개발 프리셋입니다. 개발·검증 명령은 `npm test`, `npm run test:network`, `npm run build:pages`, `CHROME_PATH=/usr/bin/chromium npm run test:pages:browser`입니다.
 
 ---
 
-# GitHub Pages 1인 연습 (v0.21.2)
+# 별빛 전술 브라우저 연습판 (v0.21.2 당시 기록)
 
 휴대폰 브라우저에서 별도 게임 서버 없이 **혼자 연습하기**, **봇 5명과 연습**, **블루 아카이브 20인 테스트**를 플레이할 수 있습니다. Pages 버전에는 친구 방 만들기·참가와 공유 방 코드가 표시되지 않습니다. 기존 Node.js 서버용 실행은 유지합니다.
 
 게임 규칙·상점·전투·보상은 서버와 같은 공통 엔진을 사용합니다. 새로고침하면 같은 탭의 경기를 이어가며, 앱 전환 중에는 진행을 멈춥니다. 로비로 나가면 저장한 경기가 지워집니다. 저장은 현재 탭의 브라우저 저장소를 사용하며 브라우저 데이터 삭제·저장 공간 제한 시 유지되지 않을 수 있습니다. 처음 페이지와 이미지를 읽는 데는 인터넷 연결이 필요합니다.
 
-## Pages 활성화
-
-배포용 파일은 `gh-pages` 브랜치에 저장합니다. 저장소 **Settings → Pages → Build and deployment**에서 **Source: Deploy from a branch**, **Branch: gh-pages**, **Folder: / (root)**를 선택하고 저장합니다. GitHub의 배포 완료 후 저장소 Pages 주소로 접속합니다. 이 저장소의 기본 주소는 `https://hakka0.github.io/test_ai/`입니다. Pages 사용 가능 여부는 저장소 공개 범위와 GitHub 요금제에 따릅니다.
-
-## 개발·배포
+## 별빛 전술 로컬 개발
 
 - `npm ci` 후 `npm run build:pages`: `/test_ai/` 경로용 로컬 연습판을 `dist-pages/`에 생성합니다. 다른 저장소/도메인 경로는 빌드할 때 `PAGES_BASE_PATH`로 지정합니다.
 - `CHROME_PATH=/usr/bin/chromium npm run test:pages:browser`: 게임 백엔드 없이 정적 파일만 제공하여 PC·모바일을 검증합니다. 다른 환경에서는 `CHROME_PATH`를 해당 Chromium 경로로 지정하거나 `npm run setup:browser`를 먼저 실행합니다.
-- 소스 변경을 커밋·푸시한 다음 `npm run publish:pages`: Pages 빌드를 생성하고 `gh-pages`를 일반 push로 갱신합니다. 기존 배포 브랜치가 있으면 그 커밋 위에 추가하며 강제 push를 사용하지 않습니다. `source-version.json`에 배포 소스 커밋을 기록합니다. 이 명령은 Pages 설정 자체를 활성화하지 않습니다.
-- `npm run build`, `npm start`, `npm run dev`: 기존 서버용 실행입니다. Pages 산출물과 서버용 산출물은 별도 디렉터리에 보관합니다.
+- `npm run build`, `npm start`, `npm run dev`: 기존 서버용 실행입니다. 로컬 연습판과 서버용 산출물은 별도 디렉터리에 생성됩니다.
 
 검증 범위는 [VALIDATION.md](docs/VALIDATION.md)와 [SCREEN_QA.md](docs/SCREEN_QA.md)를 참고하세요.
 

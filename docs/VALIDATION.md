@@ -1,4 +1,9 @@
-# GitHub Pages PC 유닛 이미지 검증
+# GitHub Pages 샬레 오토 배틀 배포 검증
+
+- 워크플로 구문과 게임 JavaScript 모듈의 문법을 확인했습니다. Pages 산출물의 게임 파일과 `bachess/public`이 바이트 단위로 일치합니다. `source-version.json`에 배포한 커밋을 기록합니다.
+- 도트 원본 PNG 42개와 방향 프레임 120개를 검증했습니다. 브라우저에서 `/test_ai/` 경로로 접속해 PC 1400×1000·1024×768에서 게임을 진행했습니다. [화면 QA](SCREEN_QA.md)
+
+# 별빛 전술 연습판 GitHub Pages 이미지 적용 당시 기록 검증
 
 - Pages 빌드가 원본과 바이트 단위로 일치하는 PNG 42개를 내용 해시가 붙은 경로로 내보내는 것을 확인했습니다.
 - `npm test`와 `npm run build:pages`를 통과했습니다. Chromium에서 실제 Pages 경로로 상점의 256px 초상화와 20종 방향 시트 요청, 유닛 배치·전투·저장 복원을 확인했습니다. [화면 QA](SCREEN_QA.md)
