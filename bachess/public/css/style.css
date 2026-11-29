@@ -708,12 +708,58 @@ kbd { font: 700 10px/1 'Noto Sans KR', sans-serif; background: rgba(20, 40, 80, 
   .hd-syn b { color: var(--navy); font-weight: 800; }
   .hist-detail .dps-list { max-height: 290px; }
 
-  /* ---------- PC 패널 배치 재구성 (좌측 시너지·장비 공유 창 / 우측 상단 실시간 순위 / 이번 상대 제거) ---------- */
+  /* ---------- PC 패널 배치 재구성 (좌측 시너지·장비 공유 창 / 우측 전체 8인 순위 / 대형 학생 상세 팝업) ---------- */
   .enemybox, .invbox { display: none; }
   #rightPanel #lbPanel {
-    position: static; left: auto; top: auto; width: 100%; height: 192px;
-    flex: none; padding: 0 4px 6px 0; animation: none;
+    position: static; left: auto; top: auto; width: 100%; height: 100%;
+    flex: 1; min-height: 0; padding: 0 4px 6px 0; animation: none;
   }
+  #rightPanel #lbList { gap: 3px; padding: 0 4px 0 8px; }
+  #rightPanel #lbList li { height: 49px; padding: 4px 8px 4px 6px; row-gap: 2px; }
+  #rightPanel #unitBox {
+    position: absolute; inset: 0; z-index: 12; width: 100%; height: 100%;
+    padding: 0 10px 10px; background: #f6faff;
+    border: 2px solid #fff;
+    box-shadow: 0 8px 24px rgba(15, 38, 78, .32), 0 0 0 2px rgba(46, 183, 255, .45);
+    animation: moFade var(--mo-fast) ease-out;
+  }
+  #rightPanel #unitBox .ph { margin: -2px -10px 8px -10px; padding: 0 8px 0 0; gap: 6px; }
+  #rightPanel #unitBox .ph em { margin-left: auto; }
+  .unit-close {
+    width: 24px; height: 24px; border: 0; border-radius: 6px;
+    background: rgba(27, 53, 96, .12); color: var(--navy);
+    font-size: 13px; font-weight: 900; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center; flex: none; padding: 0;
+  }
+  .unit-close:hover { background: rgba(27, 53, 96, .22); }
+  .unit-close:focus-visible { outline: 3px solid var(--cyan); outline-offset: 2px; }
+  #rightPanel #unitBox .ucard { gap: 10px; margin-bottom: 8px; align-items: center; }
+  #rightPanel #unitBox .ucard img.pt { width: 66px; height: 66px; border-radius: 12px; }
+  #rightPanel #unitBox .ucard .nm { font-size: 19px; }
+  #rightPanel #unitBox .ucard .st { font-size: 14px; }
+  #rightPanel #unitBox .ucard .wpmeta { margin-top: 3px; font-size: 12px; font-weight: 800; color: var(--ink2); }
+  #rightPanel #unitBox .statgrid { grid-template-columns: 1fr 1fr; gap: 4px 6px; font-size: 12.5px; margin: 0 0 8px; }
+  #rightPanel #unitBox .statgrid span { padding: 4px 8px; border-radius: 6px; line-height: 1.25; }
+  #rightPanel #unitBox .skcard {
+    flex: 1; min-height: 0; margin-top: 0; padding: 7px 9px;
+    display: flex; flex-direction: column; gap: 4px; overflow-y: auto; scrollbar-width: thin;
+  }
+  #rightPanel #unitBox .skhead { margin-bottom: 0; }
+  #rightPanel #unitBox .skdesc {
+    display: block; -webkit-line-clamp: unset; overflow: visible;
+    font-size: 12.5px; line-height: 1.45; word-break: keep-all;
+  }
+  #rightPanel #unitBox .eqblock { flex: none; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); }
+  #rightPanel #unitBox .eqblock-head {
+    display: flex; justify-content: space-between; align-items: baseline;
+    margin-bottom: 6px; font-size: 12px; font-weight: 800; color: var(--navy);
+  }
+  #rightPanel #unitBox .eqblock-head small { font-size: 12px; font-weight: 700; color: var(--ink2); }
+  #rightPanel #unitBox .eqrow { margin-top: 0; padding-top: 0; gap: 8px; justify-content: flex-start; }
+  #rightPanel #unitBox .eqslot { width: 46px; height: 46px; border-radius: 9px; }
+  #rightPanel #unitBox .eqslot.has { box-shadow: 0 2px 0 #c3d3e8; }
+  #rightPanel #unitBox .sellrow { flex: none; margin-top: 8px; }
+  #rightPanel #unitBox .sellrow .btn { width: 100%; height: 38px; font-size: 14px; }
   #synPanel { top: 64px; height: 454px; padding: 0 8px 8px 0; overflow: hidden; }
   #synPanel .ph { margin-bottom: 5px; }
   #synPanel .ph em#invcount {

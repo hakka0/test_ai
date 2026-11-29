@@ -184,6 +184,7 @@ window.addEventListener('keydown', (e) => {
   if (k === 'Escape') {
     if (U.modalOpen()) U.closeModal();
     else if (PC_MODE && UI.scoutId != null) { U.setScout(null); sfx('click'); }
+    else if (PC_MODE && UI.sel != null) { U.select(null); sfx('click'); }
     return;
   }
   if (!$('#title').classList.contains('hidden')) {

@@ -653,22 +653,36 @@ function renderRight() {
   const box = $('#unitBox');
   const s = selectedUnit();
   if (!s) {
+    if (PC_MODE) {
+      box.classList.add('hidden');
+      box.innerHTML = '';
+      return;
+    }
     box.innerHTML = `<div class="ph"><span>학생 정보</span></div><div class="empty">학생을 클릭하면<br>상세 정보가 표시됩니다.<br><small>마우스를 올리면 스킬 툴팁이 나타나요</small></div>`;
     return;
   }
+  if (PC_MODE) box.classList.remove('hidden');
   const { u, loc } = s;
   const d = S.defOf(u);
   let battler = null;
   if (loc.where === 'board' && UI.renderer) battler = UI.renderer.units.find((x) => x.uid === u.uid && x.team === 0);
   const st = statsFor(d, u.star, u.items, battler);
-  const eq = [0, 1, 2].map((i) => u.items[i] ? `<div class="eqslot has" data-eq="${u.uid}:${i}" data-tip="eq|${u.uid}:${i}"><img src="${itemURL(u.items[i], 36)}" alt=""></div>` : `<div class="eqslot" data-eqdrop="${u.uid}"></div>`).join('');
+  const eq = [0, 1, 2].map((i) => u.items[i] ? `<div class="eqslot has" data-eq="${u.uid}:${i}" data-tip="eq|${u.uid}:${i}"><img src="${itemURL(u.items[i], PC_MODE ? 46 : 36)}" alt=""></div>` : `<div class="eqslot" data-eqdrop="${u.uid}"></div>`).join('');
+  if (PC_MODE) {
+    const canSell = !(loc.where === 'board' && G.phase !== 'prep');
+    box.innerHTML = `<div class="ph"><span>학생 정보</span><em>${loc.where === 'board' ? '출전 중' : '벤치'}</em><button type="button" class="unit-close" id="btnUnitClose" aria-label="학생 정보 닫기" title="닫기 (Esc)">✕</button></div>
+      <div class="ucard"><img class="pt" src="${portraitURL(d, 96)}" style="--cc:${COST_COLORS[d.cost - 1]}" alt=""><div><div class="nm">${d.name}</div><div class="st">${stars(u.star)}</div><div class="chips">${schoolChip(d.school)}${roleChip(d.role)}</div><div class="wpmeta">${WEAPONS[d.weapon].name} · ${d.cost}코스트</div></div></div>
+      <div class="statgrid"><span>체력<b>${Math.round(st.maxHp)}</b></span><span>공격<b>${Math.round(st.atk)}</b></span><span>공속<b>${st.as.toFixed(2)}</b></span><span>방어<b>${pct(st.def)}</b></span><span>사거리<b>${st.range}칸</b></span><span>치명<b>${pct(st.crit)}</b></span></div>
+      <div class="skline skcard" data-tip="skill|${d.key}:${u.star}" tabindex="0"><div class="skhead"><b class="t">${d.skill.name}</b><span class="skmeta">액티브 · ${st.mana0}/${st.manaMax}</span></div><div class="skdesc">${skillDesc(d, u.star).replace(/<\/?b>/g, '')}</div></div>
+      <div class="eqblock"><div class="eqblock-head"><span>장착 장비 (${u.items.length}/3)</span><small>클릭해 해제</small></div><div class="eqrow">${eq}</div></div>
+      <div class="sellrow"><button class="btn white ${canSell ? '' : 'off'}" id="btnSell" data-tip="btn-sell"><span>${canSell ? `판매 +${S.sellPrice(u)}` : '전투 중 판매 불가'}</span>${canSell ? '<kbd>E</kbd>' : ''}</button></div>`;
+    return;
+  }
   box.innerHTML = `<div class="ph"><span>학생 정보</span><em>${loc.where === 'board' ? '출전 중' : '벤치'}</em></div>
     <div class="ucard"><img class="pt" src="${portraitURL(d, 64)}" style="--cc:${COST_COLORS[d.cost - 1]}" alt=""><div><div class="nm">${d.name}</div><div class="st">${stars(u.star)}</div><div class="chips">${schoolChip(d.school)}${roleChip(d.role)}</div></div></div>
     <div class="statgrid"><span>체력<b>${Math.round(st.maxHp)}</b></span><span>공격<b>${Math.round(st.atk)}</b></span><span>공속<b>${st.as.toFixed(2)}</b></span><span>방어<b>${pct(st.def)}</b></span><span>사거리<b>${st.range}칸</b></span><span>치명<b>${pct(st.crit)}</b></span></div>
-    ${PC_MODE
-      ? `<div class="skline skcard" data-tip="skill|${d.key}:${u.star}" tabindex="0"><div class="skhead"><b class="t">${d.skill.name}</b><span class="skmeta">액티브 · ${st.mana0}/${st.manaMax}</span></div><div class="skdesc">${skillDesc(d, u.star).replace(/<\/?b>/g, '')}</div></div>`
-      : `<div class="skline"><b class="t">${d.skill.name}</b> ${skillDesc(d, u.star).replace(/<\/?b>/g, '')}</div>`}
-    <div class="eqrow">${eq}<button class="btn white ${loc.where === 'board' && G.phase !== 'prep' ? 'off' : ''}" id="btnSell" data-tip="btn-sell"><span>${loc.where === 'board' && G.phase !== 'prep' ? (PC_MODE ? '판매 불가' : '전투 중 판매 불가') : `판매 +${S.sellPrice(u)}`}</span></button></div>`;
+    <div class="skline"><b class="t">${d.skill.name}</b> ${skillDesc(d, u.star).replace(/<\/?b>/g, '')}</div>
+    <div class="eqrow">${eq}<button class="btn white ${loc.where === 'board' && G.phase !== 'prep' ? 'off' : ''}" id="btnSell" data-tip="btn-sell"><span>${loc.where === 'board' && G.phase !== 'prep' ? '전투 중 판매 불가' : `판매 +${S.sellPrice(u)}`}</span></button></div>`;
 }
 
 function renderCtrl() {
@@ -908,7 +922,7 @@ export function openHistory() {
 export function openHelp() {
   if (modalOpen()) { closeModal(); return; }
   openModal('게임 방법', `
-    <h3>목표</h3><p>8인 PVP입니다(현재는 봇 7명). 체력 30에서 시작해 전투에서 지면 체력이 깎이고, 0이 되면 탈락합니다. 마지막까지 살아남아 <b>1위</b>를 노리세요. ${PC_MODE ? '우측 상단' : '좌측'} <b>실시간 순위표</b>는 남은 체력 기준입니다.</p>
+    <h3>목표</h3><p>8인 PVP입니다(현재는 봇 7명). 체력 30에서 시작해 전투에서 지면 체력이 깎이고, 0이 되면 탈락합니다. 마지막까지 살아남아 <b>1위</b>를 노리세요. ${PC_MODE ? '우측 <b>실시간 순위표</b>에서 8명 전원을 한눈에 볼 수 있고, 학생을 클릭하면 우측에 상세 정보 창이 열립니다(✕ 또는 Esc로 닫기).' : '좌측 <b>실시간 순위표</b>는 남은 체력 기준입니다.'}</p>
     <h3>진행</h3><ul><li><b>준비 단계</b>: 제한 시간(30초, 첫 라운드 45초) 안에 학생을 구매·배치합니다.
     ${PC_MODE ? '봇은 이미 준비되어 있어 <b>준비 완료</b>를 누르면 바로 매칭이 시작됩니다. 전투 시작 시 남은 출전 자리는 대기석 왼쪽부터 채웁니다.' : '<b>준비 완료</b>를 누르고 모든 플레이어가 준비하면 즉시 다음으로 넘어갑니다.'} 시간이 끝나도 자동으로 넘어갑니다.</li>
     <li><b>매칭</b>: 약 5초간 상대를 찾고 VS 화면이 표시됩니다. 상대의 편성이 공개됩니다.</li>
@@ -1092,6 +1106,8 @@ function updateDrag(e) {
       if (loc.where === 'bench') document.querySelector(`[data-bslot="${loc.idx}"]`)?.classList.add('drop');
       else { const u = S.getUnit(loc); r.selectedUid = u.uid; }
     } else r.selectedUid = UI.sel;
+    const eqd = slotFromPoint(e)?.closest('[data-eqdrop]');
+    if (eqd) eqd.classList.add('drop');
     const isl = slotFromPoint(e)?.closest('[data-inv]');
     if (isl && +isl.dataset.inv !== drag.src.idx) isl.classList.add('drop');
   }
@@ -1355,7 +1371,10 @@ export function initUI(renderer, hooks) {
     $('#btnPause').onclick = () => hooks.togglePause();
   }
   $('#btnStart').onclick = () => hooks.primary();
-  stage.addEventListener('click', (e) => { if (e.target.closest('#btnSell')) { sellSelected(); hideTip(); } });
+  stage.addEventListener('click', (e) => {
+    if (e.target.closest('#btnSell')) { sellSelected(); hideTip(); }
+    else if (PC_MODE && e.target.closest('#btnUnitClose')) { select(null); sfx('click'); hideTip(); }
+  });
   $('#modal').addEventListener('pointerdown', (e) => { if (e.target.id === 'modal') closeModal(); });
 
   S.on((type, data) => {
