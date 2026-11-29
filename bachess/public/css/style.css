@@ -84,6 +84,7 @@ kbd { font: 700 10px/1 'Noto Sans KR', sans-serif; background: rgba(20, 40, 80, 
 /* ---------- 시너지 패널 ---------- */
 #synPanel { position: absolute; left: 12px; top: 64px; width: 216px; height: 454px; padding: 0 8px 8px 0; transition: width .2s, background .2s; display: flex; flex-direction: column; }
 #synPanel .ph { flex: none; }
+#synView { display: contents; }
 #synList { list-style: none; margin: 0; padding: 0 0 0 8px; display: flex; flex-direction: column; gap: 5px; flex: 1; overflow: hidden; }
 #synList li { position: relative; height: 40px; display: flex; align-items: center; gap: 8px; padding: 0 10px 0 6px; cursor: default; isolation: isolate; color: var(--ink); font-weight: 700; font-size: 14px; }
 #synList li::before { content: ''; position: absolute; inset: 0; z-index: -1; transform: skewX(-10deg); background: #fff; border-radius: 6px; box-shadow: 0 2px 0 #c3d1e4; }
@@ -707,13 +708,74 @@ kbd { font: 700 10px/1 'Noto Sans KR', sans-serif; background: rgba(20, 40, 80, 
   .hd-syn b { color: var(--navy); font-weight: 800; }
   .hist-detail .dps-list { max-height: 290px; }
 
+  /* ---------- PC 패널 배치 재구성 (좌측 시너지·장비 공유 창 / 우측 상단 실시간 순위 / 이번 상대 제거) ---------- */
+  .enemybox, .invbox { display: none; }
+  #rightPanel #lbPanel {
+    position: static; left: auto; top: auto; width: 100%; height: 192px;
+    flex: none; padding: 0 4px 6px 0; animation: none;
+  }
+  #synPanel { top: 64px; height: 454px; padding: 0 8px 8px 0; overflow: hidden; }
+  #synPanel .ph { margin-bottom: 5px; }
+  #synPanel .ph em#invcount {
+    margin: 0 6px 0 auto; padding: 0 8px; height: 20px; line-height: 20px;
+    background: rgba(27,53,96,.1); border-radius: 9px; font-size: 12px; font-weight: 900;
+    font-style: normal; color: var(--ink); flex: none; font-variant-numeric: tabular-nums;
+  }
+  .left-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; flex: none; margin: 0 0 6px 8px; }
+  .ltab {
+    position: relative; height: 38px; border: 0; background: none; color: var(--ink);
+    font-size: 13px; font-weight: 800; cursor: pointer; isolation: isolate;
+    display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+    padding: 0 6px; white-space: nowrap; transition: transform var(--mo-fast) var(--mo-ease);
+  }
+  .ltab::before {
+    content: ''; position: absolute; inset: 0; z-index: -1; transform: skewX(-8deg);
+    border-radius: 7px; background: linear-gradient(#ffffff, #e6eff9);
+    box-shadow: 0 2px 0 #b8c8de; transition: filter var(--mo-fast), background var(--mo-fast);
+  }
+  .ltab:hover::before { filter: brightness(1.04); }
+  .ltab:active { transform: translateY(1px); }
+  .ltab.active { color: var(--yellow); font-style: italic; }
+  .ltab.active::before { background: linear-gradient(90deg, var(--navy), var(--navy2)); box-shadow: 0 2px 0 #0e2040; }
+  .ltab b {
+    font-style: normal; font-size: 12px; font-weight: 900; padding: 1px 5px;
+    border-radius: 8px; background: rgba(27,53,96,.12); color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+  .ltab.active b { background: rgba(255,213,61,.22); color: #fff3b0; }
+  .ltab:not(.active) b.has-items { background: var(--blue); color: #fff; }
+  .ltab:focus-visible { outline: 3px solid var(--cyan); outline-offset: 2px; border-radius: 7px; }
+  #synView { display: flex; flex-direction: column; flex: 1; min-height: 0; overflow: hidden; }
+  #invView { display: flex; flex-direction: column; flex: 1; min-height: 0; padding: 0 0 0 8px; gap: 6px; }
+  #invView #invGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; flex: none; }
+  #invView .islot {
+    height: 54px; display: flex; align-items: center; gap: 5px; padding: 4px 6px;
+    border-radius: 8px; background: rgba(200,214,232,.48); border: 2px dashed #b4c5dc; overflow: hidden;
+  }
+  #invView .islot.has {
+    background: linear-gradient(#ffffff, #eef5fc); border: 2px solid #c3d3e8;
+    box-shadow: 0 2px 0 #bfd0e6; cursor: grab;
+  }
+  #invView .islot.has:hover { border-color: var(--cyan); }
+  #invView .islot img { position: static; width: 32px; height: 32px; flex: none; object-fit: contain; pointer-events: none; }
+  #invView .islot .iname {
+    flex: 1; min-width: 0; font-size: 12px; font-weight: 800; line-height: 1.2; color: var(--navy);
+    word-break: keep-all; overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+    pointer-events: none;
+  }
+  #invView .islot:focus-visible { outline: 3px solid var(--cyan); outline-offset: 1px; }
+  .inv-foot { margin-top: auto; display: flex; flex-direction: column; gap: 5px; }
+  .inv-hint { margin: 0; font-size: 12px; font-weight: 700; line-height: 1.3; color: var(--ink2); text-align: center; word-break: keep-all; }
+  .inv-recipe-btn { width: 100%; height: 34px; font-size: 12.5px; }
+  .syn-collapsed #leftPanelTabs, .syn-collapsed #invView, .syn-collapsed #synPanel .ph em#invcount { display: none; }
+
   /* 게임 내 모션 축소 설정 */
   body.reduced-motion { --mo-dist: 0px; --mo-lift: 0px; --mo-dur: 160ms; }
   body.reduced-motion .tcontent > *,
   body.reduced-motion #stage:has(#title.hidden) :is(#topbar, #lbPanel, #synPanel, #boardWrap, #rightPanel, #ctrl, #benchRow, #shopRow, #cta) { animation-delay: 0s; animation-name: moFade; }
   body.reduced-motion :is(#banner.show, #resultPanel, .win, .endwin, .toast, #matchOv, #matchOv .vs) { animation-name: moFade; animation-duration: var(--mo-fast); }
   body.reduced-motion :is(#matchOv .spin::before, .roundtag em.timer.warn, #hudFeverCountdown.soon, #lbList li.hit::before, #lbList .hp-delta) { animation: none; }
-  body.reduced-motion :is(.scard, .btn::before, .tbtn::before, .xpbar i, #lbList .hpb i, #synPanel, .intbar i, #hudFeverCountdown .fvbar i, .dps-bar i) { transition: none; }
+  body.reduced-motion :is(.scard, .btn::before, .tbtn::before, .ltab, .ltab::before, .xpbar i, #lbList .hpb i, #synPanel, .intbar i, #hudFeverCountdown .fvbar i, .dps-bar i) { transition: none; }
 }
 
 /* ---------- 모션 축소: 이동·확대·회전·반복 제거, 짧은 페이드만 유지 ---------- */

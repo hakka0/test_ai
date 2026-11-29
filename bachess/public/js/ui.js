@@ -14,7 +14,7 @@ const $ = (s) => document.querySelector(s);
 const G = S.G;
 export const UI = {
   renderer: null, sel: null, scoutId: null, speed: 1, paused: false, quality: 'high',
-  volS: 0.8, volM: 0.5, scale: 1, synCollapsed: false,
+  volS: 0.8, volM: 0.5, scale: 1, synCollapsed: false, leftTab: 'syn',
   shake: true, tipDelay: 0, reducedMotion: false, colorblind: false, hooks: {},
 };
 
@@ -124,7 +124,9 @@ const FIXED_TIPS = {
   hp: `<h4>체력</h4>0이 되면 게임 오버입니다. 전투에서 패배하면 <b>2 + 생존한 적 수</b> 이상의 피해를 받습니다.`,
   gold: `<h4>크레딧</h4>보유 크레딧 10당 이자 +1 (최대 +5). 연승/연패 보너스와 승리 보너스가 추가로 지급됩니다.`,
   kills: `<h4>청휘석 (처치 점수)</h4>쓰러뜨린 적의 누적 수입니다. 최종 점수에 반영됩니다.`,
-  'btn-syn': `<h4>시너지 패널 접기/펼치기</h4>단축키 <b>S</b>`,
+  'btn-syn': PC_MODE ? `<h4>좌측 패널 접기/펼치기</h4>시너지·장비 보관함 창을 접거나 펼칩니다. 단축키 <b>S</b>` : `<h4>시너지 패널 접기/펼치기</h4>단축키 <b>S</b>`,
+  'tab-syn': `<h4>시너지 화면</h4>출전 중인 학원·역할 시너지를 확인합니다. 단축키 <b>I</b>로 전환`,
+  'tab-inv': `<h4>장비 보관함 화면</h4>보유 중인 장비를 확인하고 학생에게 드래그해 장착합니다. 단축키 <b>I</b>로 전환`,
   'btn-history': `<h4>전투 기록</h4>지난 라운드별 승패·시너지·유닛 기여도를 확인합니다. 단축키 <b>B</b>`,
   'btn-recipe': `<h4>장비 조합표</h4>모든 장비 조합을 한눈에 봅니다. 단축키 <b>R</b>`,
   'btn-help': `<h4>도움말</h4>게임 방법과 단축키. 단축키 <b>H</b>`,
@@ -205,8 +207,10 @@ function showTip(html, x, y) {
   const w = tip.offsetWidth, h = tip.offsetHeight;
   if (synergy) {
     const panel = $('#synPanel');
-    tip.style.left = `${panel.offsetLeft}px`;
-    tip.style.top = `${Math.max(TIP_MARGIN, panel.offsetTop - h - 8)}px`;
+    const left = panel.offsetLeft + panel.offsetWidth + 8;
+    const top = Math.min(STAGE_H - h - TIP_MARGIN, Math.max(TIP_MARGIN, y - 24));
+    tip.style.left = `${left}px`;
+    tip.style.top = `${top}px`;
     return;
   }
   const maxX = STAGE_W - 8, maxY = STAGE_H - TIP_MARGIN;
@@ -594,10 +598,18 @@ function renderInv() {
   const slots = [];
   for (let i = 0; i < 10; i++) {
     const k = G.inv[i];
-    slots.push(k ? `<div class="islot has" data-inv="${i}" data-tip="inv|${i}"><img src="${itemURL(k, 40)}" alt=""></div>` : `<div class="islot"></div>`);
+    if (k) {
+      const label = PC_MODE ? `<span class="iname">${ITEMS[k].name}</span>` : '';
+      const kb = PC_MODE ? ` tabindex="0" aria-label="${ITEMS[k].name}"` : '';
+      slots.push(`<div class="islot has" data-inv="${i}" data-tip="inv|${i}"${kb}><img src="${itemURL(k, 40)}" alt="">${label}</div>`);
+    } else {
+      slots.push(`<div class="islot"></div>`);
+    }
   }
   $('#invGrid').innerHTML = slots.join('');
-  $('#invcount').textContent = `${G.inv.length}/10`;
+  const cnt = $('#invcount');
+  if (cnt) cnt.textContent = `${G.inv.length}/10`;
+  if (PC_MODE) updateLeftPanelHeader();
 }
 
 function oppUnitsHTML(p, n = 5) {
@@ -606,6 +618,7 @@ function oppUnitsHTML(p, n = 5) {
 }
 function renderEnemy() {
   const box = $('#enemyList');
+  if (PC_MODE || !box) return;
   if (G.mode === 'pvp') {
     box.classList.add('pvp');
     const ph = document.querySelector('.enemybox .ph');
@@ -895,7 +908,7 @@ export function openHistory() {
 export function openHelp() {
   if (modalOpen()) { closeModal(); return; }
   openModal('게임 방법', `
-    <h3>목표</h3><p>8인 PVP입니다(현재는 봇 7명). 체력 30에서 시작해 전투에서 지면 체력이 깎이고, 0이 되면 탈락합니다. 마지막까지 살아남아 <b>1위</b>를 노리세요. 좌측 <b>실시간 순위표</b>는 남은 체력 기준입니다.</p>
+    <h3>목표</h3><p>8인 PVP입니다(현재는 봇 7명). 체력 30에서 시작해 전투에서 지면 체력이 깎이고, 0이 되면 탈락합니다. 마지막까지 살아남아 <b>1위</b>를 노리세요. ${PC_MODE ? '우측 상단' : '좌측'} <b>실시간 순위표</b>는 남은 체력 기준입니다.</p>
     <h3>진행</h3><ul><li><b>준비 단계</b>: 제한 시간(30초, 첫 라운드 45초) 안에 학생을 구매·배치합니다.
     ${PC_MODE ? '봇은 이미 준비되어 있어 <b>준비 완료</b>를 누르면 바로 매칭이 시작됩니다. 전투 시작 시 남은 출전 자리는 대기석 왼쪽부터 채웁니다.' : '<b>준비 완료</b>를 누르고 모든 플레이어가 준비하면 즉시 다음으로 넘어갑니다.'} 시간이 끝나도 자동으로 넘어갑니다.</li>
     <li><b>매칭</b>: 약 5초간 상대를 찾고 VS 화면이 표시됩니다. 상대의 편성이 공개됩니다.</li>
@@ -903,8 +916,8 @@ export function openHelp() {
     ${PC_MODE ? '<li><b>피버타임</b>은 전투 시간이 20초를 넘으면 시작됩니다. 양쪽의 기본 공격과 스킬 피해는 1.5배, 회복과 배리어는 0.5배가 됩니다.</li>' : ''}
     <li>같은 학생 <b>3명 = ★ 합성</b> (최대 ★3). 크레딧 10당 이자 +1 (최대 5).</li></ul>
     <h3>역할</h3><ul><li><b>탱커</b>: 샷건(사거리 1칸)·기관단총 등 전열. 높은 체력/방어로 피해를 받아냅니다.</li><li><b>딜러</b>: 돌격소총·기관총·저격총으로 화력 담당.</li><li><b>서포터</b>: 회복, 배리어, 버프. 뒷줄에 배치하세요.</li></ul>
-    <h3>장비 · 시너지</h3><p>보관함의 장비를 학생에게 드래그하세요. 기본 장비 2개는 자동 조합됩니다(조합표 <b>R</b>). 학원·역할 시너지는 서로 다른 학생 수로 단계가 오릅니다(<b>S</b>로 패널 접기).${PC_MODE ? ' 상점 카드는 클릭 또는 대기석으로 드래그해 구매할 수 있습니다.' : ''}</p>
-    <h3>단축키</h3><div class="keys"><span><kbd>Space</kbd>준비 완료/확인</span><span><kbd>D</kbd>리롤</span><span><kbd>F</kbd>경험치</span><span><kbd>L</kbd>상점 잠금</span><span><kbd>1-5</kbd>상점 구매</span><span><kbd>E</kbd>선택 판매</span>${PC_MODE ? '<span><kbd>B</kbd>전투 기록</span><span><kbd>Tab</kbd>카드·대기석 이동</span>' : '<span><kbd>A</kbd>자동 배치</span><span><kbd>Q</kbd>배속</span><span><kbd>P</kbd>일시정지</span>'}<span><kbd>S</kbd>시너지 토글</span><span><kbd>R</kbd>조합표</span><span><kbd>H</kbd>도움말</span><span><kbd>M</kbd>음소거</span><span><kbd>Esc</kbd>닫기/정찰 종료</span></div>
+    <h3>장비 · 시너지</h3><p>${PC_MODE ? '좌측 패널의 전환 버튼(단축키 <b>I</b>)으로 <b>시너지</b>와 <b>장비 보관함</b>을 오갈 수 있습니다. ' : ''}보관함의 장비를 학생에게 드래그하세요. 기본 장비 2개는 자동 조합됩니다(조합표 <b>R</b>). 학원·역할 시너지는 서로 다른 학생 수로 단계가 오릅니다(<b>S</b>로 패널 접기).${PC_MODE ? ' 상점 카드는 클릭 또는 대기석으로 드래그해 구매할 수 있습니다.' : ''}</p>
+    <h3>단축키</h3><div class="keys"><span><kbd>Space</kbd>준비 완료/확인</span><span><kbd>D</kbd>리롤</span><span><kbd>F</kbd>경험치</span><span><kbd>L</kbd>상점 잠금</span><span><kbd>1-5</kbd>상점 구매</span><span><kbd>E</kbd>선택 판매</span>${PC_MODE ? '<span><kbd>I</kbd>시너지·장비 전환</span><span><kbd>B</kbd>전투 기록</span><span><kbd>Tab</kbd>카드·대기석 이동</span>' : '<span><kbd>A</kbd>자동 배치</span><span><kbd>Q</kbd>배속</span><span><kbd>P</kbd>일시정지</span>'}<span><kbd>S</kbd>${PC_MODE ? '좌측 패널 접기' : '시너지 토글'}</span><span><kbd>R</kbd>조합표</span><span><kbd>H</kbd>도움말</span><span><kbd>M</kbd>음소거</span><span><kbd>Esc</kbd>닫기/정찰 종료</span></div>
     <p class="hint" style="margin-top:8px;color:var(--ink2);font-size:12px">학생·장비·적 위에 마우스를 올리면 스킬과 능력치가 툴팁으로 표시됩니다.</p>`);
 }
 
@@ -968,6 +981,44 @@ export function setQuality(q) {
 }
 
 // ---------- 토글 ----------
+function updateLeftPanelHeader() {
+  if (!PC_MODE) return;
+  const isInv = UI.leftTab === 'inv';
+  const titleEl = $('#leftPanelTitle');
+  if (titleEl) titleEl.textContent = isInv ? '장비 보관함' : '시너지';
+  $('#teamCount')?.classList.toggle('hidden', isInv);
+  $('#invcount')?.classList.toggle('hidden', !isInv);
+  const badge = $('#tabInvBadge');
+  if (badge) {
+    badge.textContent = `${G.inv.length}/10`;
+    badge.classList.toggle('has-items', G.inv.length > 0);
+  }
+}
+export function setLeftTab(tab) {
+  if (!PC_MODE) return;
+  const next = tab === 'inv' ? 'inv' : 'syn';
+  if (UI.synCollapsed) {
+    UI.synCollapsed = false;
+    stage?.classList.remove('syn-collapsed');
+    renderCtrl();
+  }
+  UI.leftTab = next;
+  const isInv = next === 'inv';
+  $('#synView')?.classList.toggle('hidden', isInv);
+  $('#invView')?.classList.toggle('hidden', !isInv);
+  $('#synPanel')?.classList.toggle('mode-inv', isInv);
+  $('#btnTabSyn')?.classList.toggle('active', !isInv);
+  $('#btnTabSyn')?.setAttribute('aria-selected', String(!isInv));
+  $('#btnTabInv')?.classList.toggle('active', isInv);
+  $('#btnTabInv')?.setAttribute('aria-selected', String(isInv));
+  updateLeftPanelHeader();
+  hideTip();
+}
+export function toggleLeftTab() {
+  if (!PC_MODE) return;
+  setLeftTab(UI.leftTab === 'syn' ? 'inv' : 'syn');
+  sfx('click');
+}
 export function toggleSyn() { UI.synCollapsed = !UI.synCollapsed; stage.classList.toggle('syn-collapsed', UI.synCollapsed); renderCtrl(); hideTip(); }
 export function toggleMute() { setMuted(!isMuted()); renderCtrl(); toast(isMuted() ? '소리 끔' : '소리 켬'); }
 
@@ -1260,6 +1311,41 @@ export function initUI(renderer, hooks) {
     });
     subControls.remove();
     $('#shopOdds').classList.remove('hidden');
+    // PC 패널 배치 재구성: '이번 상대' 제거, 실시간 순위를 우측 상단으로 이동, 장비 보관함을 좌측 공유 창으로 이동
+    document.querySelector('.enemybox')?.remove();
+    const rightPanel = $('#rightPanel');
+    const lbPanel = $('#lbPanel');
+    const unitBox = $('#unitBox');
+    if (rightPanel && lbPanel && unitBox) rightPanel.insertBefore(lbPanel, unitBox);
+    const synHeader = $('#synPanel .ph');
+    const invCount = $('#invcount');
+    const teamCount = $('#teamCount');
+    if (synHeader && invCount) {
+      invCount.classList.add('hidden');
+      if (teamCount) teamCount.after(invCount);
+      else synHeader.appendChild(invCount);
+    }
+    const invGrid = $('#invGrid');
+    const invView = $('#invView');
+    if (invGrid && invView) {
+      invView.appendChild(invGrid);
+      invView.insertAdjacentHTML('beforeend', `<div class="inv-foot"><p class="inv-hint">학생에게 드래그해 장착 · 기본 2개 자동 조합</p><button type="button" class="btn white inv-recipe-btn" id="btnInvRecipe"><span>장비 조합표</span><kbd>R</kbd></button></div>`);
+      $('#btnInvRecipe').onclick = openRecipe;
+    }
+    document.querySelector('.invbox')?.remove();
+    const leftTabs = $('#leftPanelTabs');
+    if (leftTabs) {
+      leftTabs.classList.remove('hidden');
+      leftTabs.querySelectorAll('[data-left-tab]').forEach((btn) => {
+        btn.onclick = () => {
+          if (UI.leftTab !== btn.dataset.leftTab || UI.synCollapsed) {
+            setLeftTab(btn.dataset.leftTab);
+            sfx('click');
+          }
+        };
+      });
+    }
+    setLeftTab('syn');
   } else {
     subControls.classList.remove('hidden');
     const speedButton = $('#btnSpeed');

@@ -112,6 +112,7 @@ async function startNewGame() {
   U.resetLbState();
   S.newGame('pvp');
   UI.sel = null; UI.scoutId = null; UI.paused = false;
+  if (PC_MODE) U.setLeftTab('syn');
   $('#title').classList.add('hidden');
   U.hideResult(); $('#endScreen').classList.add('hidden');
   renderer.endBattle(); battle = null;
@@ -209,6 +210,7 @@ window.addEventListener('keydown', (e) => {
     case 'f': if (G.phase === 'prep') { S.buyXp(); U.renderAll(); } break;
     case 'l': S.toggleLock(); break;
     case 's': U.toggleSyn(); break;
+    case 'i': if (PC_MODE) U.toggleLeftTab(); break;
     case 'm': U.toggleMute(); break;
     case 'a': if (!PC_MODE) S.autoArrange(); break;
     case 'e': if (S.canShop()) U.sellSelected(); break;
