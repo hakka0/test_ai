@@ -680,12 +680,12 @@ kbd { font: 700 10px/1 'Noto Sans KR', sans-serif; background: rgba(20, 40, 80, 
   .chip .rico, .bslot .tag .rico { display: inline-flex; align-items: center; justify-content: center; width: 12px; height: 12px; flex: none; }
   .bslot .tag { display: inline-flex; align-items: center; gap: 2px; }
 
-  /* 상점 코스트 등급 패턴 (색약 보조 모드에서 패턴·테두리 강화) */
-  .scard[data-cost="2"]::before { background: repeating-linear-gradient(90deg, var(--cc) 0 12px, rgba(255,255,255,.45) 12px 15px); }
-  .scard[data-cost="3"]::before { background: repeating-linear-gradient(135deg, var(--cc) 0 8px, rgba(255,255,255,.4) 8px 12px); }
-  .scard[data-cost="4"]::before { background: repeating-linear-gradient(45deg, var(--cc) 0 6px, #fff3c4 6px 10px); }
+  /* 상점 코스트 등급 패턴 (기본은 실선 · 5코스트 금색 광택, 색약 보조 모드에서만 점선·빗금 패턴 적용) */
   .scard[data-cost="5"]::before { height: 6px; background: linear-gradient(90deg, #e09a00, #fff2a0, #f0a800, #fff2a0, #e09a00); }
   body.cb-mode .scard::before { height: 8px; }
+  body.cb-mode .scard[data-cost="2"]::before { background: repeating-linear-gradient(90deg, var(--cc) 0 12px, rgba(255,255,255,.45) 12px 15px); }
+  body.cb-mode .scard[data-cost="3"]::before { background: repeating-linear-gradient(135deg, var(--cc) 0 8px, rgba(255,255,255,.4) 8px 12px); }
+  body.cb-mode .scard[data-cost="4"]::before { background: repeating-linear-gradient(45deg, var(--cc) 0 6px, #fff3c4 6px 10px); }
   body.cb-mode .scard[data-cost="1"] .cbox { border-style: solid; }
   body.cb-mode .scard[data-cost="2"] .cbox { border-style: dashed; border-color: var(--cc); }
   body.cb-mode .scard[data-cost="3"] .cbox { border-style: double; border-width: 3px; border-color: var(--cc); }
