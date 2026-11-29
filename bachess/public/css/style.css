@@ -586,45 +586,55 @@ kbd { font: 700 10px/1 'Noto Sans KR', sans-serif; background: rgba(20, 40, 80, 
   #lbList .hp-delta { position: absolute; right: 24px; top: 2px; font-size: 13px; font-weight: 900; color: #ff2e44; text-shadow: 0 1px 0 #fff, 0 0 4px rgba(255,255,255,.95); pointer-events: none; animation: hpFloat 1.6s ease-out forwards; }
   @keyframes hpFloat { 0% { opacity: 1; transform: translateY(4px) scale(1.1); } 70% { opacity: 1; transform: translateY(-8px) scale(1); } 100% { opacity: 0; transform: translateY(-14px); } }
 
-  /* 시너지 패널: 활성 상단 펼침 + 미발동 1열 + 1명 더 강조 + 구매 미리보기 */
+  /* 시너지 패널: 활성 상단 펼침 + 미발동 1열 + 진한 파랑 숫자 + 구매 미리보기 */
   #synPanel { overflow: hidden; }
-  #synList { flex: none; overflow: visible; gap: 4px; }
-  #synList li.act { height: 30px; font-size: 12.5px; }
+  #synList { flex: none; overflow: visible; gap: 4px; padding: 0 12px 0 8px; }
+  #synList li.act { height: 30px; font-size: 12.5px; padding: 0 12px 0 6px; }
   #synList li.near { box-shadow: 0 0 0 1.5px var(--yellow); border-radius: 6px; }
   #synList li .syn-need { flex: none; margin-left: 2px; padding: 0 5px; border-radius: 4px; background: var(--yellow); color: #4a3300; font-size: 12px; font-weight: 900; line-height: 16px; white-space: nowrap; }
-  #synList li.syn-preview .syn-need { display: none; }
-  #synInactive { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; padding: 6px 2px 2px 8px; overflow-y: auto; flex: 1; min-height: 0; align-content: start; scrollbar-width: thin; }
-  .syn-chip { position: relative; height: 30px; display: flex; align-items: center; gap: 6px; padding: 0 8px 0 6px; border-radius: 6px; background: #eceef1; border: 1.5px solid #cfd6e0; color: #4f5662; font-size: 12.5px; font-weight: 800; cursor: default; overflow: visible; min-width: 0; }
-  .syn-chip.near { border-color: #e6b830; background: #fffbe6; color: var(--navy); }
+  #synList li.syn-preview .syn-need { visibility: hidden; }
+  #synList li.act .cnt {
+    min-width: 28px; padding: 1px 6px; border-radius: 5px;
+    background: rgba(255, 255, 255, .93); color: var(--navy);
+    font-size: 12.5px; font-weight: 900; line-height: 1.2; text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+  #synList li.act .cnt small { font-size: 100%; font-weight: 800; opacity: .75; }
+  #synInactive { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; padding: 6px 12px 2px 8px; overflow-y: auto; overflow-x: visible; flex: 1; min-height: 0; align-content: start; scrollbar-width: thin; }
+  .syn-chip { position: relative; height: 30px; display: flex; align-items: center; gap: 6px; padding: 0 12px 0 6px; border-radius: 6px; background: #eceef1; border: 1.5px solid #cfd6e0; color: #4f5662; font-size: 12.5px; font-weight: 800; cursor: default; overflow: visible; min-width: 0; }
+  .syn-chip.near { border-color: #9ab9de; background: #f2f8ff; color: var(--navy); }
   .syn-chip .sicon { width: 18px; height: 18px; border-radius: 5px; background: #69717e; color: #fff; font-size: 12px; font-weight: 900; display: flex; align-items: center; justify-content: center; flex: none; padding: 2px; }
   .syn-chip.near .sicon { background: var(--c); }
   .syn-chip .snm { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: -.02em; }
-  .syn-chip .cnt { flex: none; font-size: 12.5px; font-variant-numeric: tabular-nums; color: var(--ink2); letter-spacing: -.02em; }
-  .syn-chip.near .cnt { color: #b56c00; font-weight: 900; }
-  .syn-collapsed #synInactive { grid-template-columns: 1fr; padding-left: 0; }
+  .syn-chip .cnt { flex: none; font-size: 13px; font-weight: 900; font-variant-numeric: tabular-nums; color: var(--navy); letter-spacing: -.02em; }
+  .syn-chip .cnt small { font-size: 100%; font-weight: 800; opacity: .75; color: var(--navy); }
+  .syn-chip.near .cnt { color: var(--navy); font-weight: 900; }
+  .syn-collapsed #synList { padding-right: 0; }
+  .syn-collapsed #synInactive { grid-template-columns: 1fr; padding-left: 0; padding-right: 0; }
   .syn-collapsed .syn-chip { width: 36px; justify-content: center; padding: 0; }
   .syn-collapsed .syn-chip .snm, .syn-collapsed .syn-chip .cnt, .syn-collapsed .syn-up-badge, .syn-collapsed #synPreview { display: none; }
 
-  /* 상점 호버 시너지 미리보기 (배치 시 알림 박스 제거 · 보유 수량 임시 갱신 · 우측 정사각형 ↑ 알림) */
+  /* 상점 호버 시너지 미리보기 (숫자 위치 고정 · 증가 숫자만 노란색 강조 · 우측 바깥 플로팅 정사각형 ↑) */
   #synPreview { display: none !important; }
   #synPanel .syn-preview { outline: 2px solid var(--cyan); outline-offset: -1px; }
   #synPanel .syn-chip.syn-preview { border-color: var(--cyan); background: #edf8ff; color: var(--navy); }
   #synPanel .syn-chip.syn-preview .sicon { background: var(--c); }
-  #synPanel .syn-chip.syn-preview .cnt { color: var(--blue-d); font-weight: 900; }
-  #synPanel #synList li.syn-preview .cnt { color: #8fe6ff; font-weight: 900; }
   #synPanel .syn-tier-up { outline: 2px solid #f0a800; box-shadow: 0 0 8px rgba(255,213,61,.85); }
   #synPanel .syn-chip.syn-tier-up { border-color: #f0a800; background: #fff7d1; color: var(--navy); }
-  #synPanel .syn-chip.syn-tier-up .cnt { color: #b56c00; font-weight: 900; }
-  #synPanel #synList li.syn-tier-up .cnt { color: #ffe46b; font-weight: 900; }
+  #synPanel .cnt .cnt-inc {
+    color: var(--yellow); font-weight: 900;
+    -webkit-text-stroke: 2.6px var(--navy); paint-order: stroke fill;
+  }
   #synPanel #synList li .pips i.preview-on { background: #ffe46b; box-shadow: 0 0 5px rgba(255,213,61,.9); }
   #synPanel .syn-match { outline: 2px dashed rgba(46,183,255,.85); outline-offset: -1px; }
   #synPanel .syn-up-badge {
-    width: 18px; height: 18px; flex: none;
+    position: absolute; right: -10px; top: 50%; transform: translateY(-50%); z-index: 5; pointer-events: none;
+    width: 18px; height: 18px;
     display: inline-flex; align-items: center; justify-content: center;
     border-radius: 4px;
     background: linear-gradient(#ffe46b, #f0a800);
     border: 1.5px solid #fff4b8;
-    box-shadow: 0 1px 0 #b87800;
+    box-shadow: 0 1px 0 #b87800, 0 2px 5px rgba(27,53,96,.25);
     color: #4a3300;
     font-size: 13px; font-weight: 900; line-height: 1;
   }
