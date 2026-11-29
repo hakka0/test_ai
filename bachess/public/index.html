@@ -45,16 +45,23 @@
     <ol id="lbList"></ol>
   </aside>
   <aside id="synPanel" class="panel">
-    <div class="ph"><span>시너지</span><em class="teamcount" id="teamCount"></em><kbd>S</kbd></div>
-    <ul id="synList"></ul>
-    <div id="synInactive" class="hidden"></div>
-    <div id="synPreview" class="hidden" aria-live="polite"></div>
-    <p id="synEmpty" class="hidden">시너지 유닛 없음</p>
-    <nav id="synPager" class="hidden" aria-label="시너지 페이지">
-      <button type="button" id="synPrev" aria-controls="synList" aria-label="이전 페이지"><span>이전</span><span class="syn-page-label"> 페이지</span></button>
-      <span id="synPageStatus" aria-live="polite"></span>
-      <button type="button" id="synNext" aria-controls="synList" aria-label="다음 페이지"><span>다음</span><span class="syn-page-label"> 페이지</span></button>
-    </nav>
+    <div class="ph"><span id="leftPanelTitle">시너지</span><em class="teamcount" id="teamCount"></em><kbd>S</kbd></div>
+    <div id="leftPanelTabs" class="left-tabs hidden" role="tablist" aria-label="시너지 · 장비 보관함 전환">
+      <button type="button" class="ltab active" id="btnTabSyn" role="tab" aria-selected="true" aria-controls="synView" data-left-tab="syn" data-tip="tab-syn">시너지</button>
+      <button type="button" class="ltab" id="btnTabInv" role="tab" aria-selected="false" aria-controls="invView" data-left-tab="inv" data-tip="tab-inv">장비 <b id="tabInvBadge">0/10</b></button>
+    </div>
+    <div id="synView" role="tabpanel" aria-labelledby="btnTabSyn">
+      <ul id="synList"></ul>
+      <div id="synInactive" class="hidden"></div>
+      <div id="synPreview" class="hidden" aria-live="polite"></div>
+      <p id="synEmpty" class="hidden">시너지 유닛 없음</p>
+      <nav id="synPager" class="hidden" aria-label="시너지 페이지">
+        <button type="button" id="synPrev" aria-controls="synList" aria-label="이전 페이지"><span>이전</span><span class="syn-page-label"> 페이지</span></button>
+        <span id="synPageStatus" aria-live="polite"></span>
+        <button type="button" id="synNext" aria-controls="synList" aria-label="다음 페이지"><span>다음</span><span class="syn-page-label"> 페이지</span></button>
+      </nav>
+    </div>
+    <div id="invView" class="hidden" role="tabpanel" aria-labelledby="btnTabInv"></div>
   </aside>
 
   <!-- 보드 -->
