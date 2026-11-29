@@ -237,6 +237,12 @@ function clearShopSynergyPreview() {
     el.classList.remove('syn-preview', 'syn-tier-up', 'syn-match');
     delete el.dataset.previewBadge;
   }
+  for (const badge of panel.querySelectorAll('.syn-up-badge')) badge.remove();
+  for (const cnt of panel.querySelectorAll('.cnt[data-orig-html]')) {
+    cnt.innerHTML = cnt.dataset.origHtml;
+    delete cnt.dataset.origHtml;
+  }
+  for (const pip of panel.querySelectorAll('.pips i.preview-on')) pip.classList.remove('preview-on');
   const box = $('#synPreview');
   if (box) { box.classList.add('hidden'); box.innerHTML = ''; }
 }
@@ -252,32 +258,35 @@ function setShopSynergyPreview(shopIdx) {
   const { counts } = S.synergyNow();
   const alreadyOnBoard = S.placedUnits().some((p) => p.def.key === unitKey);
   const traits = [def.school, def.role].filter(Boolean);
-  const parts = [];
   for (const k of traits) {
     const sy = SYNERGIES[k];
     const el = $('#synPanel')?.querySelector(`[data-syn="${k}"]`);
+    if (!el) continue;
     if (alreadyOnBoard) {
-      el?.classList.add('syn-match');
+      el.classList.add('syn-match');
       continue;
     }
     const cur = counts[k];
     const next = cur + 1;
     const tierUp = sy.tiers.includes(next);
-    if (el) {
-      el.classList.add('syn-preview');
-      if (tierUp) el.classList.add('syn-tier-up');
-      el.dataset.previewBadge = tierUp ? '단계↑' : '+1';
+    el.classList.add('syn-preview');
+    if (tierUp) el.classList.add('syn-tier-up');
+
+    const cntEl = el.querySelector('.cnt');
+    if (cntEl) {
+      if (cntEl.dataset.origHtml === undefined) cntEl.dataset.origHtml = cntEl.innerHTML;
+      if (el.classList.contains('syn-chip')) {
+        cntEl.textContent = `${next}/${sy.tiers[0]}`;
+      } else {
+        const target = sy.tiers.find((t) => cur < t);
+        cntEl.innerHTML = `${next}${target ? `<small style="opacity:.85;font-weight:800">/${target}</small>` : ''}`;
+      }
     }
-    parts.push(`<span class="sp-chip ${tierUp ? 'up' : ''}" style="--c:${sy.color}">${sy.name} ${cur}→${next}${tierUp ? ' ★' : ''}</span>`);
-  }
-  const box = $('#synPreview');
-  if (!box) return;
-  if (alreadyOnBoard) {
-    box.innerHTML = `<span class="sp-note">이미 출전 중 (합성용)</span>`;
-    box.classList.remove('hidden');
-  } else if (parts.length) {
-    box.innerHTML = `<span class="sp-lbl">배치 시</span>${parts.join('')}`;
-    box.classList.remove('hidden');
+    if (tierUp) {
+      const pipIdx = sy.tiers.indexOf(next);
+      if (pipIdx >= 0) el.querySelectorAll('.pips i')[pipIdx]?.classList.add('preview-on');
+      el.insertAdjacentHTML('beforeend', `<span class="syn-up-badge" aria-hidden="true">↑</span>`);
+    }
   }
 }
 
