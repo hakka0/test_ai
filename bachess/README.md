@@ -12,7 +12,7 @@ python -m http.server 3000 --directory public
 
 ## PC 유닛 데이터
 
-기존 유닛을 수정하거나 추가하려면 별도 저장소의 PC 유닛 편집기를 실행하고 `--game`에 이 저장소의 루트 경로를 지정합니다. 저장한 설정은 `bachess/public/js/unit-edits.js`, 업로드한 이미지는 `bachess/public/units/custom/`에 기록됩니다. 샬레 오토 배틀 PC판은 새 경기에서 이 결과물을 읽습니다. [편집기 설치 및 사용법](https://github.com/hakka0/bachess-unit-editor)
+기존 유닛을 수정하거나 추가하려면 별도 저장소의 PC 유닛 편집기를 실행하고 `--game`에 이 저장소의 루트 경로를 지정합니다. 저장한 설정은 `bachess/public/js/unit-edits.js`, 업로드한 이미지는 `bachess/public/units/custom/`에 기록됩니다. 샬레 오토 배틀 PC판은 새 경기에서 이 결과물을 읽습니다. [편집기 설치 및 사용법](https://github.com/hakka0/ch_gui)
 
 ## PC판 상점과 전장
 
