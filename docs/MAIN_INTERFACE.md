@@ -1,3 +1,7 @@
+# 샬레 오토 배틀 PC 유닛 데이터 연동
+
+- 별도 저장소의 유닛 편집기에서 기본 정보, 능력치, 스킬, 초상화와 전장 이미지를 편집합니다. 게임 저장소를 지정하면 저장된 설정과 이미지가 PC판 새 경기에 적용됩니다. [편집기 사용법](https://github.com/hakka0/bachess-unit-editor)
+
 # 공개 GitHub Pages
 
 - `main`의 `bachess/public/index.html`을 [공개 게임 주소](https://hakka0.github.io/test_ai/)의 첫 화면으로 사용합니다. Pages의 PVP 경기는 사용자 1명과 봇 7명이 참가합니다.

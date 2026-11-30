@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
 import {createHash} from 'node:crypto';
-import {UNITS} from '../public/js/data.js';
+import {DEFAULT_UNITS} from '../public/js/data.js';
 import {portraitURL,getImportedSprite,UNIT_SOURCE_FRAME_SIZE} from '../public/js/sprites.js';
 
 const root=new URL('../public/units/toon-pixel-test-20261117/',import.meta.url);
@@ -22,7 +22,7 @@ globalThis.Image=class {
  decode(){const pending=readFile(fileURLToPath(this.url)).then(data=>{this.naturalWidth=data.readUInt32BE(16);this.naturalHeight=data.readUInt32BE(20);});pendingDecodes.push(pending);return pending;}
 };
 globalThis.document={createElement(tag){assert.equal(tag,'canvas');const canvas={width:0,height:0,draws:[]};canvas.getContext=()=>({drawImage(...args){canvas.draws.push(args);}});return canvas;}};
-const imported=UNITS.filter(u=>u.imageKey);
+const imported=DEFAULT_UNITS.filter(u=>u.imageKey);
 assert.equal(imported.length,20);
 assert.equal(new Set(imported.map(u=>u.imageKey)).size,20);
 const aims=[2.4,Math.PI/2,.75,-2.4,-Math.PI/2,-.75];
