@@ -1,4 +1,5 @@
 import unitEdits from './unit-edits.js';
+import { describeRules } from './rule-schema.js';
 
 // 게임 데이터: 학생, 역할, 무기, 장비, 시너지, 적 웨이브
 export const PC_MODE = globalThis.matchMedia?.('(hover: hover) and (pointer: fine)').matches ?? true;
@@ -154,6 +155,7 @@ export function skillDesc(def, star = 1) {
   const f = (v) => Math.round(v * 100) + '%';
   const n = (v) => Math.round(v);
   switch (s.type) {
+    case 'rules': return describeRules(s.rules);
     case 'burst': return `대상에게 공격력의 <b>${f(s.mult * p)}</b> 피해를 주는 강력한 일격을 가한다.`;
     case 'barrage': return `사거리 내 적에게 공격력의 <b>${f(s.mult * p)}</b> 피해의 탄환을 <b>${s.shots}발</b> 연속 사격한다.`;
     case 'blast': return `대상 주변 ${s.r}칸에 공격력의 <b>${f(s.mult * p)}</b> 폭발 피해를 준다.` + (s.selfPct ? ` 자신도 최대 체력 ${f(s.selfPct * p)}의 배리어를 얻는다.` : '') + (s.taunt ? ` ${s.taunt}초간 적의 시선을 끈다.` : '');

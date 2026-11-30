@@ -2,6 +2,7 @@
 import { COLS, ROWS, SIDE_ROWS, CW, CH, BOARD_W, BOARD_H, WEAPONS, SCHOOLS, PC_MODE } from './data.js';
 import { getSprite, getEnemySprite, getImportedSprite, facesAway, getPixelWeapon, drawWeapon, spriteFootRatio } from './sprites.js';
 import { sfx } from './audio.js';
+import { drawRuleVisual, ruleVisualDuration } from './rule-visuals.js';
 import { project, unproject, traceFloor, traceCell, traceGroundCircle, paintPerspectiveFloor } from './battlefield-view.js';
 
 const TAU = Math.PI * 2;
@@ -153,6 +154,7 @@ export class BoardRenderer {
     this.parts = [];
     this.nums = [];
     this.rings = [];
+    this.ruleVisuals = [];
     this.beams = [];
     this.texts = [];
     this.shake = 0;
@@ -203,8 +205,8 @@ export class BoardRenderer {
   get cap() { return this.quality === 'high' ? 420 : 110; }
 
   setUnits(units) { this.units = units; }
-  startBattle(b) { this.battle = b; this.units = b.units; this.parts.length = 0; this.nums.length = 0; this.rings.length = 0; this.beams.length = 0; this.texts.length = 0; }
-  endBattle() { this.battle = null; }
+  startBattle(b) { this.battle = b; this.units = b.units; this.parts.length = 0; this.nums.length = 0; this.rings.length = 0; this.beams.length = 0; this.texts.length = 0; this.ruleVisuals.length = 0; }
+  endBattle() { this.battle = null; this.ruleVisuals.length = 0; }
 
   unitView(u) {
     if (!PC_MODE) return { x: u.x, y: u.y, zoom: 1, foot: 0 };
@@ -332,6 +334,13 @@ export class BoardRenderer {
         sfx('down');
         break;
       }
+      case 'ruleVisual': {
+        for (const layer of ev.layers) {
+          const max = ruleVisualDuration(layer, ev.previewFor);
+          this.ruleVisuals.push({ area: ev.area, layer, max, life: max, startedAt: ev.startedAt, warning: ev.previewFor !== undefined });
+        }
+        break;
+      }
       case 'cast': {
         const u = ev.u;
         this.beams.push({ t: 'cast', u, life: 0.5, max: 0.5 });
@@ -394,6 +403,15 @@ export class BoardRenderer {
     for (let i = this.texts.length - 1; i >= 0; i--) { const n = this.texts[i]; n.life -= dt; n.y -= 14 * dt; if (n.life <= 0) this.texts.splice(i, 1); }
     for (let i = this.rings.length - 1; i >= 0; i--) { const r = this.rings[i]; r.life -= dt; r.r += r.vr * dt; if (r.life <= 0) this.rings.splice(i, 1); }
     for (let i = this.beams.length - 1; i >= 0; i--) { const b = this.beams[i]; b.life -= dt; if (b.life <= 0) this.beams.splice(i, 1); }
+    if (this.ruleVisuals.length) {
+      this.ruleVisuals = this.ruleVisuals.filter((visual) => {
+        if (visual.warning && this.battle && !this.battle.over) {
+          visual.life = visual.max - (this.battle.time - visual.startedAt);
+        } else if (visual.warning) return false;
+        else visual.life -= dt;
+        return visual.life > 1e-8;
+      });
+    }
     this.shake = Math.max(0, this.shake - dt * 30);
   }
 
@@ -422,6 +440,17 @@ export class BoardRenderer {
       if (PC_MODE) { traceFloor(ctx); ctx.clip(); }
       ctx.strokeStyle = 'rgba(30,140,230,.65)'; ctx.fillStyle = 'rgba(60,170,255,.1)'; ctx.lineWidth = 2; ctx.setLineDash([8, 6]);
       traceGroundCircle(ctx, u.x, u.y, r); ctx.fill(); ctx.stroke();
+      ctx.restore();
+    }
+    if (this.ruleVisuals.length) {
+      ctx.save();
+      traceFloor(ctx);
+      ctx.clip();
+      for (const visual of this.ruleVisuals) {
+        drawRuleVisual(ctx, project, visual.area, visual.layer, 1 - visual.life / visual.max, {
+          warning: visual.warning, staticMotion: reducedMotion.matches,
+        });
+      }
       ctx.restore();
     }
     // 유닛

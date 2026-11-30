@@ -3,6 +3,7 @@ import {
   CW, CH, BOARD_W, BOARD_H, WEAPONS, ROLES, SKILL_MULT, STAR_MULT, ITEMS, SYNERGIES, SYNERGY_ORDER,
   baseStats, ENEMY_TYPES, waveFor, SIDE_ROWS, COLS, PC_MODE,
 } from './data.js';
+import { RuleCombat } from './rule-combat.js';
 
 const rand = Math.random;
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -137,6 +138,7 @@ export class Battle {
     this.winner = null;
     this.kills = 0;
     this.acc = 0;
+    this.ruleCombat = PC_MODE && units.some((unit) => unit.skill.type === 'rules') ? new RuleCombat(this) : undefined;
   }
   emit(type, data) { data.type = type; this.events.push(data); }
   alive(team) { return this.units.filter((u) => u.alive && u.team === team); }
@@ -165,6 +167,7 @@ export class Battle {
     if (!wasFever && this.fever) {
       for (const u of us) u.shield *= FEVER_SUPPORT;
     }
+    this.ruleCombat?.advance();
     for (const u of us) {
       if (!u.alive) { u.deadT += dt; continue; }
       // 타이머
@@ -185,12 +188,13 @@ export class Battle {
       u.retargetT -= dt;
       if (!u.target || !u.target.alive || u.retargetT <= 0) { u.target = this.pickTarget(u); u.retargetT = 0.5; }
       const t = u.target;
+      if (t) u.aim = Math.atan2(t.y - u.y, t.x - u.x);
+      if (u.skill.type === 'rules' && this.ruleCombat?.checkTurn(u)) continue;
       if (!t) { u.moving = false; continue; }
       const d = dist(u, t);
       const reach = u.range * 82 + 40 + t.scale * 8;
-      u.aim = Math.atan2(t.y - u.y, t.x - u.x);
       // 스킬
-      if (u.mana >= u.manaMax && u.skill.type !== 'none') {
+      if (u.skill.type !== 'rules' && u.mana >= u.manaMax && u.skill.type !== 'none') {
         if (this.canCast(u, d, reach)) { this.castSkill(u); continue; }
       }
       if (d <= reach) {
@@ -273,7 +277,8 @@ export class Battle {
       this.bullets.push({ x: mx, y: my, src: u, tgt: t, dmg: total / n, crit, speed: w.speed * (0.9 + rand() * 0.2), ang: ang + spread,
         weapon: u.weapon, color: w.color, basic: true, jx: (rand() - 0.5) * 22 * (n > 1 ? 1 : 0.3), jy: (rand() - 0.5) * 22 * (n > 1 ? 1 : 0.3), life: 1.2, trail: [] });
     }
-    if (u.skill.type === 'none') u.mana += 0; else u.mana = Math.min(u.manaMax, u.mana + 8 * u.manaGain);
+    if (u.skill.type !== 'none') u.mana = Math.min(u.manaMax, u.mana + 8 * u.manaGain);
+    this.ruleCombat?.enqueue(u, 'afterAttack', t);
   }
 
   stepBullets(dt) {
@@ -340,6 +345,7 @@ export class Battle {
     if (tgt.skill.type !== 'none') tgt.mana = Math.min(tgt.manaMax, tgt.mana + 4 * tgt.hitMana);
     this.emit('hit', { u: tgt, x: hx, y: hy, dmg, crit: !!o.crit, shielded, skill: !!o.skill, ang: o.ang ?? 0 });
     if (tgt.hp <= 0) this.kill(tgt, src);
+    else if (amount > 0) this.ruleCombat?.enqueue(tgt, 'onDamaged', src);
   }
 
   hurtRaw(u, amount) {
@@ -352,6 +358,7 @@ export class Battle {
     u.alive = false; u.hp = 0; u.deadT = 0; u.shield = 0;
     if (u.team === 1) this.kills++;
     this.emit('death', { u, src });
+    if (src?.team !== u.team) this.ruleCombat?.enqueue(src, 'onKill', u);
   }
 
   // ----- 스킬 -----

@@ -198,7 +198,7 @@ function tipHTMLFor(spec) {
       if (!d || !d.skill || d.skill.type === 'none') return null;
       const star = +st || 1;
       const s = computeUnitStats(d, star, [], null);
-      return `<h4>${escapeHTML(d.skill.name)} <span style="font-size:12px;color:#9fd0ff">액티브</span></h4><div class="hint" style="margin:0 0 4px">시작 마나 <b>${s.mana0}/${s.manaMax}</b></div><div class="sk">${skillDesc(d, star)}</div>`;
+      return `<h4>${escapeHTML(d.skill.name)} <span style="font-size:12px;color:#9fd0ff">${d.skill.type === 'rules' ? '규칙형' : '액티브'}</span></h4><div class="hint" style="margin:0 0 4px">시작 마나 <b>${s.mana0}/${s.manaMax}</b></div><div class="sk">${skillDesc(d, star)}</div>`;
     }
     default: return FIXED_TIPS[kind] || null;
   }
@@ -685,7 +685,7 @@ function renderRight() {
     box.innerHTML = `<div class="ph"><span>학생 정보</span><em>${loc.where === 'board' ? '출전 중' : '벤치'}</em><button type="button" class="unit-close" id="btnUnitClose" aria-label="학생 정보 닫기" title="닫기 (Esc)">✕</button></div>
       <div class="ucard"><img class="pt" src="${portraitURL(d, 96)}" style="--cc:${COST_COLORS[d.cost - 1]}" alt=""><div><div class="nm">${escapeHTML(d.name)}</div><div class="st">${stars(u.star)}</div><div class="chips">${schoolChip(d.school)}${roleChip(d.role)}</div><div class="wpmeta">${WEAPONS[d.weapon].name} · ${d.cost}코스트</div></div></div>
       <div class="statgrid"><span>체력<b>${Math.round(st.maxHp)}</b></span><span>공격<b>${Math.round(st.atk)}</b></span><span>공속<b>${st.as.toFixed(2)}</b></span><span>방어<b>${pct(st.def)}</b></span><span>사거리<b>${st.range}칸</b></span><span>치명<b>${pct(st.crit)}</b></span></div>
-      <div class="skline skcard" data-tip="skill|${d.key}:${u.star}" tabindex="0"><div class="skhead"><b class="t">${escapeHTML(d.skill.name)}</b><span class="skmeta">액티브 · ${st.mana0}/${st.manaMax}</span></div><div class="skdesc">${skillDesc(d, u.star).replace(/<\/?b>/g, '')}</div></div>
+      <div class="skline skcard" data-tip="skill|${d.key}:${u.star}" tabindex="0"><div class="skhead"><b class="t">${escapeHTML(d.skill.name)}</b><span class="skmeta">${d.skill.type === 'rules' ? '규칙형' : '액티브'} · ${st.mana0}/${st.manaMax}</span></div><div class="skdesc">${skillDesc(d, u.star).replace(/<\/?b>/g, '')}</div></div>
       <div class="eqblock"><div class="eqblock-head"><span>장착 장비 (${u.items.length}/3)</span><small>클릭해 해제</small></div><div class="eqrow">${eq}</div></div>
       <div class="sellrow"><button class="btn white ${canSell ? '' : 'off'}" id="btnSell" data-tip="btn-sell"><span>${canSell ? `판매 +${S.sellPrice(u)}` : '전투 중 판매 불가'}</span>${canSell ? '<kbd>E</kbd>' : ''}</button></div>`;
     return;
