@@ -338,9 +338,14 @@ export class BoardRenderer {
         break;
       }
       case 'ruleVisual': {
+        if (ev.fieldOwner) this.ruleVisuals = this.ruleVisuals.filter((visual) =>
+          visual.fieldOwner !== ev.fieldOwner || visual.fieldStep !== ev.fieldStep);
         for (const layer of ev.layers) {
           const max = ruleVisualDuration(layer, ev.previewFor);
-          this.ruleVisuals.push({ area: ev.area, layer, max, life: max, startedAt: ev.startedAt, warning: ev.previewFor !== undefined });
+          this.ruleVisuals.push({
+            area: ev.area, layer, max, life: max, startedAt: ev.startedAt, warning: ev.previewFor !== undefined,
+            fieldOwner: ev.fieldOwner, fieldStep: ev.fieldStep,
+          });
         }
         break;
       }
@@ -574,6 +579,13 @@ export class BoardRenderer {
     if (u.alive && u.tauntT > 0) {
       ctx.fillStyle = '#ff5a5a'; ctx.font = '900 16px sans-serif'; ctx.textAlign = 'center';
       ctx.fillText('!', u.x + 26 * s, u.y - 30 * s + Math.sin(t * 10) * 2);
+    }
+    if (u.alive && this.battle?.ruleCombat?.marks.has(u)) {
+      ctx.strokeStyle = '#f79dbc';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.ellipse(u.x, ground, 19 * s, 9 * s, 0, 0, TAU);
+      ctx.stroke();
     }
     // 선택 링
     if (this.selectedUid && u.uid === this.selectedUid) {

@@ -369,11 +369,16 @@ export function getSprite(def) {
   c = mk(DRAWN_FRAME_SIZE, DRAWN_FRAME_SIZE);
   const ctx = c.getContext('2d');
   if (def.device) {
-    const light = { turret: '#ffb26c', decoy: '#79c9ff', medic: '#6fefbb' }[def.device];
+    const light = { turret: '#ffb26c', decoy: '#79c9ff', medic: '#6fefbb', cover: '#a7c4d8', tank: '#ffc484' }[def.device];
     rr(ctx, 18, 67, 60, 11, 4, '#314761');
     rr(ctx, 28, 35, 40, 34, 6, '#253b58');
     rr(ctx, 34, 42, 28, 18, 4, light);
     if (def.device === 'turret') rr(ctx, 55, 45, 25, 7, 3, '#37495e');
+    if (def.device === 'tank') {
+      rr(ctx, 18, 57, 60, 16, 5, '#293d54');
+      rr(ctx, 39, 39, 43, 8, 3, '#526a79');
+    }
+    if (def.device === 'cover') rr(ctx, 19, 45, 58, 22, 4, '#638095');
     if (def.device === 'medic') {
       ctx.fillStyle = '#245747';
       ctx.fillRect(46, 45, 4, 12);

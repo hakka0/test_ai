@@ -157,20 +157,29 @@ export class Battle {
     }
   }
 
-  placeDevice(owner, position, { mode, health, power, duration }) {
+  placeDevice(owner, position, { mode, health, power, duration, limit = 1, weapon = 'AR' }) {
     if (!owner.alive) return;
-    for (const unit of this.units) {
-      if (unit.alive && unit.deviceOwner === owner) this.kill(unit, null);
+    const active = this.units.filter((unit) => unit.alive && unit.deviceOwner === owner && unit.def.device === mode);
+    for (const unit of active.slice(0, Math.max(0, active.length - limit + 1))) {
+      this.kill(unit, null);
     }
+    if (weapon === 'cycle') {
+      const cycle = owner.deviceCycle ?? 0;
+      weapon = ['SG', 'AR', 'SR'][cycle % 3];
+      [health, power] = [[29, 8], [17, 17], [12, 32]][cycle % 3];
+      owner.deviceCycle = cycle + 1;
+    }
+    const profile = WEAPONS[weapon];
     const device = makeBattler({
       def: {
-        key: `device-${mode}`, name: { turret: '지원 포탑', decoy: '유인 장치', medic: '회복 장치' }[mode],
-        role: 'support', weapon: 'AR', device: mode, skill: { type: 'none', name: '', mana: [0, 1] },
+        key: `device-${mode}`, name: { turret: '지원 포탑', decoy: '유인 장치', medic: '회복 장치', cover: '엄폐물', tank: '포격 차량' }[mode],
+        role: 'support', weapon, device: mode, skill: { type: 'none', name: '', mana: [0, 1] },
       },
-      team: owner.team, col: 0, row: 0, star: 1, scale: 0.64,
+      team: owner.team, col: 0, row: 0, star: 1, scale: mode === 'tank' ? 0.95 : 0.64,
       stats: {
         maxHp: Math.max(1, Math.round(owner.maxHp * health / 100)), atk: this.effAtk(owner) * power / 100,
-        as: 1, def: 0.08, range: 4, mana0: 0, manaMax: 1, manaGain: 0, hitMana: 0,
+        as: weapon === 'AR' ? 1 : profile.as, def: 0.08, range: weapon === 'AR' ? 4 : profile.range,
+        mana0: 0, manaMax: 1, manaGain: 0, hitMana: 0,
         crit: 0, critDmg: 1, skillAmp: 1, shield0: 0, pen: 0, regen: 0, steal: 0,
       },
     });
@@ -196,11 +205,15 @@ export class Battle {
 
   skillModifier(unit, stat) {
     let multiplier = 1;
-    for (const buff of unit.buffs) if (buff.stat === stat) multiplier += buff.adjust;
+    for (const buff of unit.buffs) {
+      if (buff.stat === stat && (!buff.requiresCharge || unit.exCharges > 0)) multiplier += buff.adjust;
+    }
+    multiplier += this.ruleCombat?.auraModifier(unit, stat) ?? 0;
     return clamp(multiplier, 0.15, 4);
   }
   effAs(u) { let b = 0; for (const f of u.buffs) b += f.as || 0; return u.as * (1 + b) * this.skillModifier(u, 'speed'); }
   effAtk(u) { let b = 0; for (const f of u.buffs) b += f.atkp || 0; return u.atk * (1 + b) * this.skillModifier(u, 'attack'); }
+  effCritDamage(u) { return u.critDmg * this.skillModifier(u, 'critDamage'); }
 
   step(dt) {
     const wasFever = this.fever;
@@ -221,15 +234,39 @@ export class Battle {
       u.hitFlash = Math.max(0, u.hitFlash - dt * 6);
       u.castFlash = Math.max(0, u.castFlash - dt * 3);
       if (u.tauntT > 0) u.tauntT -= dt;
-      if (u.shieldT > 0) { u.shieldT -= dt; if (u.shieldT <= 0) u.shield = 0; }
+      if (u.shieldT > 0) {
+        u.shieldT -= dt;
+        if (u.shieldT <= 0) {
+          if (u.shieldRefund) {
+            const before = u.hp;
+            this.heal(u, u.shield * u.shieldRefund / 100);
+            if (u.hp > before) this.emit('heal', { u, amt: Math.round(u.hp - before), from: u });
+          }
+          u.shield = 0;
+          u.shieldRefund = 0;
+        }
+      }
       if (u.buffs.length) { for (const f of u.buffs) f.t -= dt; u.buffs = u.buffs.filter((f) => f.t > 0); }
       if (u.regen) this.heal(u, u.maxHp * u.regen * dt);
       if (!PC_MODE && this.time > MOBILE_SUDDEN_AT) this.hurtRaw(u, u.maxHp * 0.05 * dt);
       if (!u.alive) continue;
       u.atkCd -= dt;
       if (u.stunT > 0) { u.stunT = Math.max(0, u.stunT - dt); u.moving = false; continue; }
-      if (u.def.device === 'decoy') continue;
+      if (u.def.device === 'decoy' || u.def.device === 'cover') continue;
       if (u.def.device === 'medic') { this.updateMedic(u); continue; }
+      if (u.ruleControl && u.ruleControl.until <= this.time) {
+        u.ruleControl = null;
+        u.retargetT = 0;
+      }
+      if (u.ruleControl?.mode === 'fear') {
+        const threat = u.ruleControl.source;
+        const away = Math.atan2(u.y - threat.y, u.x - threat.x);
+        u.x += Math.cos(away) * u.speed * dt;
+        u.y += Math.sin(away) * u.speed * dt;
+        u.aim = away;
+        u.moving = true;
+        continue;
+      }
       if (u.castT > 0) { u.castT -= dt; u.moving = false; }
       if (u.volley) this.stepVolley(u, dt);
       if (u.castT > 0) continue;
@@ -238,12 +275,12 @@ export class Battle {
       if (!u.target || !u.target.alive || u.retargetT <= 0) { u.target = this.pickTarget(u); u.retargetT = 0.5; }
       const t = u.target;
       if (t) u.aim = Math.atan2(t.y - u.y, t.x - u.x);
-      if (u.skill.type === 'rules' && this.ruleCombat?.checkTurn(u)) continue;
+      if (u.skill.type === 'rules' && u.ruleControl?.mode !== 'confusion' && this.ruleCombat?.checkTurn(u)) continue;
       if (!t) { u.moving = false; continue; }
       const d = dist(u, t);
       const reach = u.range * this.skillModifier(u, 'range') * 82 + 40 + t.scale * 8;
       // 스킬
-      if (u.skill.type !== 'rules' && u.mana >= u.manaMax && u.skill.type !== 'none') {
+      if (u.skill.type !== 'rules' && u.mana >= u.manaMax && u.skill.type !== 'none' && u.ruleControl?.mode !== 'confusion') {
         if (this.canCast(u, d, reach)) { this.castSkill(u); continue; }
       }
       if (d <= reach) {
@@ -273,14 +310,18 @@ export class Battle {
   }
 
   pickTarget(u) {
-    let best = null, bd = 1e9, taunt = null, td = 1e9;
+    const control = u.ruleControl;
+    if (control?.mode === 'provoke' && control.source.alive) return control.source;
+    const sameTeam = control?.mode === 'confusion';
+    let best = null, bd = 1e9, taunt = null, td = 1e9, focused = null, fd = 1e9;
     for (const e of this.units) {
-      if (!e.alive || e.team === u.team) continue;
+      if (!e.alive || e.def.device === 'cover' || e === u || (e.team === u.team) !== sameTeam) continue;
       const d = dist(u, e);
-      if (e.tauntT > 0 && d < td) { td = d; taunt = e; }
+      if (!sameTeam && e.tauntT > 0 && d < td) { td = d; taunt = e; }
+      if (!sameTeam && e.focusUntil > this.time && d < fd) { fd = d; focused = e; }
       if (d < bd) { bd = d; best = e; }
     }
-    return taunt || best;
+    return taunt || focused || best;
   }
 
   separate() {
@@ -321,16 +362,25 @@ export class Battle {
     u.recoil = 1;
     const ang = u.aim;
     const mx = u.x + Math.cos(ang) * (w.len + 6), my = u.y - 8 + Math.sin(ang) * (w.len + 6);
-    const crit = rand() < u.crit * this.skillModifier(u, 'crit');
-    const total = this.effAtk(u) * (crit ? u.critDmg : 1);
+    const form = u.attackForm?.until > this.time ? u.attackForm : null;
+    const crit = form?.critical === 'always' || rand() < u.crit * this.skillModifier(u, 'crit');
+    const total = this.effAtk(u) * (form?.attack ?? 1) * (crit ? this.effCritDamage(u) : 1);
     this.emit('shot', { u, ang, mx, my, weapon: u.weapon, big: false });
-    const n = w.pellets;
-    for (let i = 0; i < n; i++) {
-      const spread = (rand() - 0.5) * 2 * w.spread;
-      this.bullets.push({ x: mx, y: my, src: u, tgt: t, dmg: total / n, crit, speed: w.speed * (0.9 + rand() * 0.2), ang: ang + spread,
-        weapon: u.weapon, color: w.color, basic: true, jx: (rand() - 0.5) * 22 * (n > 1 ? 1 : 0.3), jy: (rand() - 0.5) * 22 * (n > 1 ? 1 : 0.3), life: 1.2, trail: [] });
+    const n = form?.hits || w.pellets;
+    const tank = u.def.device === 'tank';
+    const targets = form?.angle
+      ? [t, ...this.alive(t.team).filter((other) => other !== u && other !== t && dist(u, other) <= u.range * CW + 48
+        && Math.cos(Math.atan2(other.y - u.y, other.x - u.x) - ang) >= Math.cos(form.angle * Math.PI / 360))]
+      : [t];
+    for (const target of targets) {
+      for (let i = 0; i < n; i++) {
+        const spread = (rand() - 0.5) * 2 * w.spread;
+        this.bullets.push({ x: mx, y: my, src: u, tgt: target, dmg: total / n, crit, speed: w.speed * (0.9 + rand() * 0.2), ang: ang + spread,
+          ...(tank ? { aoe: CW * 0.9, big: true } : {}),
+          weapon: u.weapon, color: w.color, basic: true, jx: (rand() - 0.5) * 22 * (n > 1 ? 1 : 0.3), jy: (rand() - 0.5) * 22 * (n > 1 ? 1 : 0.3), life: 1.2, trail: [] });
+      }
     }
-    if (u.skill.type !== 'none') u.mana = Math.min(u.manaMax, u.mana + 8 * u.manaGain);
+    if (u.skill.type !== 'none') u.mana = Math.min(u.manaMax, u.mana + 8 * u.manaGain * this.skillModifier(u, 'manaRate'));
     this.ruleCombat?.enqueue(u, 'afterAttack', t);
   }
 
@@ -372,15 +422,34 @@ export class Battle {
       this.emit('miss', { x: b.x, y: b.y, ang: b.ang });
       return;
     }
+    const dodge = this.skillModifier(t, 'dodge') - this.skillModifier(src, 'accuracy');
+    if (b.basic && dodge > 0 && rand() < Math.min(0.8, dodge)) {
+      this.emit('miss', { x: b.x, y: b.y, ang: b.ang });
+      return;
+    }
+    const dx = t.x - src.x, dy = t.y - src.y;
+    const lengthSquared = dx * dx + dy * dy;
+    if (PC_MODE && lengthSquared > 0) {
+      const cover = this.units.find((unit) => {
+        if (!unit.alive || unit.team !== t.team || unit.def.device !== 'cover') return false;
+        const cx = unit.x - src.x, cy = unit.y - src.y;
+        const along = (cx * dx + cy * dy) / lengthSquared;
+        return along > 0 && along < 1 && Math.hypot(cx - along * dx, cy - along * dy) <= 23;
+      });
+      if (cover) { this.hurt(src, cover, b.dmg, { crit: b.crit, skill: !b.basic, ang: b.ang }); return; }
+    }
     this.hurt(src, t, b.dmg, { crit: b.crit, skill: !b.basic, ang: b.ang, x: b.x, y: b.y });
     if (b.basic && src.skill.type !== 'none') src.mana = Math.min(src.manaMax, src.mana + 0);
   }
 
   hurt(src, tgt, amount, o = {}) {
     if (!tgt.alive) return;
-    const pen = src ? src.pen : 0;
-    const defense = tgt.defense * this.skillModifier(tgt, 'defense');
+    const pen = src ? src.pen + this.skillModifier(src, 'pierce') - 1 : 0;
+    const defense = tgt.defense * this.skillModifier(tgt, 'defense') * (1 - (o.pierce ?? 0));
     let dmg = amount * (1 - clamp(defense - pen, 0, 0.8)) * this.skillModifier(tgt, 'hurt');
+    if (src?.def.damageType === 'mystic' || src?.def.damageType === 'sonic') {
+      dmg *= this.skillModifier(src, src.def.damageType + 'Damage');
+    }
     if (this.fever) dmg *= FEVER_DAMAGE;
     const hx = o.x ?? tgt.x, hy = o.y ?? (tgt.y - 10);
     let shielded = false;
@@ -390,7 +459,7 @@ export class Battle {
       tgt.shield -= absorbed; dmg -= absorbed; shielded = true;
       tgt.damageTaken += absorbed;
       this.emit('barrierHit', { u: tgt, x: hx, y: hy, ang: o.ang ?? 0, broke: tgt.shield <= 0 });
-      if (tgt.shield <= 0) tgt.shieldT = 0;
+      if (tgt.shield <= 0) { tgt.shieldT = 0; tgt.shieldRefund = 0; }
     }
     if (dmg > 0) {
       tgt.hp -= dmg; tgt.hitFlash = 1;
@@ -404,6 +473,13 @@ export class Battle {
     this.emit('hit', { u: tgt, x: hx, y: hy, dmg, crit: !!o.crit, shielded, skill: !!o.skill, ang: o.ang ?? 0 });
     if (tgt.hp <= 0) this.kill(tgt, src);
     else if (amount > 0) {
+      for (const buff of tgt.buffs) {
+        if (buff.healOnHit && (dmg > 0 || absorbed > 0)) {
+          const before = tgt.hp;
+          this.heal(tgt, buff.healOnHit, buff.source);
+          if (tgt.hp > before) this.emit('heal', { u: tgt, amt: Math.round(tgt.hp - before), from: buff.source });
+        }
+      }
       this.ruleCombat?.enqueue(tgt, 'onDamaged', src);
       if (src && !o.ignoreMarks && dmg + absorbed > 0) this.ruleCombat?.recordHit(src, tgt, dmg + absorbed);
     }
@@ -509,7 +585,7 @@ export class Battle {
   }
 
   heal(u, amt, src = u) {
-    const scaled = this.fever ? amt * FEVER_SUPPORT : amt;
+    const scaled = amt * this.skillModifier(u, 'healTaken') * (this.fever ? FEVER_SUPPORT : 1);
     const before = u.hp;
     u.hp = Math.min(u.maxHp, u.hp + scaled);
     const actual = Math.max(0, u.hp - before);
@@ -517,10 +593,11 @@ export class Battle {
     return scaled;
   }
 
-  addShield(u, amt, dur, src = u) {
+  addShield(u, amt, dur, src = u, refund = 0) {
     if (this.fever) amt *= FEVER_SUPPORT;
     const prev = u.shield;
     u.shield = (prev > 0 ? Math.max(prev, amt) : amt);
+    if (refund || amt >= prev) u.shieldRefund = refund;
     if (src && u.shield > prev) src.healDone += (u.shield - prev);
     u.shieldT = Math.max(u.shieldT, dur);
     this.emit('shieldOn', { u });
