@@ -1,0 +1,48 @@
+{
+  "number": 61,
+  "id": "rumi",
+  "name": "루미",
+  "front": "duplicate_outer",
+  "back": "ok",
+  "front_label": "양측 칸의 방향 중복",
+  "back_label": "뚜렷한 문제 미발견",
+  "confirmed_issue": true,
+  "needs_review": false,
+  "front_frames": [
+    0,
+    2
+  ],
+  "back_frames": [],
+  "note": "확대 확인: 앞0·2 같은 쪽 얼굴·몸통 회전. 뒤는 중앙과 양측 구별.",
+  "sheet": "sheets/rumi.png",
+  "sheet_sha256": "3a3dd76aa803a29da81f383954544ae099c2484cf75d6d632fd2a88415008ebd",
+  "review_page": "../review-pages/page-08.jpg",
+  "repairFrames": [
+    2
+  ],
+  "repairPrompt": "Edit the attached existing 루미 (rumi) game sprite atlas. This is a precise DIRECTION CORRECTION, not a redesign. Match its EXACT existing clean chibi style, proportions, face and hair colors, halo shape, default/base costume, equipment, asymmetrical accessories, line weight, sparse square hair glints and simple cel shading. Do not add props, halos, hats or costumes. Preserve the same character scale and cell alignment.\n\nThe atlas is a 1536x1024 transparent RGBA image with 3 equal columns and 2 equal rows, six 512x512 cells. Correct ONLY these cells:\nCELL 2 (TOP RIGHT): FRONT-RIGHT: entire character faces diagonally toward SCREEN RIGHT, about 40 degrees away from front. Nose tip, chest, knees and toes point RIGHT; front costume and both eyes visible, far eye narrower. NOT looking left.\n\nAll OTHER cells must remain unchanged. Corrected views must match the retained references as a physical rotation of the SAME asymmetric character, NOT a simple horizontal mirror. Keep anatomical accessory and weapon handedness consistent. Rotate the WHOLE head AND torso AND feet (and chair if present); changing only pupils or halo is not sufficient. Never repeat the same-facing direction in both outer cells. The COMPLETE atlas must clearly read: TOP screen-LEFT diagonal / straight FRONT / screen-RIGHT diagonal; BOTTOM rear screen-LEFT diagonal / directly AWAY / rear screen-RIGHT diagonal. Distinguish silhouette, face plane, shoulder foreshortening and feet/chair angle. Keep both hands and all original carried equipment.\n\nOne complete full-body sprite per cell including halo and weapon. Use consistent baseline and generous genuine transparent margins, at least 16px clearance from each cell edge. Do not clip hair, halo, shoes or weapons. Output the COMPLETE 1536x1024 3x2 atlas, genuine transparency, no text, labels, grid, floor, backgrounds or cast shadow. Retain the existing fully clothed, neutral, age-appropriate character design.",
+  "reference": "/workspace/shared/bluearchive-direction-repair/originals/rumi.png",
+  "generatedFile": "/workspace/generated_images/exec-7331a665-4bd8-4435-ac99-dffbffeb025a.png",
+  "appliedFrames": [
+    2
+  ],
+  "nonTargetFramesPreservedExactly": true,
+  "directionVisualReview": "accepted",
+  "frameChecks": [
+    {
+      "frame": 2,
+      "bounds": [
+        122,
+        13,
+        340,
+        493
+      ],
+      "zeroAlphaPixels": 176867
+    }
+  ],
+  "repairedAt": "2026-11-30T09:52:50.920506+00:00",
+  "originalSha256": "3a3dd76aa803a29da81f383954544ae099c2484cf75d6d632fd2a88415008ebd",
+  "finalVisualReview": "passed",
+  "finalVisualReviewAt": "2026-11-30T10:21:50.130371+00:00",
+  "finalSha256": "8c137619f7fb3d1e15355438acb4c9d9b70f45a070eef2d540fbac7b84245e7b"
+}

@@ -1,0 +1,48 @@
+{
+  "number": 16,
+  "id": "haruka",
+  "name": "하루카",
+  "front": "duplicate_outer",
+  "back": "ok",
+  "front_label": "양측 칸의 방향 중복",
+  "back_label": "뚜렷한 문제 미발견",
+  "confirmed_issue": true,
+  "needs_review": false,
+  "front_frames": [
+    0,
+    2
+  ],
+  "back_frames": [],
+  "note": "앞0·2 같은 쪽 회전. 확대 확인에서 뒤 어깨·몸통·발은 서로 반대 회전.",
+  "sheet": "sheets/haruka.png",
+  "sheet_sha256": "b730c45de04887f0799c9f262d26a1895601f87788b7dd33d8c32bbfc1aa4b37",
+  "review_page": "../review-pages/page-02.jpg",
+  "repairFrames": [
+    2
+  ],
+  "repairPrompt": "Edit the attached existing 하루카 (haruka) game sprite atlas. This is a precise DIRECTION CORRECTION, not a redesign. Match its EXACT existing clean chibi style, proportions, face and hair colors, halo shape, default/base costume, equipment, asymmetrical accessories, line weight, sparse square hair glints and simple cel shading. Do not add props, halos, hats or costumes. Preserve the same character scale and cell alignment.\n\nThe atlas is a 1536x1024 transparent RGBA image with 3 equal columns and 2 equal rows, six 512x512 cells. Correct ONLY these cells:\nCELL 2 (TOP RIGHT): FRONT-RIGHT: entire character faces diagonally toward SCREEN RIGHT, about 40 degrees away from front. Nose tip, chest, knees and toes point RIGHT; front costume and both eyes visible, far eye narrower. NOT looking left.\n\nAll OTHER cells must remain unchanged. Corrected views must match the retained references as a physical rotation of the SAME asymmetric character, NOT a simple horizontal mirror. Keep anatomical accessory and weapon handedness consistent. Rotate the WHOLE head AND torso AND feet (and chair if present); changing only pupils or halo is not sufficient. Never repeat the same-facing direction in both outer cells. The COMPLETE atlas must clearly read: TOP screen-LEFT diagonal / straight FRONT / screen-RIGHT diagonal; BOTTOM rear screen-LEFT diagonal / directly AWAY / rear screen-RIGHT diagonal. Distinguish silhouette, face plane, shoulder foreshortening and feet/chair angle. Keep both hands and all original carried equipment.\n\nOne complete full-body sprite per cell including halo and weapon. Use consistent baseline and generous genuine transparent margins, at least 16px clearance from each cell edge. Do not clip hair, halo, shoes or weapons. Output the COMPLETE 1536x1024 3x2 atlas, genuine transparency, no text, labels, grid, floor, backgrounds or cast shadow. Retain the existing fully clothed, neutral, age-appropriate character design.",
+  "reference": "/workspace/shared/bluearchive-direction-repair/originals/haruka.png",
+  "generatedFile": "/workspace/generated_images/exec-7ecaedb0-ede3-4fab-9c55-46aecad5fc38.png",
+  "appliedFrames": [
+    2
+  ],
+  "nonTargetFramesPreservedExactly": true,
+  "directionVisualReview": "accepted",
+  "frameChecks": [
+    {
+      "frame": 2,
+      "bounds": [
+        134,
+        15,
+        354,
+        479
+      ],
+      "zeroAlphaPixels": 186211
+    }
+  ],
+  "repairedAt": "2026-11-30T09:27:33.557769+00:00",
+  "originalSha256": "b730c45de04887f0799c9f262d26a1895601f87788b7dd33d8c32bbfc1aa4b37",
+  "finalVisualReview": "passed",
+  "finalVisualReviewAt": "2026-11-30T10:21:50.130371+00:00",
+  "finalSha256": "b24d12d8f4841c201fc57f8c4b649f54cd4c411c510b84663e94be9aa5e40bfd"
+}
