@@ -10,7 +10,7 @@ import { validateSkillRules } from '../public/js/rule-schema.js';
 const artRoot = new URL('../public/units/', import.meta.url);
 const expansionRoot = new URL('bluearchive-expansion/', artRoot);
 const toonRoot = new URL('toon-pixel-test-20261117/', artRoot);
-const manifest = JSON.parse(readFileSync(new URL('completed.json', expansionRoot), 'utf8'));
+const manifest = JSON.parse(readFileSync(new URL('../../docs/unit-art/expansion-students.json', import.meta.url), 'utf8'));
 
 function pngSize(url) {
   const fd = openSync(url, 'r');

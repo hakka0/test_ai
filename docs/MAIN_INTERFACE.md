@@ -2,6 +2,7 @@
 
 - 기존 툰 20명과 추가 124명을 학생 ID로 대조해 상점, 봇 편성, 전장에 연결했습니다. PC에서 학생 툴팁을 열면 한국어 이름과 영어 이름을 함께 확인할 수 있습니다.
 - 추가 초상화와 6방향 시트는 화면에 해당 학생이 필요할 때 읽습니다. 총기 11종의 사거리와 공격 속도, 학생 능력치 환산 방법은 이미지 카탈로그에 있습니다. [학생 데이터와 이미지 카탈로그](UNIT_IMAGE_CATALOG.md)
+- 게임은 `bachess/public/units/`에서 이미지 파일을 읽습니다. 학생과 이미지의 대응표, 출처, 검수 요약은 `docs/unit-art/`에서 관리합니다. 별빛 전술 연습판의 기존 이미지는 저장소 루트의 `public/units/blue-archive/`에 있습니다.
 
 # 추가 학생 이미지 카탈로그 — 2026-12-01
 
@@ -73,7 +74,7 @@
 
 - 현재 Sites 소스인 `bachess/public`의 8인 PVP 프로젝트에 `toon-pixel-test-20261117.zip`의 캐릭터 20종을 연결합니다. 전장·상점·대기석·선택 상세·편성 미리보기에서 같은 학생의 툰 그림을 사용합니다.
 - PC판은 256px 원본 프레임을 읽고, 화면에 그릴 때 부드러운 보간을 적용합니다.
-- [게임용 이미지 출처](../bachess/public/units/toon-pixel-test-20261117/archive-source.json), [게임 설명](../bachess/README.md).
+- [게임용 이미지 출처](unit-art/toon-archive-source.json), [게임 설명](../bachess/README.md).
 
 # 샬레 오토 배틀 별도 프로젝트
 

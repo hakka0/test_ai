@@ -123,7 +123,7 @@ function drawEnemy(ctx, d, color) {
   ctx.strokeStyle = 'rgba(255,255,255,.3)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(38, 54); ctx.lineTo(58, 54); ctx.moveTo(38, 57); ctx.lineTo(58, 57); ctx.stroke();
 }
 
-const artRoot = new URL(PC_MODE ? '../units/toon-pixel-test-20261117/' : '../units/blue-archive/', import.meta.url);
+const artRoot = new URL('../units/toon-pixel-test-20261117/', import.meta.url);
 // 프레임 크기는 이미지를 자를 때 사용한다. 화면 표시 배율은 전장 렌더러가 정한다.
 export const UNIT_FRAME_SIZE = 128;
 export const UNIT_SOURCE_FRAME_SIZE = PC_MODE ? 256 : UNIT_FRAME_SIZE;
@@ -290,6 +290,7 @@ function expansionFrame(def, index) {
 }
 
 export function getImportedSprite(def, aim) {
+  if (!PC_MODE) return;
   const index = directionIndex(aim);
   if (!def.sheet && def.expansionArt) return expansionFrame(def, index);
   const key = def.sheet ?? def.imageKey;
@@ -379,9 +380,11 @@ export function drawWeapon(ctx, type) {
 // ---------- 초상화 / 아이콘 (data URL 캐시) ----------
 const urlCache = new Map();
 export function portraitURL(def, size = 96) {
-  const key = def.portrait ?? def.imageKey;
-  if (key) return pcPortraits.get(key) ?? unitPortraitURL(def).href;
-  if (def.expansionArt) return unitPortraitURL(def).href;
+  if (PC_MODE) {
+    const key = def.portrait ?? def.imageKey;
+    if (key) return pcPortraits.get(key) ?? unitPortraitURL(def).href;
+    if (def.expansionArt) return unitPortraitURL(def).href;
+  }
   const k = 'p:' + def.key + size;
   if (urlCache.has(k)) return urlCache.get(k);
   const src = getSprite(def);

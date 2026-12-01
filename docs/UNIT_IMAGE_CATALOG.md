@@ -49,34 +49,16 @@ SchaleDB의 이미지 목록과 공개 한국어·영어 보관본을 기준으�
 
 추가 초상화와 전장 시트는 필요한 학생을 볼 때 불러옵니다. 512px 프레임을 잘라 보드 표시용 256px 캔버스에 저장합니다. 이전 편집기 데이터의 이름·소속·무기가 예전 표시와 일치하는 혼용 항목은 당시 화면에 표시된 학생에게 이어집니다.
 
-## 추가 학생 파일
+## 게임 이미지와 검증 자료
 
 | 경로 | 내용 |
 | --- | --- |
-| [sheets/](../bachess/public/units/bluearchive-expansion/sheets/) | 124명의 1536×1024px 투명 RGBA 시트 |
-| [icons/](../bachess/public/units/bluearchive-expansion/icons/) | 시트 위 중앙에서 추출한 512×512px 정면 아이콘 124장 |
-| [manifest.json](../bachess/public/units/bluearchive-expansion/manifest.json) | 학생 ID, 이름, 이미지 경로, 기본 의상 참조 URL |
-| [students.csv](../bachess/public/units/bluearchive-expansion/students.csv) | 한글 이름과 파일의 대응표 |
-| [preview-all.png](../bachess/public/units/bluearchive-expansion/preview-all.png) | 추가 학생 124명 전체 미리보기 |
-| [previews/](../bachess/public/units/bluearchive-expansion/previews/) | 정면과 전장 표시 크기의 비교 |
-| [direction-repair/](../bachess/public/units/bluearchive-expansion/direction-repair/) | 52명의 방향 수정 이력, 전후 비교와 최종 검수 이미지 |
-| [repository-import.json](../bachess/public/units/bluearchive-expansion/repository-import.json) | 전달 ZIP 해시, 등록 범위와 파일 검사 결과 |
+| [추가 학생 시트](../bachess/public/units/bluearchive-expansion/sheets/) | 학생 124명의 1536×1024px 투명 RGBA 시트 |
+| [추가 학생 아이콘](../bachess/public/units/bluearchive-expansion/icons/) | 각 시트의 앞 중앙 프레임에서 추출한 512×512px 정면 아이콘 |
+| [추가 학생 대응표](unit-art/expansion-students.json) | 학생 ID, 한국어·영어 이름, 출처 URL, 시트와 아이콘 경로 |
+| [추가 학생 검수 요약](unit-art/expansion-import.json) | 전달 ZIP의 해시, 등록 수량과 파일 검사 결과 |
+| [기존 툰 이미지 출처](unit-art/toon-archive-source.json) | 툰 PNG 42개의 크기와 해시 |
 
-전장 시트 한 칸은 **512×512px**입니다. 화면 기준 윗줄은 앞 왼쪽 / 앞 중앙 / 앞 오른쪽,
-아랫줄은 뒤 왼쪽 / 뒤 중앙 / 뒤 오른쪽입니다. 기존 20명 시트의 256px 프레임과 크기가 다르므로
-이 추가 시트를 렌더러나 편집기에 연결할 때 프레임 크기를 512px로 지정해야 합니다.
+추가 시트는 3열×2행입니다. 윗줄은 앞모습, 아랫줄은 뒷모습이며 화면 기준으로 왼쪽·가운데·오른쪽 순서입니다. 학생 대응표의 이미지 경로는 `bachess/public/units/bluearchive-expansion/` 기준입니다.
 
-이번 등록에는 이미지 269개(시트 124장, 아이콘 124장, 미리보기·비교 21장)가 포함됩니다.
-방향 오류가 확인된 52명의 80개 프레임을 다시 생성한 최종본을 사용했습니다.
-그 외 72명의 그림은 이전 전달본을 유지했으며, 판단이 모호했던 13명은 이번 52명의 수정 범위에 포함되지 않습니다.
-
-이미지 아카이브 등록 당시에는 플레이 가능한 학생 등록이 별도 작업이었습니다.
-실제 PC 학생의 능력치·스킬·상점 구성은 `bachess/public/js/data.js`와 `unit-edits.js`에서 관리합니다.
-이 변경의 범위는 이미지 파일과 출처·검수 자료의 저장소 등록입니다.
-
-## 검사
-
-- 전달한 `bluearchive-base-students-124-direction-fixed.zip`의 이미지 269개가 저장소 복사본과 같은 SHA-256인지 확인했습니다. CSV 3개의 줄바꿈은 저장소 형식에 맞춰 LF로 정리했고, 나머지 출처 파일도 전달본과 일치합니다.
-- 124개 시트와 744개 프레임의 크기·RGBA 모드·투명도·잘림 여백, 정면 아이콘 124개의 픽셀 일치를 확인했습니다.
-- 방향 수정 52명의 최종 시트 해시가 생성 단계의 검수 기록과 같은지 확인했습니다.
-- `node bachess/tools/check-toon-zip.mjs`로 기존 학생 20명의 PNG 42개와 방향 프레임 120개 검사를 통과했습니다.
+방향이 잘못된 52명의 프레임 80개를 다시 생성했습니다. 6명의 7개 행은 좌우 칸을 교환했습니다. 이때의 미리보기, 작업 중 기록, 검수 이미지와 상세 결과는 이미지 등록 당시 커밋에서 확인할 수 있습니다. [추가 학생 이미지 등록 기록](https://github.com/hakka0/test_ai/tree/68ccfb63590326a18ae00cb9b6062888f42df2a2/bachess/public/units/bluearchive-expansion)

@@ -6,7 +6,7 @@ import {DEFAULT_UNITS} from '../public/js/data.js';
 import {portraitURL,getImportedSprite,UNIT_SOURCE_FRAME_SIZE} from '../public/js/sprites.js';
 
 const root=new URL('../public/units/toon-pixel-test-20261117/',import.meta.url);
-const report=JSON.parse(await readFile(new URL('archive-source.json',root),'utf8'));
+const report=JSON.parse(await readFile(new URL('../../docs/unit-art/toon-archive-source.json',import.meta.url),'utf8'));
 for(const file of report.files){
  const data=await readFile(new URL(file.file,root));
  assert.equal(createHash('sha256').update(data).digest('hex'),file.sha256,file.file);
