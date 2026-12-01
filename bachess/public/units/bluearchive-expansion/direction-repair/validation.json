@@ -1,0 +1,3853 @@
+{
+  "checkedAt": "2026-11-30T10:16:41.139974+00:00",
+  "units": 52,
+  "directionFrames": 312,
+  "regeneratedFrames": 80,
+  "layoutReorderedUnits": 6,
+  "layoutReorderedRows": 7,
+  "technicalChecks": "passed",
+  "visualReview": "passed",
+  "results": [
+    {
+      "id": "sumire",
+      "name": "스미레",
+      "regeneratedFrames": [
+        0,
+        4
+      ],
+      "reorderedRows": [],
+      "retainedArtworkPreserved": true,
+      "frames": [
+        {
+          "frame": 0,
+          "bounds": [
+            124,
+            14,
+            410,
+            486
+          ],
+          "zeroAlphaPixels": 171188
+        },
+        {
+          "frame": 1,
+          "bounds": [
+            95,
+            13,
+            414,
+            485
+          ],
+          "zeroAlphaPixels": 108229
+        },
+        {
+          "frame": 2,
+          "bounds": [
+            103,
+            13,
+            418,
+            485
+          ],
+          "zeroAlphaPixels": 117950
+        },
+        {
+          "frame": 3,
+          "bounds": [
+            127,
+            15,
+            432,
+            482
+          ],
+          "zeroAlphaPixels": 114044
+        },
+        {
+          "frame": 4,
+          "bounds": [
+            108,
+            15,
+            374,
+            482
+          ],
+          "zeroAlphaPixels": 179094
+        },
+        {
+          "frame": 5,
+          "bounds": [
+            97,
+            14,
+            361,
+            482
+          ],
+          "zeroAlphaPixels": 122158
+        }
+      ],
+      "sha256": "52315b102c3d1f2aaad086c023785d85ed156e84ea77c5aa5e9941b8a7ac5a81"
+    },
+    {
+      "id": "tsurugi",
+      "name": "츠루기",
+      "regeneratedFrames": [
+        0
+      ],
+      "reorderedRows": [],
+      "retainedArtworkPreserved": true,
+      "frames": [
+        {
+          "frame": 0,
+          "bounds": [
+            87,
+            18,
+            431,
+            491
+          ],
+          "zeroAlphaPixels": 153573
+        },
+        {
+          "frame": 1,
+          "bounds": [
+            68,
+            14,
+            442,
+            487
+          ],
+          "zeroAlphaPixels": 148097
+        },
+        {
+          "frame": 2,
+          "bounds": [
+            66,
+            17,
+            405,
+            487
+          ],
+          "zeroAlphaPixels": 156384
+        },
+        {
+          "frame": 3,
+          "bounds": [
+            98,
+            13,
+            438,
+            481
+          ],
+          "zeroAlphaPixels": 155128
+        },
+        {
+          "frame": 4,
+          "bounds": [
+            72,
+            16,
+            443,
+            481
+          ],
+          "zeroAlphaPixels": 148244
+        },
+        {
+          "frame": 5,
+          "bounds": [
+            87,
+            12,
+            418,
+            481
+          ],
+          "zeroAlphaPixels": 156776
+        }
+      ],
+      "sha256": "989e77640fb3c703c825a22a179ca280542a67dcf18782d0cb924edf707b44cd"
+    },
+    {
+      "id": "akane",
+      "name": "아카네",
+      "regeneratedFrames": [
+        1
+      ],
+      "reorderedRows": [
+        "front"
+      ],
+      "retainedArtworkPreserved": true,
+      "frames": [
+        {
+          "frame": 0,
+          "bounds": [
+            89,
+            15,
+            407,
+            481
+          ],
+          "zeroAlphaPixels": 140732
+        },
+        {
+          "frame": 1,
+          "bounds": [
+            108,
+            9,
+            407,
+            481
+          ],
+          "zeroAlphaPixels": 156157
+        },
+        {
+          "frame": 2,
+          "bounds": [
+            123,
+            15,
+            446,
+            481
+          ],
+          "zeroAlphaPixels": 138313
+        },
+        {
+          "frame": 3,
+          "bounds": [
+            138,
+            15,
+            446,
+            480
+          ],
+          "zeroAlphaPixels": 131134
+        },
+        {
+          "frame": 4,
+          "bounds": [
+            79,
+            15,
+            397,
+            480
+          ],
+          "zeroAlphaPixels": 141636
+        },
+        {
+          "frame": 5,
+          "bounds": [
+            72,
+            15,
+            389,
+            480
+          ],
+          "zeroAlphaPixels": 132767
+        }
+      ],
+      "sha256": "40bb44237557bfdf131fe7f5f0b29abd30409a84c0ba4eb25a79839134444eed"
+    },
+    {
+      "id": "chise",
+      "name": "치세",
+      "regeneratedFrames": [
+        5
+      ],
+      "reorderedRows": [
+        "front"
+      ],
+      "retainedArtworkPreserved": true,
+      "frames": [
+        {
+          "frame": 0,
+          "bounds": [
+            106,
+            19,
+            393,
+            486
+          ],
+          "zeroAlphaPixels": 167360
+        },
+        {
+          "frame": 1,
+          "bounds": [
+            111,
+            17,
+            413,
+            486
+          ],
+          "zeroAlphaPixels": 161479
+        },
+        {
+          "frame": 2,
+          "bounds": [
+            116,
+            18,
+            446,
+            486
+          ],
+          "zeroAlphaPixels": 160483
+        },
+        {
+          "frame": 3,
+          "bounds": [
+            109,
+            21,
+            431,
+            488
+          ],
+          "zeroAlphaPixels": 165447
+        },
+        {
+          "frame": 4,
+          "bounds": [
+            119,
+            22,
+            380,
+            488
+          ],
+          "zeroAlphaPixels": 173505
+        },
+        {
+          "frame": 5,
+          "bounds": [
+            112,
+            23,
+            401,
+            491
+          ],
+          "zeroAlphaPixels": 177494
+        }
+      ],
+      "sha256": "5f7ccb28eb9ef0fa9b6a78d8e9ff6cfd57852dec7bd42051bad13ad96243b019"
+    },
+    {
+      "id": "mutsuki",
+      "name": "무츠키",
+      "regeneratedFrames": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "reorderedRows": [],
+      "retainedArtworkPreserved": true,
+      "frames": [
+        {
+          "frame": 0,
+          "bounds": [
+            128,
+            17,
+            459,
+            486
+          ],
+          "zeroAlphaPixels": 139123
+        },
+        {
+          "frame": 1,
+          "bounds": [
+            112,
+            17,
+            432,
+            486
+          ],
+          "zeroAlphaPixels": 141872
+        },
+        {
+          "frame": 2,
+          "bounds": [
+            104,
+            15,
+            401,
+            488
+          ],
+          "zeroAlphaPixels": 162732
+        },
+        {
+          "frame": 3,
+          "bounds": [
+            149,
+            12,
+            402,
+            486
+          ],
+          "zeroAlphaPixels": 174587
+        },
+        {
+          "frame": 4,
+          "bounds": [
+            97,
+            14,
+            386,
+            485
+          ],
+          "zeroAlphaPixels": 165365
+        },
+        {
+          "frame": 5,
+          "bounds": [
+            111,
+            11,
+            360,
+            485
+          ],
+          "zeroAlphaPixels": 177085
+        }
+      ],
+      "sha256": "6b23eebca49179cced8501ca8d3cff25b3612c0ac0ec8c0a59cb27dc36e19212"
+    },
+    {
+      "id": "tsubaki",
+      "name": "츠바키",
+      "regeneratedFrames": [
+        2,
+        3,
+        5
+      ],
+      "reorderedRows": [],
+      "retainedArtworkPreserved": true,
+      "frames": [
+        {
+          "frame": 0,
+          "bounds": [
+            136,
+            38,
+            417,
+            447
+          ],
+          "zeroAlphaPixels": 183786
+        },
+        {
+          "frame": 1,
+          "bounds": [
+            120,
+            42,
+            394,
+            447
+          ],
+          "zeroAlphaPixels": 185747
+        },
+        {
+          "frame": 2,
+          "bounds": [
+            121,
+            38,
+            367,
+            451
+          ],
+          "zeroAlphaPixels": 190964
+        },
+        {
+          "frame": 3,
+          "bounds": [
+            157,
+            39,
+            385,
+            443
+          ],
+          "zeroAlphaPixels": 196088
+        },
+        {
+          "frame": 4,
+          "bounds": [
+            123,
+            41,
+            374,
+            437
+          ],
+          "zeroAlphaPixels": 192919
+        },
+        {
+          "frame": 5,
+          "bounds": [
+            126,
+            42,
+            359,
+            443
+          ],
+          "zeroAlphaPixels": 195365
+        }
+      ],
+      "sha256": "0277b5799aef1db0d2e07e6752bd7aae241994c81aafbdac89cf1560090ec049"
+    },
+    {
+      "id": "haruka",
+      "name": "하루카",
+      "regeneratedFrames": [
+        2
+      ],
+      "reorderedRows": [],
+      "retainedArtworkPreserved": true,
+      "frames": [
+        {
+          "frame": 0,
+          "bounds": [
+            137,
+            14,
+            390,
+            477
+          ],
+          "zeroAlphaPixels": 175667
+        },
+        {
+          "frame": 1,
+          "bounds": [
+            114,
+            11,
+            370,
+            475
+          ],
+          "zeroAlphaPixels": 175962
+        },
+        {
+          "frame": 2,
+          "bounds": [
+            134,
+            15,
+            354,
+            479
+          ],
+          "zeroAlphaPixels": 186211
+        },
+        {
+          "frame": 3,
+          "bounds": [
+            166,
+            15,
+            399,
+            483
+          ],
+          "zeroAlphaPixels": 178296
+        },
+        {
+          "frame": 4,
+          "bounds": [
+            142,
+            11,
+            391,
+            482
+          ],
+          "zeroAlphaPixels": 177504
+        },
+        {
+          "frame": 5,
+          "bounds": [
+            133,
+            15,
+            367,
+            482
+          ],
+          "zeroAlphaPixels": 184253
+        }
+      ],
+      "sha256": "b24d12d8f4841c201fc57f8c4b649f54cd4c411c510b84663e94be9aa5e40bfd"
+    },
+    {
+      "id": "asuna",
+      "name": "아스나",
+      "regeneratedFrames": [
+        2,
+        3
+      ],
+      "reorderedRows": [],
+      "retainedArtworkPreserved": true,
+      "frames": [
+        {
+          "frame": 0,
+          "bounds": [
+            117,
+            15,
+            429,
+            484
+          ],
+          "zeroAlphaPixels": 159320
+        },
+        {
+          "frame": 1,
+          "bounds": [
+            107,
+            15,
+            409,
+            484
+          ],
+          "zeroAlphaPixels": 159809
+        },
+        {
+          "frame": 2,
+          "bounds": [
+            92,
+            12,
+            369,
+            484
+          ],
+          "zeroAlphaPixels": 173718
+        },
+        {
+          "frame": 3,
+          "bounds": [
+            128,
+            13,
+            402,
+            481
+          ],
+          "zeroAlphaPixels": 175975
+        },
+        {
+          "frame": 4,
+          "bounds": [
+            97,
+            15,
+            407,
+            480
+          ],
+          "zeroAlphaPixels": 162162
+        },
+        {
+          "frame": 5,
+          "bounds": [
+            106,
+            16,
+            379,
+            480
+          ],
+          "zeroAlphaPixels": 169123
+        }
+      ],
+      "sha256": "d60cad7c45e6219ce73e4bfbbb78709e5b8f3a27fbeb40ba39d062ae4cae3211"
+    },
+    {
+      "id": "kotori",
+      "name": "코토리",
+      "regeneratedFrames": [
+        2
+      ],
+      "reorderedRows": [],
+      "retainedArtworkPreserved": true,
+      "frames": [
+        {
+          "frame": 0,
+          "bounds": [
+            108,
+            8,
+            372,
+            477
+          ],
+          "zeroAlphaPixels": 165914
+        },
+        {
+          "frame": 1,
+          "bounds": [
+            97,
+            7,
+            363,
+            476
+          ],
+          "zeroAlphaPixels": 169210
+        },
+        {
+          "frame": 2,
+          "bounds": [
+            126,
+            8,
+            360,
+            477
+          ],
+          "zeroAlphaPixels": 183772
+        },
+        {
+          "frame": 3,
+          "bounds": [
+            152,
+            7,
+            403,
+            472
+          ],
+          "zeroAlphaPixels": 169102
+        },
+        {
+          "frame": 4,
+          "bounds": [
+            137,
+            7,
+            384,
+            472
+          ],
+          "zeroAlphaPixels": 165746
+        },
+        {
+          "frame": 5,
+          "bounds": [
+            141,
+            8,
+            375,
+            471
+          ],
+          "zeroAlphaPixels": 172893
+        }
+      ],
+      "sha256": "0647c08dac04967ffce88adb2f7a767f79ce2d2485f04822aa5c0a1537011fec"
+    },
+    {
+      "id": "pina",
+      "name": "피나",
+      "regeneratedFrames": [
+        1,
+        3,
+        4
+      ],
+      "reorderedRows": [],
+      "retainedArtworkPreserved": true,
+      "frames": [
+        {
+          "frame": 0,
+          "bounds": [
+            79,
+            8,
+            413,
+            490
+          ],
+          "zeroAlphaPixels": 145780
+        },
+        {
+          "frame": 1,
+          "bounds": [
+            88,
+            6,
+            401,
+            491
+          ],
+          "zeroAlphaPixels": 175643
+        },
+        {
+          "frame": 2,
+          "bounds": [
+            110,
+            8,
+            386,
+            490
+          ],
+          "zeroAlphaPixels": 154142
+        },
+        {
+          "frame": 3,
+          "bounds": [
+            107,
+            5,
+            416,
+            491
+          ],
+          "zeroAlphaPixels": 179449
+        },
+        {
+          "frame": 4,
+          "bounds": [
+            113,
+            5,
+            420,
+            490
+          ],
+          "zeroAlphaPixels": 180758
+        },
+        {
+          "frame": 5,
+          "bounds": [
+            113,
+            7,
+            410,
+            490
+          ],
+          "zeroAlphaPixels": 136207
+        }
+      ],
+      "sha256": "dacdc5a7b3c77dcb7627d80c39265cc0f2b27a0078f48741e00de0cf8088608e"
+    },
+    {
+      "id": "hare",
+      "name": "하레",
+      "regeneratedFrames": [
+        0
+      ],
+      "reorderedRows": [],
+      "retainedArtworkPreserved": true,
+      "frames": [
+        {
+          "frame": 0,
+          "bounds": [
+            96,
+            13,
+            379,
+            483
+          ],
+          "zeroAlphaPixels": 173440
+        },
+        {
+          "frame": 1,
+          "bounds": [
+            91,
+            13,
+            393,
+            480
+          ],
+          "zeroAlphaPixels": 160966
+        },
+        {
+          "frame": 2,
+          "bounds": [
+            101,
+            13,
+            401,
+            481
+          ],
+          "zeroAlphaPixels": 163824
+        },
+        {
+          "frame": 3,
+          "bounds": [
+            111,
+            16,
+            409,
+            481
+          ],
+          "zeroAlphaPixels": 165349
+        },
+        {
+          "frame": 4,
+          "bounds": [
+            106,
+            16,
+            414,
+            481
+          ],
+          "zeroAlphaPixels": 161365
+        },
+        {
+          "frame": 5,
+          "bounds": [
+            111,
+            16,
+            384,
+            481
+          ],
+          "zeroAlphaPixels": 169035
+        }
+      ],
+      "sha256": "7f208a1836fcf118508ba4f7eada3c3a60abce930a410c7df16f6f225a6529f3"
+    },
+    {
+      "id": "chinatsu",
+      "name": "치나츠",
+      "regeneratedFrames": [
+        2,
+        3
+      ],
+      "reorderedRows": [],
+      "retainedArtworkPreserved": true,
+      "frames": [
+        {
+          "frame": 0,
+          "bounds": [
+            124,
+            4,
+            405,
+            492
+          ],
+          "zeroAlphaPixels": 172263
+        },
+        {
+          "frame": 1,
+          "bounds": [
+            109,
+            8,
+            381,
+            492
+          ],
+          "zeroAlphaPixels": 171089
+        },
+        {
+          "frame": 2,
+          "bounds": [
+            115,
+            5,
+            336,
+            492
+          ],
+          "zeroAlphaPixels": 182513
+        },
+        {
+          "frame": 3,
+          "bounds": [
+            146,
+            4,
+            366,
+            489
+          ],
+          "zeroAlphaPixels": 186239
+        },
+        {
+          "frame": 4,
+          "bounds": [
+            143,
+            7,
+            373,
+            488
+          ],
+          "zeroAlphaPixels": 176898
+        },
+        {
+          "frame": 5,
+          "bounds": [
+            147,
+            7,
+            373,
+            488
+          ],
+          "zeroAlphaPixels": 183042
+        }
+      ],
+      "sha256": "345164028692406b2e3064df75e238c3e05abdcc7410e214a1a0289940320623"
+    },
+    {
+      "id": "serina",
+      "name": "세리나",
+      "regeneratedFrames": [
+        0,
+        5
+      ],
+      "reorderedRows": [],
+      "retainedArtworkPreserved": true,
+      "frames": [
+        {
+          "frame": 0,
+          "bounds": [
+            103,
+            10,
+            383,
+            492
+          ],
+          "zeroAlphaPixels": 183078
+        },
+        {
+          "frame": 1,
+          "bounds": [
+            127,
+            9,
+            421,
+            491
+          ],
+          "zeroAlphaPixels": 167936
+        },
+        {
+          "frame": 2,
+          "bounds": [
+            118,
+            9,
+            410,
+            492
+          ],
+          "zeroAlphaPixels": 174380
+        },
+        {
+          "frame": 3,
+          "bounds": [
+            95,
+            9,
+            394,
+            487
+          ],
+          "zeroAlphaPixels": 172590
+        },
+        {
+          "frame": 4,
+          "bounds": [
+            84,
+            9,
+            371,
+            487
+          ],
+          "zeroAlphaPixels": 171071
+        },
+        {
+          "frame": 5,
+          "bounds": [
+            119,
+            8,
+            402,
+            489
+          ],
+          "zeroAlphaPixels": 183808
+        }
+      ],
+      "sha256": "3f96014ca91fd39de99bc69fb74a123e63f7260673b39fcf3c006f541357d156"
+    },
+    {
+      "id": "yoshimi",
+      "name": "요시미",
+      "regeneratedFrames": [
+        0
+      ],
+      "reorderedRows": [],
+      "retainedArtworkPreserved": true,
+      "frames": [
+        {
+          "frame": 0,
+          "bounds": [
+            150,
+            14,
+            393,
+            490
+          ],
+          "zeroAlphaPixels": 180021
+        },
+        {
+          "frame": 1,
+          "bounds": [
+            123,
+            11,
+            394,
+            489
+          ],
+          "zeroAlphaPixels": 153272
+        },
+        {
+          "frame": 2,
+          "bounds": [
+            115,
+            9,
+            358,
+            489
+          ],
+          "zeroAlphaPixels": 170929
+        },
+        {
+          "frame": 3,
+          "bounds": [
+            123,
+            10,
+            404,
+            491
+          ],
+          "zeroAlphaPixels": 172636
+        },
+        {
+          "frame": 4,
+          "bounds": [
+            123,
+            15,
+            382,
+            490
+          ],
+          "zeroAlphaPixels": 161273
+        },
+        {
+          "frame": 5,
+          "bounds": [
+            100,
+            9,
+            370,
+            492
+          ],
+          "zeroAlphaPixels": 177013
+        }
+      ],
+      "sha256": "2faee33aac908bcea731a5463c8dffca2564b1433aa4738c35e03bce13e98559"
+    },
+    {
+      "id": "hanako",
+      "name": "하나코",
+      "regeneratedFrames": [
+        0,
+        3,
+        5
+      ],
+      "reorderedRows": [],
+      "retainedArtworkPreserved": true,
+      "frames": [
+        {
+          "frame": 0,
+          "bounds": [
+            157,
+            14,
+            409,
+            481
+          ],
+          "zeroAlphaPixels": 171130
+        },
+        {
+          "frame": 1,
+          "bounds": [
+            92,
+            12,
+            398,
+            480
+          ],
+          "zeroAlphaPixels": 138336
+        },
+        {
+          "frame": 2,
+          "bounds": [
+            72,
+            10,
+            375,
+            481
+          ],
+          "zeroAlphaPixels": 141806
+        },
+        {
+          "frame": 3,
+          "bounds": [
+            128,
+            9,
+            408,
+            477
+          ],
+          "zeroAlphaPixels": 172426
+        },
+        {
+          "frame": 4,
+          "bounds": [
+            108,
+            14,
+            409,
+            476
+          ],
+          "zeroAlphaPixels": 142433
+        },
+        {
+          "frame": 5,
+          "bounds": [
+            103,
+            9,
+            382,
+            479
+          ],
+          "zeroAlphaPixels": 168961
+        }
+      ],
+      "sha256": "a2360bd0563007bf2a28be04818dcbd128a59eeb0e314a8f705298b8d860db5d"
+    },
+    {
+      "id": "mari",
+      "name": "마리",
+      "regeneratedFrames": [
+        2
+      ],
+      "reorderedRows": [
+        "back"
+      ],
+      "retainedArtworkPreserved": true,
+      "frames": [
+        {
+          "frame": 0,
+          "bounds": [
+            157,
+            10,
+            410,
+            488
+          ],
+          "zeroAlphaPixels": 177690
+        },
+        {
+          "frame": 1,
+          "bounds": [
+            126,
+            6,
+            386,
+            488
+          ],
+          "zeroAlphaPixels": 172951
+        },
+        {
+          "frame": 2,
+          "bounds": [
+            97,
+            9,
+            337,
+            489
+          ],
+          "zeroAlphaPixels": 182736
+        },
+        {
+          "frame": 3,
+          "bounds": [
+            122,
+            14,
+            341,
+            488
+          ],
+          "zeroAlphaPixels": 184610
+        },
+        {
+          "frame": 4,
+          "bounds": [
+            137,
+            13,
+            371,
+            487
+          ],
+          "zeroAlphaPixels": 181859
+        },
+        {
+          "frame": 5,
+          "bounds": [
+            166,
+            14,
+            389,
+            487
+          ],
+          "zeroAlphaPixels": 181528
+        }
+      ],
+      "sha256": "5ebc1a18c7143de50beffe69df0a3a034e776a8f8cebba6f2b7a4d7a3bbfc949"
+    },
+    {
+      "id": "hatsune_miku",
+      "name": "하츠네 미쿠",
+      "regeneratedFrames": [
+        0
+      ],
+      "reorderedRows": [],
+      "retainedArtworkPreserved": true,
+      "frames": [
+        {
+          "frame": 0,
+          "bounds": [
+            110,
+            9,
+            440,
+            486
+          ],
+          "zeroAlphaPixels": 158049
+        },
+        {
+          "frame": 1,
+          "bounds": [
+            59,
+            12,
+            453,
+            486
+          ],
+          "zeroAlphaPixels": 129542
+        },
+        {
+          "frame": 2,
+          "bounds": [
+            80,
+            12,
+            419,
+            485
+          ],
+          "zeroAlphaPixels": 144210
+        },
+        {
+          "frame": 3,
+          "bounds": [
+            117,
+            12,
+            456,
+            485
+          ],
+          "zeroAlphaPixels": 139455
+        },
+        {
+          "frame": 4,
+          "bounds": [
+            58,
+            9,
+            463,
+            485
+          ],
+          "zeroAlphaPixels": 115349
+        },
+        {
+          "frame": 5,
+          "bounds": [
+            59,
+            11,
+            398,
+            485
+          ],
+          "zeroAlphaPixels": 140205
+        }
+      ],
+      "sha256": "7c969e332fc4190431bdacfb53066382fba1ed391447a0ab41d22b109c9e9f36"
+    },
+    {
+      "id": "tomoe",
+      "name": "토모에",
+      "regeneratedFrames": [
+        2
+      ],
+      "reorderedRows": [],
+      "retainedArtworkPreserved": true,
+      "frames": [
+        {
+          "frame": 0,
+          "bounds": [
+            117,
+            10,
+            411,
+            487
+          ],
+          "zeroAlphaPixels": 155345
+        },
+        {
+          "frame": 1,
+          "bounds": [
+            88,
+            12,
+            387,
+            488
+          ],
+          "zeroAlphaPixels": 145701
+        },
+        {
+          "frame": 2,
+          "bounds": [
+            106,
+            10,
+            366,
+            490
+          ],
+          "zeroAlphaPixels": 176073
+        },
+        {
+          "frame": 3,
+          "bounds": [
+            176,
+            9,
+            419,
+            486
+          ],
+          "zeroAlphaPixels": 175944
+        },
+        {
+          "frame": 4,
+          "bounds": [
+            116,
+            9,
+            407,
+            484
+          ],
+          "zeroAlphaPixels": 149528
+        },
+        {
+          "frame": 5,
+          "bounds": [
+            115,
+            10,
+            394,
+            485
+          ],
+          "zeroAlphaPixels": 164096
+        }
+      ],
+      "sha256": "21ac2f82c0067e917a7777cae86a408c68f6d15768be5ceb2761d3e28f0d984d"
+    },
+    {
+      "id": "fubuki",
+      "name": "후부키",
+      "regeneratedFrames": [
+        5
+      ],
+      "reorderedRows": [],
+      "retainedArtworkPreserved": true,
+      "frames": [
+        {
+          "frame": 0,
+          "bounds": [
+            121,
+            12,
+            411,
+            472
+          ],
+          "zeroAlphaPixels": 158877
+        },
+        {
+          "frame": 1,
+          "bounds": [
+            108,
+            12,
+            400,
+            472
+          ],
+          "zeroAlphaPixels": 155463
+        },
+        {
+          "frame": 2,
+          "bounds": [
+            100,
+            12,
+            371,
+            473
+          ],
+          "zeroAlphaPixels": 160375
+        },
+        {
+          "frame": 3,
+          "bounds": [
+            177,
+            14,
+            410,
+            471
+          ],
+          "zeroAlphaPixels": 167091
+        },
+        {
+          "frame": 4,
+          "bounds": [
+            114,
+            13,
+            398,
+            471
+          ],
+          "zeroAlphaPixels": 158498
+        },
+        {
+          "frame": 5,
+          "bounds": [
+            101,
+            13,
+            335,
+            474
+          ],
+          "zeroAlphaPixels": 182357
+        }
+      ],
+      "sha256": "696ac00dc49dbefaea291e4bb4db54c9cac2c89adef2f39b1391bf0fa09c3ab0"
+    },
+    {
+      "id": "mimori",
+      "name": "미모리",
+      "regeneratedFrames": [
+        2,
+        3
+      ],
+      "reorderedRows": [],
+      "retainedArtworkPreserved": true,
+      "frames": [
+        {
+          "frame": 0,
+          "bounds": [
+            118,
+            4,
+            418,
+            486
+          ],
+          "zeroAlphaPixels": 156823
+        },
+        {
+          "frame": 1,
+          "bounds": [
+            110,
+            4,
+            405,
+            485
+          ],
+          "zeroAlphaPixels": 153752
+        },
+        {
+          "frame": 2,
+          "bounds": [
+            109,
+            4,
+            372,
+            487
+          ],
+          "zeroAlphaPixels": 163354
+        },
+        {
+          "frame": 3,
+          "bounds": [
+            146,
+            5,
+            386,
+            486
+          ],
+          "zeroAlphaPixels": 178977
+        },
+        {
+          "frame": 4,
+          "bounds": [
+            114,
+            6,
+            389,
+            485
+          ],
+          "zeroAlphaPixels": 162496
+        },
+        {
+          "frame": 5,
+          "bounds": [
+            122,
+            6,
+            372,
+            485
+          ],
+          "zeroAlphaPixels": 171313
+        }
+      ],
+      "sha256": "3a22f9f290c3b7416c0e7e070ed89e41b3300308ca1ef1090beb0d57726f643e"
+    },
+    {
+      "id": "ui",
+      "name": "우이",
+      "regeneratedFrames": [
+        2,
+        3
+      ],
+      "reorderedRows": [],
+      "retainedArtworkPreserved": true,
+      "frames": [
+        {
+          "frame": 0,
+          "bounds": [
+            111,
+            13,
+            419,
+            484
+          ],
+          "zeroAlphaPixels": 155559
+        },
+        {
+          "frame": 1,
+          "bounds": [
+            91,
+            12,
+            404,
+            484
+          ],
+          "zeroAlphaPixels": 149721
+        },
+        {
+          "frame": 2,
+          "bounds": [
+            87,
+            11,
+            399,
+            485
+          ],
+          "zeroAlphaPixels": 162935
+        },
+        {
+          "frame": 3,
+          "bounds": [
+            139,
+            10,
+            404,
+            481
+          ],
+          "zeroAlphaPixels": 171861
+        },
+        {
+          "frame": 4,
+          "bounds": [
+            110,
+            10,
+            401,
+            481
+          ],
+          "zeroAlphaPixels": 147837
+        },
+        {
+          "frame": 5,
+          "bounds": [
+            114,
+            9,
+            400,
+            481
+          ],
+          "zeroAlphaPixels": 156850
+        }
+      ],
+      "sha256": "98bde80e9544cef546b9b38f15dbb4f20c6c6ccc0547cd86bbf2e3dc38c882f7"
+    },
+    {
+      "id": "hinata",
+      "name": "히나타",
+      "regeneratedFrames": [
+        2,
+        3
+      ],
+      "reorderedRows": [],
+      "retainedArtworkPreserved": true,
+      "frames": [
+        {
+          "frame": 0,
+          "bounds": [
+            116,
+            7,
+            414,
+            480
+          ],
+          "zeroAlphaPixels": 163216
+        },
+        {
+          "frame": 1,
+          "bounds": [
+            102,
+            7,
+            420,
+            482
+          ],
+          "zeroAlphaPixels": 156188
+        },
+        {
+          "frame": 2,
+          "bounds": [
+            87,
+            6,
+            377,
+            483
+          ],
+          "zeroAlphaPixels": 117486
+        },
+        {
+          "frame": 3,
+          "bounds": [
+            107,
+            8,
+            426,
+            482
+          ],
+          "zeroAlphaPixels": 53164
+        },
+        {
+          "frame": 4,
+          "bounds": [
+            92,
+            9,
+            412,
+            481
+          ],
+          "zeroAlphaPixels": 159066
+        },
+        {
+          "frame": 5,
+          "bounds": [
+            91,
+            10,
+            399,
+            481
+          ],
+          "zeroAlphaPixels": 168011
+        }
+      ],
+      "sha256": "cc90dbf8eda01584a267ca7ff3e7441fc22baa1d7b655902cfb5f56365f8fb25"
+    },
+    {
+      "id": "kanna",
+      "name": "칸나",
+      "regeneratedFrames": [
+        2
+      ],
+      "reorderedRows": [],
+      "retainedArtworkPreserved": true,
+      "frames": [
+        {
+          "frame": 0,
+          "bounds": [
+            174,
+            12,
+            417,
+            481
+          ],
+          "zeroAlphaPixels": 181184
+        },
+        {
+          "frame": 1,
+          "bounds": [
+            149,
+            12,
+            370,
+            481
+          ],
+          "zeroAlphaPixels": 183511
+        },
+        {
+          "frame": 2,
+          "bounds": [
+            94,
+            11,
+            320,
+            483
+          ],
+          "zeroAlphaPixels": 185750
+        },
+        {
+          "frame": 3,
+          "bounds": [
+            192,
+            11,
+            397,
+            478
+          ],
+          "zeroAlphaPixels": 189992
+        },
+        {
+          "frame": 4,
+          "bounds": [
+            144,
+            11,
+            372,
+            478
+          ],
+          "zeroAlphaPixels": 186758
+        },
+        {
+          "frame": 5,
+          "bounds": [
+            118,
+            11,
+            350,
+            478
+          ],
+          "zeroAlphaPixels": 185933
+        }
+      ],
+      "sha256": "38e3d48b9f2855f7115a25337a9a6fb375f4463f434cb576c729e41e615f6e27"
+    },
+    {
+      "id": "nagisa",
+      "name": "나기사",
+      "regeneratedFrames": [
+        1
+      ],
+      "reorderedRows": [],
+      "retainedArtworkPreserved": true,
+      "frames": [
+        {
+          "frame": 0,
+          "bounds": [
+            72,
+            8,
+            447,
+            490
+          ],
+          "zeroAlphaPixels": 123293
+        },
+        {
+          "frame": 1,
+          "bounds": [
+            43,
+            8,
+            407,
+            491
+          ],
+          "zeroAlphaPixels": 138554
+        },
+        {
+          "frame": 2,
+          "bounds": [
+            54,
+            8,
+            427,
+            490
+          ],
+          "zeroAlphaPixels": 129108
+        },
+        {
+          "frame": 3,
+          "bounds": [
+            82,
+            10,
+            448,
+            482
+          ],
+          "zeroAlphaPixels": 126178
+        },
+        {
+          "frame": 4,
+          "bounds": [
+            59,
+            9,
+            416,
+            481
+          ],
+          "zeroAlphaPixels": 126742
+        },
+        {
+          "frame": 5,
+          "bounds": [
+            62,
+            9,
+            430,
+            482
+          ],
+          "zeroAlphaPixels": 128368
+        }
+      ],
+      "sha256": "f2a83688b65b74b306bd69413b6a54d7348301e2e0f9afff7ff9f1a127abc746"
+    },
+    {
+      "id": "kaho",
+      "name": "카호",
+      "regeneratedFrames": [
+        2,
+        3
+      ],
+      "reorderedRows": [],
+      "retainedArtworkPreserved": true,
+      "frames": [
+        {
+          "frame": 0,
+          "bounds": [
+            145,
+            14,
+            400,
+            479
+          ],
+          "zeroAlphaPixels": 158132
+        },
+        {
+          "frame": 1,
+          "bounds": [
+            134,
+            14,
+            385,
+            479
+          ],
+          "zeroAlphaPixels": 160069
+        },
+        {
+          "frame": 2,
+          "bounds": [
+            82,
+            11,
+            329,
+            481
+          ],
+          "zeroAlphaPixels": 175286
+        },
+        {
+          "frame": 3,
+          "bounds": [
+            162,
+            13,
+            384,
+            485
+          ],
+          "zeroAlphaPixels": 181759
+        },
+        {
+          "frame": 4,
+          "bounds": [
+            131,
+            15,
+            378,
+            480
+          ],
+          "zeroAlphaPixels": 160525
+        },
+        {
+          "frame": 5,
+          "bounds": [
+            124,
+            15,
+            363,
+            480
+          ],
+          "zeroAlphaPixels": 168272
+        }
+      ],
+      "sha256": "fb61ae226e113e3dda9b346e24af1fb20f4b3937b0ced709337cb9392f21715e"
+    },
+    {
+      "id": "reisa",
+      "name": "레이사",
+      "regeneratedFrames": [
+        2
+      ],
+      "reorderedRows": [],
+      "retainedArtworkPreserved": true,
+      "frames": [
+        {
+          "frame": 0,
+          "bounds": [
+            146,
+            18,
+            437,
+            481
+          ],
+          "zeroAlphaPixels": 154449
+        },
+        {
+          "frame": 1,
+          "bounds": [
+            121,
+            18,
+            394,
+            482
+          ],
+          "zeroAlphaPixels": 149258
+        },
+        {
+          "frame": 2,
+          "bounds": [
+            78,
+            19,
+            337,
+            485
+          ],
+          "zeroAlphaPixels": 177517
+        },
+        {
+          "frame": 3,
+          "bounds": [
+            183,
+            16,
+            420,
+            485
+          ],
+          "zeroAlphaPixels": 173468
+        },
+        {
+          "frame": 4,
+          "bounds": [
+            119,
+            17,
+            379,
+            484
+          ],
+          "zeroAlphaPixels": 164458
+        },
+        {
+          "frame": 5,
+          "bounds": [
+            87,
+            14,
+            359,
+            485
+          ],
+          "zeroAlphaPixels": 166376
+        }
+      ],
+      "sha256": "df1eaad86152cc4c43907f0b943f1af56dfb0f26ae33f8ad3f8d1d3407e9d017"
+    },
+    {
+      "id": "rumi",
+      "name": "루미",
+      "regeneratedFrames": [
+        2
+      ],
+      "reorderedRows": [],
+      "retainedArtworkPreserved": true,
+      "frames": [
+        {
+          "frame": 0,
+          "bounds": [
+            151,
+            13,
+            384,
+            491
+          ],
+          "zeroAlphaPixels": 160037
+        },
+        {
+          "frame": 1,
+          "bounds": [
+            135,
+            13,
+            368,
+            492
+          ],
+          "zeroAlphaPixels": 156720
+        },
+        {
+          "frame": 2,
+          "bounds": [
+            122,
+            13,
+            340,
+            493
+          ],
+          "zeroAlphaPixels": 176867
+        },
+        {
+          "frame": 3,
+          "bounds": [
+            149,
+            15,
+            366,
+            490
+          ],
+          "zeroAlphaPixels": 172297
+        },
+        {
+          "frame": 4,
+          "bounds": [
+            135,
+            15,
+            370,
+            491
+          ],
+          "zeroAlphaPixels": 161022
+        },
+        {
+          "frame": 5,
+          "bounds": [
+            139,
+            16,
+            358,
+            490
+          ],
+          "zeroAlphaPixels": 163653
+        }
+      ],
+      "sha256": "8c137619f7fb3d1e15355438acb4c9d9b70f45a070eef2d540fbac7b84245e7b"
+    },
+    {
+      "id": "mina",
+      "name": "미나",
+      "regeneratedFrames": [
+        2,
+        4,
+        5
+      ],
+      "reorderedRows": [],
+      "retainedArtworkPreserved": true,
+      "frames": [
+        {
+          "frame": 0,
+          "bounds": [
+            149,
+            14,
+            403,
+            480
+          ],
+          "zeroAlphaPixels": 167297
+        },
+        {
+          "frame": 1,
+          "bounds": [
+            122,
+            18,
+            376,
+            480
+          ],
+          "zeroAlphaPixels": 167831
+        },
+        {
+          "frame": 2,
+          "bounds": [
+            143,
+            19,
+            369,
+            479
+          ],
+          "zeroAlphaPixels": 191966
+        },
+        {
+          "frame": 3,
+          "bounds": [
+            160,
+            16,
+            394,
+            483
+          ],
+          "zeroAlphaPixels": 175499
+        },
+        {
+          "frame": 4,
+          "bounds": [
+            154,
+            20,
+            359,
+            479
+          ],
+          "zeroAlphaPixels": 195432
+        },
+        {
+          "frame": 5,
+          "bounds": [
+            146,
+            20,
+            364,
+            479
+          ],
+          "zeroAlphaPixels": 198596
+        }
+      ],
+      "sha256": "2cbc48e373bcc94eaf6fe34bbe2a1594fe42c538c5c99b805dba8b1be6c2beb8"
+    },
+    {
+      "id": "ichika",
+      "name": "이치카",
+      "regeneratedFrames": [
+        2
+      ],
+      "reorderedRows": [],
+      "retainedArtworkPreserved": true,
+      "frames": [
+        {
+          "frame": 0,
+          "bounds": [
+            111,
+            13,
+            441,
+            482
+          ],
+          "zeroAlphaPixels": 171815
+        },
+        {
+          "frame": 1,
+          "bounds": [
+            89,
+            13,
+            419,
+            482
+          ],
+          "zeroAlphaPixels": 172102
+        },
+        {
+          "frame": 2,
+          "bounds": [
+            72,
+            11,
+            345,
+            486
+          ],
+          "zeroAlphaPixels": 180534
+        },
+        {
+          "frame": 3,
+          "bounds": [
+            117,
+            16,
+            425,
+            482
+          ],
+          "zeroAlphaPixels": 176317
+        },
+        {
+          "frame": 4,
+          "bounds": [
+            90,
+            17,
+            423,
+            483
+          ],
+          "zeroAlphaPixels": 172961
+        },
+        {
+          "frame": 5,
+          "bounds": [
+            77,
+            22,
+            395,
+            482
+          ],
+          "zeroAlphaPixels": 176955
+        }
+      ],
+      "sha256": "306dee0d63bae32ec4d4c780d23780a4fcbcf42712bbaf579ff91902b094ec30"
+    },
+    {
+      "id": "misaka_mikoto",
+      "name": "미사카 미코토",
+      "regeneratedFrames": [
+        0,
+        5
+      ],
+      "reorderedRows": [],
+      "retainedArtworkPreserved": true,
+      "frames": [
+        {
+          "frame": 0,
+          "bounds": [
+            162,
+            62,
+            385,
+            489
+          ],
+          "zeroAlphaPixels": 186514
+        },
+        {
+          "frame": 1,
+          "bounds": [
+            142,
+            62,
+            363,
+            487
+          ],
+          "zeroAlphaPixels": 191004
+        },
+        {
+          "frame": 2,
+          "bounds": [
+            134,
+            62,
+            357,
+            488
+          ],
+          "zeroAlphaPixels": 191045
+        },
+        {
+          "frame": 3,
+          "bounds": [
+            166,
+            59,
+            370,
+            486
+          ],
+          "zeroAlphaPixels": 190962
+        },
+        {
+          "frame": 4,
+          "bounds": [
+            149,
+            59,
+            362,
+            486
+          ],
+          "zeroAlphaPixels": 194092
+        },
+        {
+          "frame": 5,
+          "bounds": [
+            141,
+            59,
+            349,
+            487
+          ],
+          "zeroAlphaPixels": 188097
+        }
+      ],
+      "sha256": "60f6e1890ff5dc9718a10b0ff7d32154dd00cbabc9538f9f83d365793039cf1a"
+    },
+    {
+      "id": "shokuhou_misaki",
+      "name": "쇼쿠호 미사키",
+      "regeneratedFrames": [
+        2
+      ],
+      "reorderedRows": [],
+      "retainedArtworkPreserved": true,
+      "frames": [
+        {
+          "frame": 0,
+          "bounds": [
+            100,
+            70,
+            394,
+            483
+          ],
+          "zeroAlphaPixels": 169864
+        },
+        {
+          "frame": 1,
+          "bounds": [
+            99,
+            70,
+            380,
+            484
+          ],
+          "zeroAlphaPixels": 168463
+        },
+        {
+          "frame": 2,
+          "bounds": [
+            79,
+            69,
+            350,
+            484
+          ],
+          "zeroAlphaPixels": 184277
+        },
+        {
+          "frame": 3,
+          "bounds": [
+            172,
+            70,
+            425,
+            484
+          ],
+          "zeroAlphaPixels": 175615
+        },
+        {
+          "frame": 4,
+          "bounds": [
+            110,
+            71,
+            407,
+            485
+          ],
+          "zeroAlphaPixels": 164574
+        },
+        {
+          "frame": 5,
+          "bounds": [
+            90,
+            70,
+            354,
+            484
+          ],
+          "zeroAlphaPixels": 179236
+        }
+      ],
+      "sha256": "96a5996f4b4857677855a947bb78f341744d486f654f858a0bdf2663b97d07f3"
+    },
+    {
+      "id": "renge",
+      "name": "렌게",
+      "regeneratedFrames": [
+        4,
+        5
+      ],
+      "reorderedRows": [
+        "front"
+      ],
+      "retainedArtworkPreserved": true,
+      "frames": [
+        {
+          "frame": 0,
+          "bounds": [
+            76,
+            10,
+            368,
+            478
+          ],
+          "zeroAlphaPixels": 158367
+        },
+        {
+          "frame": 1,
+          "bounds": [
+            88,
+            11,
+            405,
+            479
+          ],
+          "zeroAlphaPixels": 150784
+        },
+        {
+          "frame": 2,
+          "bounds": [
+            122,
+            10,
+            443,
+            479
+          ],
+          "zeroAlphaPixels": 144953
+        },
+        {
+          "frame": 3,
+          "bounds": [
+            138,
+            10,
+            430,
+            481
+          ],
+          "zeroAlphaPixels": 140957
+        },
+        {
+          "frame": 4,
+          "bounds": [
+            123,
+            8,
+            389,
+            487
+          ],
+          "zeroAlphaPixels": 176331
+        },
+        {
+          "frame": 5,
+          "bounds": [
+            98,
+            9,
+            370,
+            487
+          ],
+          "zeroAlphaPixels": 174244
+        }
+      ],
+      "sha256": "0079490b8b4283d6040b54481d4ca70fd7dd8a2a26c6bb30df267c5f73dcd50d"
+    },
+    {
+      "id": "kikyou",
+      "name": "키쿄",
+      "regeneratedFrames": [
+        5
+      ],
+      "reorderedRows": [
+        "front"
+      ],
+      "retainedArtworkPreserved": true,
+      "frames": [
+        {
+          "frame": 0,
+          "bounds": [
+            114,
+            10,
+            387,
+            482
+          ],
+          "zeroAlphaPixels": 172639
+        },
+        {
+          "frame": 1,
+          "bounds": [
+            115,
+            8,
+            403,
+            482
+          ],
+          "zeroAlphaPixels": 167714
+        },
+        {
+          "frame": 2,
+          "bounds": [
+            123,
+            11,
+            417,
+            483
+          ],
+          "zeroAlphaPixels": 167862
+        },
+        {
+          "frame": 3,
+          "bounds": [
+            126,
+            10,
+            399,
+            484
+          ],
+          "zeroAlphaPixels": 158416
+        },
+        {
+          "frame": 4,
+          "bounds": [
+            117,
+            12,
+            398,
+            484
+          ],
+          "zeroAlphaPixels": 150890
+        },
+        {
+          "frame": 5,
+          "bounds": [
+            129,
+            11,
+            349,
+            484
+          ],
+          "zeroAlphaPixels": 189566
+        }
+      ],
+      "sha256": "fff0e26c7c1feda55d5747a3c20cada2545cf57349ff877a2b30261aa99053fb"
+    },
+    {
+      "id": "reijo",
+      "name": "레이죠",
+      "regeneratedFrames": [
+        2,
+        3,
+        4
+      ],
+      "reorderedRows": [],
+      "retainedArtworkPreserved": true,
+      "frames": [
+        {
+          "frame": 0,
+          "bounds": [
+            164,
+            12,
+            400,
+            486
+          ],
+          "zeroAlphaPixels": 179353
+        },
+        {
+          "frame": 1,
+          "bounds": [
+            139,
+            12,
+            372,
+            486
+          ],
+          "zeroAlphaPixels": 177996
+        },
+        {
+          "frame": 2,
+          "bounds": [
+            110,
+            12,
+            340,
+            486
+          ],
+          "zeroAlphaPixels": 182939
+        },
+        {
+          "frame": 3,
+          "bounds": [
+            154,
+            11,
+            373,
+            486
+          ],
+          "zeroAlphaPixels": 189171
+        },
+        {
+          "frame": 4,
+          "bounds": [
+            134,
+            11,
+            365,
+            486
+          ],
+          "zeroAlphaPixels": 183703
+        },
+        {
+          "frame": 5,
+          "bounds": [
+            110,
+            14,
+            339,
+            486
+          ],
+          "zeroAlphaPixels": 181347
+        }
+      ],
+      "sha256": "71ccd0a5358901dff80d1c1ea63b1dc02ded8632c059feb4a9205c18c3a1bad4"
+    },
+    {
+      "id": "kisaki",
+      "name": "키사키",
+      "regeneratedFrames": [
+        0,
+        5
+      ],
+      "reorderedRows": [],
+      "retainedArtworkPreserved": true,
+      "frames": [
+        {
+          "frame": 0,
+          "bounds": [
+            157,
+            10,
+            391,
+            490
+          ],
+          "zeroAlphaPixels": 179689
+        },
+        {
+          "frame": 1,
+          "bounds": [
+            120,
+            11,
+            369,
+            488
+          ],
+          "zeroAlphaPixels": 162081
+        },
+        {
+          "frame": 2,
+          "bounds": [
+            119,
+            10,
+            367,
+            488
+          ],
+          "zeroAlphaPixels": 162879
+        },
+        {
+          "frame": 3,
+          "bounds": [
+            160,
+            8,
+            391,
+            486
+          ],
+          "zeroAlphaPixels": 165647
+        },
+        {
+          "frame": 4,
+          "bounds": [
+            150,
+            10,
+            370,
+            486
+          ],
+          "zeroAlphaPixels": 169592
+        },
+        {
+          "frame": 5,
+          "bounds": [
+            150,
+            9,
+            362,
+            487
+          ],
+          "zeroAlphaPixels": 187679
+        }
+      ],
+      "sha256": "d5887eb798db5f76a486a67b66c00567ca362f1bdabd7eb3b422e731bfc6aa53"
+    },
+    {
+      "id": "rio",
+      "name": "리오",
+      "regeneratedFrames": [
+        2
+      ],
+      "reorderedRows": [],
+      "retainedArtworkPreserved": true,
+      "frames": [
+        {
+          "frame": 0,
+          "bounds": [
+            150,
+            22,
+            444,
+            477
+          ],
+          "zeroAlphaPixels": 165155
+        },
+        {
+          "frame": 1,
+          "bounds": [
+            112,
+            22,
+            399,
+            477
+          ],
+          "zeroAlphaPixels": 164858
+        },
+        {
+          "frame": 2,
+          "bounds": [
+            69,
+            21,
+            336,
+            483
+          ],
+          "zeroAlphaPixels": 174175
+        },
+        {
+          "frame": 3,
+          "bounds": [
+            181,
+            23,
+            442,
+            475
+          ],
+          "zeroAlphaPixels": 170398
+        },
+        {
+          "frame": 4,
+          "bounds": [
+            108,
+            24,
+            401,
+            474
+          ],
+          "zeroAlphaPixels": 156140
+        },
+        {
+          "frame": 5,
+          "bounds": [
+            73,
+            24,
+            334,
+            476
+          ],
+          "zeroAlphaPixels": 165216
+        }
+      ],
+      "sha256": "c59bca9ff7f6a46f7214cfde84990b48cd7ccbbcf519dbe5aa06fc9f6d7d2680"
+    },
+    {
+      "id": "rei",
+      "name": "레이",
+      "regeneratedFrames": [
+        0
+      ],
+      "reorderedRows": [],
+      "retainedArtworkPreserved": true,
+      "frames": [
+        {
+          "frame": 0,
+          "bounds": [
+            140,
+            14,
+            397,
+            492
+          ],
+          "zeroAlphaPixels": 181850
+        },
+        {
+          "frame": 1,
+          "bounds": [
+            109,
+            11,
+            379,
+            490
+          ],
+          "zeroAlphaPixels": 165288
+        },
+        {
+          "frame": 2,
+          "bounds": [
+            105,
+            14,
+            375,
+            491
+          ],
+          "zeroAlphaPixels": 169308
+        },
+        {
+          "frame": 3,
+          "bounds": [
+            149,
+            16,
+            404,
+            489
+          ],
+          "zeroAlphaPixels": 176204
+        },
+        {
+          "frame": 4,
+          "bounds": [
+            133,
+            16,
+            374,
+            489
+          ],
+          "zeroAlphaPixels": 175593
+        },
+        {
+          "frame": 5,
+          "bounds": [
+            110,
+            17,
+            363,
+            489
+          ],
+          "zeroAlphaPixels": 179006
+        }
+      ],
+      "sha256": "d4651063d9d8d85e2dac3907cb49d65f83311e3b0ac4b5802806fd9263c5b61e"
+    },
+    {
+      "id": "nozomi",
+      "name": "노조미",
+      "regeneratedFrames": [
+        2
+      ],
+      "reorderedRows": [],
+      "retainedArtworkPreserved": true,
+      "frames": [
+        {
+          "frame": 0,
+          "bounds": [
+            136,
+            19,
+            417,
+            492
+          ],
+          "zeroAlphaPixels": 154314
+        },
+        {
+          "frame": 1,
+          "bounds": [
+            114,
+            19,
+            405,
+            492
+          ],
+          "zeroAlphaPixels": 151198
+        },
+        {
+          "frame": 2,
+          "bounds": [
+            90,
+            18,
+            375,
+            493
+          ],
+          "zeroAlphaPixels": 173637
+        },
+        {
+          "frame": 3,
+          "bounds": [
+            174,
+            15,
+            428,
+            481
+          ],
+          "zeroAlphaPixels": 176646
+        },
+        {
+          "frame": 4,
+          "bounds": [
+            103,
+            16,
+            409,
+            481
+          ],
+          "zeroAlphaPixels": 160506
+        },
+        {
+          "frame": 5,
+          "bounds": [
+            85,
+            16,
+            337,
+            481
+          ],
+          "zeroAlphaPixels": 168161
+        }
+      ],
+      "sha256": "e71bc90953e791ac8411b7ff46b8d6ed62523b7284086ef372e76b2a62241109"
+    },
+    {
+      "id": "eri",
+      "name": "에리",
+      "regeneratedFrames": [
+        3,
+        4
+      ],
+      "reorderedRows": [],
+      "retainedArtworkPreserved": true,
+      "frames": [
+        {
+          "frame": 0,
+          "bounds": [
+            122,
+            18,
+            432,
+            486
+          ],
+          "zeroAlphaPixels": 160234
+        },
+        {
+          "frame": 1,
+          "bounds": [
+            96,
+            17,
+            411,
+            486
+          ],
+          "zeroAlphaPixels": 156883
+        },
+        {
+          "frame": 2,
+          "bounds": [
+            109,
+            18,
+            419,
+            486
+          ],
+          "zeroAlphaPixels": 160673
+        },
+        {
+          "frame": 3,
+          "bounds": [
+            153,
+            17,
+            432,
+            489
+          ],
+          "zeroAlphaPixels": 173558
+        },
+        {
+          "frame": 4,
+          "bounds": [
+            116,
+            14,
+            393,
+            489
+          ],
+          "zeroAlphaPixels": 169226
+        },
+        {
+          "frame": 5,
+          "bounds": [
+            102,
+            18,
+            377,
+            488
+          ],
+          "zeroAlphaPixels": 162283
+        }
+      ],
+      "sha256": "110d27aefe0e21351bfe02606c3ef0e11c245cb621bead74dcd80e6c9068bba2"
+    },
+    {
+      "id": "subaru",
+      "name": "스바루",
+      "regeneratedFrames": [
+        0
+      ],
+      "reorderedRows": [],
+      "retainedArtworkPreserved": true,
+      "frames": [
+        {
+          "frame": 0,
+          "bounds": [
+            142,
+            14,
+            393,
+            497
+          ],
+          "zeroAlphaPixels": 185588
+        },
+        {
+          "frame": 1,
+          "bounds": [
+            149,
+            12,
+            385,
+            494
+          ],
+          "zeroAlphaPixels": 182337
+        },
+        {
+          "frame": 2,
+          "bounds": [
+            114,
+            15,
+            375,
+            493
+          ],
+          "zeroAlphaPixels": 183357
+        },
+        {
+          "frame": 3,
+          "bounds": [
+            121,
+            11,
+            401,
+            493
+          ],
+          "zeroAlphaPixels": 184148
+        },
+        {
+          "frame": 4,
+          "bounds": [
+            108,
+            10,
+            358,
+            493
+          ],
+          "zeroAlphaPixels": 184472
+        },
+        {
+          "frame": 5,
+          "bounds": [
+            138,
+            17,
+            404,
+            493
+          ],
+          "zeroAlphaPixels": 184893
+        }
+      ],
+      "sha256": "7c874f0e87ca85eebf8e6a379b3093a612b1ca55ff06a43a9dae1a1721989867"
+    },
+    {
+      "id": "takane",
+      "name": "타카네",
+      "regeneratedFrames": [
+        2
+      ],
+      "reorderedRows": [],
+      "retainedArtworkPreserved": true,
+      "frames": [
+        {
+          "frame": 0,
+          "bounds": [
+            125,
+            18,
+            427,
+            485
+          ],
+          "zeroAlphaPixels": 168945
+        },
+        {
+          "frame": 1,
+          "bounds": [
+            92,
+            18,
+            404,
+            485
+          ],
+          "zeroAlphaPixels": 166575
+        },
+        {
+          "frame": 2,
+          "bounds": [
+            86,
+            18,
+            359,
+            489
+          ],
+          "zeroAlphaPixels": 176238
+        },
+        {
+          "frame": 3,
+          "bounds": [
+            152,
+            14,
+            394,
+            488
+          ],
+          "zeroAlphaPixels": 177688
+        },
+        {
+          "frame": 4,
+          "bounds": [
+            104,
+            14,
+            380,
+            485
+          ],
+          "zeroAlphaPixels": 172368
+        },
+        {
+          "frame": 5,
+          "bounds": [
+            89,
+            14,
+            344,
+            488
+          ],
+          "zeroAlphaPixels": 177035
+        }
+      ],
+      "sha256": "eb2ce571942a676bdc8afc621900c16e3a4778f5e60cdc97134eb0164db4cd32"
+    },
+    {
+      "id": "yakumo",
+      "name": "야쿠모",
+      "regeneratedFrames": [
+        2
+      ],
+      "reorderedRows": [],
+      "retainedArtworkPreserved": true,
+      "frames": [
+        {
+          "frame": 0,
+          "bounds": [
+            150,
+            7,
+            397,
+            482
+          ],
+          "zeroAlphaPixels": 173923
+        },
+        {
+          "frame": 1,
+          "bounds": [
+            126,
+            7,
+            366,
+            482
+          ],
+          "zeroAlphaPixels": 178607
+        },
+        {
+          "frame": 2,
+          "bounds": [
+            117,
+            8,
+            351,
+            485
+          ],
+          "zeroAlphaPixels": 178616
+        },
+        {
+          "frame": 3,
+          "bounds": [
+            149,
+            9,
+            373,
+            483
+          ],
+          "zeroAlphaPixels": 179674
+        },
+        {
+          "frame": 4,
+          "bounds": [
+            133,
+            11,
+            365,
+            483
+          ],
+          "zeroAlphaPixels": 180859
+        },
+        {
+          "frame": 5,
+          "bounds": [
+            123,
+            9,
+            367,
+            484
+          ],
+          "zeroAlphaPixels": 173241
+        }
+      ],
+      "sha256": "a6e9fc3f3be5fa852746882d1bfff4a21a520f3a6b2448f271d9540250c60bd5"
+    },
+    {
+      "id": "kei",
+      "name": "케이",
+      "regeneratedFrames": [
+        2,
+        3
+      ],
+      "reorderedRows": [],
+      "retainedArtworkPreserved": true,
+      "frames": [
+        {
+          "frame": 0,
+          "bounds": [
+            108,
+            20,
+            477,
+            482
+          ],
+          "zeroAlphaPixels": 156317
+        },
+        {
+          "frame": 1,
+          "bounds": [
+            80,
+            20,
+            446,
+            482
+          ],
+          "zeroAlphaPixels": 150693
+        },
+        {
+          "frame": 2,
+          "bounds": [
+            83,
+            18,
+            444,
+            485
+          ],
+          "zeroAlphaPixels": 164485
+        },
+        {
+          "frame": 3,
+          "bounds": [
+            89,
+            22,
+            437,
+            482
+          ],
+          "zeroAlphaPixels": 173039
+        },
+        {
+          "frame": 4,
+          "bounds": [
+            57,
+            26,
+            410,
+            481
+          ],
+          "zeroAlphaPixels": 152938
+        },
+        {
+          "frame": 5,
+          "bounds": [
+            53,
+            24,
+            383,
+            481
+          ],
+          "zeroAlphaPixels": 160047
+        }
+      ],
+      "sha256": "573edfe49cec3a976c57bcacfede6fc4a14a5316d8ddc0ed066da9250a635aaa"
+    },
+    {
+      "id": "konoka",
+      "name": "코노카",
+      "regeneratedFrames": [
+        3
+      ],
+      "reorderedRows": [],
+      "retainedArtworkPreserved": true,
+      "frames": [
+        {
+          "frame": 0,
+          "bounds": [
+            154,
+            16,
+            402,
+            486
+          ],
+          "zeroAlphaPixels": 176406
+        },
+        {
+          "frame": 1,
+          "bounds": [
+            136,
+            16,
+            382,
+            486
+          ],
+          "zeroAlphaPixels": 175676
+        },
+        {
+          "frame": 2,
+          "bounds": [
+            116,
+            16,
+            353,
+            486
+          ],
+          "zeroAlphaPixels": 182416
+        },
+        {
+          "frame": 3,
+          "bounds": [
+            148,
+            13,
+            383,
+            487
+          ],
+          "zeroAlphaPixels": 187001
+        },
+        {
+          "frame": 4,
+          "bounds": [
+            127,
+            16,
+            369,
+            485
+          ],
+          "zeroAlphaPixels": 172844
+        },
+        {
+          "frame": 5,
+          "bounds": [
+            116,
+            16,
+            356,
+            485
+          ],
+          "zeroAlphaPixels": 180448
+        }
+      ],
+      "sha256": "f4315b5b6be6bf47ea302a6c6099b97f9511700386f6223b6005e08769cd74f6"
+    },
+    {
+      "id": "otogi",
+      "name": "오토기",
+      "regeneratedFrames": [
+        0
+      ],
+      "reorderedRows": [],
+      "retainedArtworkPreserved": true,
+      "frames": [
+        {
+          "frame": 0,
+          "bounds": [
+            71,
+            9,
+            385,
+            480
+          ],
+          "zeroAlphaPixels": 185041
+        },
+        {
+          "frame": 1,
+          "bounds": [
+            108,
+            9,
+            380,
+            480
+          ],
+          "zeroAlphaPixels": 177592
+        },
+        {
+          "frame": 2,
+          "bounds": [
+            122,
+            10,
+            403,
+            480
+          ],
+          "zeroAlphaPixels": 178226
+        },
+        {
+          "frame": 3,
+          "bounds": [
+            117,
+            10,
+            420,
+            480
+          ],
+          "zeroAlphaPixels": 174107
+        },
+        {
+          "frame": 4,
+          "bounds": [
+            119,
+            9,
+            387,
+            480
+          ],
+          "zeroAlphaPixels": 176897
+        },
+        {
+          "frame": 5,
+          "bounds": [
+            109,
+            12,
+            395,
+            481
+          ],
+          "zeroAlphaPixels": 179584
+        }
+      ],
+      "sha256": "cd98a360005c649e29e2fa555874c0811e48c03a6aefde408625def6015f2593"
+    },
+    {
+      "id": "erika",
+      "name": "에리카",
+      "regeneratedFrames": [
+        5
+      ],
+      "reorderedRows": [],
+      "retainedArtworkPreserved": true,
+      "frames": [
+        {
+          "frame": 0,
+          "bounds": [
+            144,
+            12,
+            402,
+            486
+          ],
+          "zeroAlphaPixels": 167781
+        },
+        {
+          "frame": 1,
+          "bounds": [
+            119,
+            12,
+            370,
+            486
+          ],
+          "zeroAlphaPixels": 161791
+        },
+        {
+          "frame": 2,
+          "bounds": [
+            100,
+            12,
+            341,
+            486
+          ],
+          "zeroAlphaPixels": 174410
+        },
+        {
+          "frame": 3,
+          "bounds": [
+            167,
+            8,
+            417,
+            489
+          ],
+          "zeroAlphaPixels": 164836
+        },
+        {
+          "frame": 4,
+          "bounds": [
+            137,
+            5,
+            381,
+            487
+          ],
+          "zeroAlphaPixels": 155241
+        },
+        {
+          "frame": 5,
+          "bounds": [
+            112,
+            8,
+            336,
+            491
+          ],
+          "zeroAlphaPixels": 192398
+        }
+      ],
+      "sha256": "9b81085cb5df68fc899a3b5b560b9ab4ffd69daf9e370912cb39271a51f28c1a"
+    },
+    {
+      "id": "marina",
+      "name": "마리나",
+      "regeneratedFrames": [
+        0
+      ],
+      "reorderedRows": [],
+      "retainedArtworkPreserved": true,
+      "frames": [
+        {
+          "frame": 0,
+          "bounds": [
+            176,
+            13,
+            381,
+            477
+          ],
+          "zeroAlphaPixels": 202687
+        },
+        {
+          "frame": 1,
+          "bounds": [
+            133,
+            12,
+            396,
+            475
+          ],
+          "zeroAlphaPixels": 179775
+        },
+        {
+          "frame": 2,
+          "bounds": [
+            120,
+            12,
+            386,
+            475
+          ],
+          "zeroAlphaPixels": 186453
+        },
+        {
+          "frame": 3,
+          "bounds": [
+            129,
+            20,
+            409,
+            477
+          ],
+          "zeroAlphaPixels": 167069
+        },
+        {
+          "frame": 4,
+          "bounds": [
+            116,
+            18,
+            374,
+            478
+          ],
+          "zeroAlphaPixels": 177269
+        },
+        {
+          "frame": 5,
+          "bounds": [
+            143,
+            20,
+            375,
+            476
+          ],
+          "zeroAlphaPixels": 183687
+        }
+      ],
+      "sha256": "70d0d9272a38db8005a1b080136f2fdde6ac332099652e4a53b8ec1bfc20b91b"
+    },
+    {
+      "id": "kaede",
+      "name": "카에데",
+      "regeneratedFrames": [
+        2,
+        5
+      ],
+      "reorderedRows": [],
+      "retainedArtworkPreserved": true,
+      "frames": [
+        {
+          "frame": 0,
+          "bounds": [
+            149,
+            11,
+            392,
+            496
+          ],
+          "zeroAlphaPixels": 167416
+        },
+        {
+          "frame": 1,
+          "bounds": [
+            132,
+            11,
+            374,
+            496
+          ],
+          "zeroAlphaPixels": 163799
+        },
+        {
+          "frame": 2,
+          "bounds": [
+            101,
+            10,
+            348,
+            497
+          ],
+          "zeroAlphaPixels": 173665
+        },
+        {
+          "frame": 3,
+          "bounds": [
+            157,
+            11,
+            392,
+            492
+          ],
+          "zeroAlphaPixels": 169412
+        },
+        {
+          "frame": 4,
+          "bounds": [
+            119,
+            14,
+            363,
+            492
+          ],
+          "zeroAlphaPixels": 165899
+        },
+        {
+          "frame": 5,
+          "bounds": [
+            124,
+            10,
+            354,
+            494
+          ],
+          "zeroAlphaPixels": 178070
+        }
+      ],
+      "sha256": "63be6eb58f92e1e2c642c74f807b5232b6f46d3d3a081a36df51a11690855d58"
+    },
+    {
+      "id": "misaki",
+      "name": "미사키",
+      "regeneratedFrames": [
+        0,
+        5
+      ],
+      "reorderedRows": [],
+      "retainedArtworkPreserved": true,
+      "frames": [
+        {
+          "frame": 0,
+          "bounds": [
+            107,
+            11,
+            387,
+            493
+          ],
+          "zeroAlphaPixels": 176086
+        },
+        {
+          "frame": 1,
+          "bounds": [
+            48,
+            10,
+            421,
+            494
+          ],
+          "zeroAlphaPixels": 160036
+        },
+        {
+          "frame": 2,
+          "bounds": [
+            74,
+            10,
+            440,
+            495
+          ],
+          "zeroAlphaPixels": 162986
+        },
+        {
+          "frame": 3,
+          "bounds": [
+            77,
+            9,
+            441,
+            491
+          ],
+          "zeroAlphaPixels": 160706
+        },
+        {
+          "frame": 4,
+          "bounds": [
+            83,
+            8,
+            425,
+            491
+          ],
+          "zeroAlphaPixels": 163161
+        },
+        {
+          "frame": 5,
+          "bounds": [
+            103,
+            6,
+            424,
+            492
+          ],
+          "zeroAlphaPixels": 175177
+        }
+      ],
+      "sha256": "a50f66d517cf011b3e639d2324375d0e96e946a71b821e5c254a8670f2e39eae"
+    },
+    {
+      "id": "moe",
+      "name": "모에",
+      "regeneratedFrames": [
+        1
+      ],
+      "reorderedRows": [
+        "front",
+        "back"
+      ],
+      "retainedArtworkPreserved": true,
+      "frames": [
+        {
+          "frame": 0,
+          "bounds": [
+            106,
+            12,
+            352,
+            488
+          ],
+          "zeroAlphaPixels": 177474
+        },
+        {
+          "frame": 1,
+          "bounds": [
+            142,
+            12,
+            355,
+            488
+          ],
+          "zeroAlphaPixels": 176351
+        },
+        {
+          "frame": 2,
+          "bounds": [
+            156,
+            13,
+            407,
+            489
+          ],
+          "zeroAlphaPixels": 170953
+        },
+        {
+          "frame": 3,
+          "bounds": [
+            92,
+            15,
+            344,
+            481
+          ],
+          "zeroAlphaPixels": 171385
+        },
+        {
+          "frame": 4,
+          "bounds": [
+            126,
+            14,
+            358,
+            481
+          ],
+          "zeroAlphaPixels": 181988
+        },
+        {
+          "frame": 5,
+          "bounds": [
+            167,
+            14,
+            419,
+            481
+          ],
+          "zeroAlphaPixels": 174596
+        }
+      ],
+      "sha256": "feaa596577542a0423b48a7206cfc4c9b16eafe91bd28af966eb8cf307423e5a"
+    },
+    {
+      "id": "kokona",
+      "name": "코코나",
+      "regeneratedFrames": [
+        2
+      ],
+      "reorderedRows": [],
+      "retainedArtworkPreserved": true,
+      "frames": [
+        {
+          "frame": 0,
+          "bounds": [
+            109,
+            9,
+            422,
+            481
+          ],
+          "zeroAlphaPixels": 169706
+        },
+        {
+          "frame": 1,
+          "bounds": [
+            87,
+            10,
+            416,
+            481
+          ],
+          "zeroAlphaPixels": 164950
+        },
+        {
+          "frame": 2,
+          "bounds": [
+            88,
+            8,
+            361,
+            482
+          ],
+          "zeroAlphaPixels": 165906
+        },
+        {
+          "frame": 3,
+          "bounds": [
+            156,
+            12,
+            425,
+            481
+          ],
+          "zeroAlphaPixels": 178219
+        },
+        {
+          "frame": 4,
+          "bounds": [
+            89,
+            11,
+            419,
+            481
+          ],
+          "zeroAlphaPixels": 167545
+        },
+        {
+          "frame": 5,
+          "bounds": [
+            90,
+            10,
+            391,
+            481
+          ],
+          "zeroAlphaPixels": 174764
+        }
+      ],
+      "sha256": "5e3ba9ee53c6b63e83ec40b5a9ca4f3156d953b85b1f510ac919f771aeeafc86"
+    },
+    {
+      "id": "himari",
+      "name": "히마리",
+      "regeneratedFrames": [
+        2
+      ],
+      "reorderedRows": [],
+      "retainedArtworkPreserved": true,
+      "frames": [
+        {
+          "frame": 0,
+          "bounds": [
+            117,
+            5,
+            427,
+            489
+          ],
+          "zeroAlphaPixels": 111096
+        },
+        {
+          "frame": 1,
+          "bounds": [
+            115,
+            4,
+            398,
+            489
+          ],
+          "zeroAlphaPixels": 105005
+        },
+        {
+          "frame": 2,
+          "bounds": [
+            76,
+            6,
+            398,
+            490
+          ],
+          "zeroAlphaPixels": 151536
+        },
+        {
+          "frame": 3,
+          "bounds": [
+            111,
+            9,
+            418,
+            486
+          ],
+          "zeroAlphaPixels": 120339
+        },
+        {
+          "frame": 4,
+          "bounds": [
+            115,
+            9,
+            398,
+            484
+          ],
+          "zeroAlphaPixels": 117055
+        },
+        {
+          "frame": 5,
+          "bounds": [
+            85,
+            9,
+            397,
+            485
+          ],
+          "zeroAlphaPixels": 128710
+        }
+      ],
+      "sha256": "80cb117fac00060055579a56781f4ce5e690d69dc40b24249b9fa20352accdc8"
+    }
+  ],
+  "visualReviewCompletedAt": "2026-11-30T10:21:50.130371+00:00",
+  "visualReviewMethod": "Inspected all 52 final packed sheets on final-review/page-01.jpg through page-13.jpg; compared front and rear left/center/right silhouettes, face and shoulder planes, feet and chairs.",
+  "visuallyReviewedIds": [
+    "sumire",
+    "tsurugi",
+    "akane",
+    "chise",
+    "mutsuki",
+    "tsubaki",
+    "haruka",
+    "asuna",
+    "kotori",
+    "pina",
+    "hare",
+    "chinatsu",
+    "serina",
+    "yoshimi",
+    "hanako",
+    "mari",
+    "hatsune_miku",
+    "tomoe",
+    "fubuki",
+    "mimori",
+    "ui",
+    "hinata",
+    "kanna",
+    "nagisa",
+    "kaho",
+    "reisa",
+    "rumi",
+    "mina",
+    "ichika",
+    "misaka_mikoto",
+    "shokuhou_misaki",
+    "renge",
+    "kikyou",
+    "reijo",
+    "kisaki",
+    "rio",
+    "rei",
+    "nozomi",
+    "eri",
+    "subaru",
+    "takane",
+    "yakumo",
+    "kei",
+    "konoka",
+    "otogi",
+    "erika",
+    "marina",
+    "kaede",
+    "misaki",
+    "moe",
+    "kokona",
+    "himari"
+  ]
+}

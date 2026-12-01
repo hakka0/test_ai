@@ -1,0 +1,8162 @@
+{
+  "checkedAt": "2026-11-30T10:21:59.563409+00:00",
+  "expectedStudents": 124,
+  "readyStudents": 124,
+  "readyFrames": 744,
+  "missing": [],
+  "errors": [],
+  "warnings": [],
+  "units": [
+    {
+      "id": "eimi",
+      "frames": [
+        {
+          "index": 0,
+          "bounds": [
+            84,
+            9,
+            371,
+            497
+          ],
+          "transparentPixels": 169588
+        },
+        {
+          "index": 1,
+          "bounds": [
+            81,
+            9,
+            355,
+            497
+          ],
+          "transparentPixels": 168568
+        },
+        {
+          "index": 2,
+          "bounds": [
+            105,
+            9,
+            349,
+            497
+          ],
+          "transparentPixels": 172520
+        },
+        {
+          "index": 3,
+          "bounds": [
+            161,
+            11,
+            411,
+            489
+          ],
+          "transparentPixels": 166939
+        },
+        {
+          "index": 4,
+          "bounds": [
+            145,
+            12,
+            406,
+            489
+          ],
+          "transparentPixels": 164639
+        },
+        {
+          "index": 5,
+          "bounds": [
+            148,
+            11,
+            411,
+            489
+          ],
+          "transparentPixels": 170828
+        }
+      ]
+    },
+    {
+      "id": "izumi",
+      "frames": [
+        {
+          "index": 0,
+          "bounds": [
+            76,
+            7,
+            420,
+            492
+          ],
+          "transparentPixels": 150647
+        },
+        {
+          "index": 1,
+          "bounds": [
+            63,
+            9,
+            419,
+            492
+          ],
+          "transparentPixels": 151368
+        },
+        {
+          "index": 2,
+          "bounds": [
+            76,
+            9,
+            395,
+            493
+          ],
+          "transparentPixels": 156909
+        },
+        {
+          "index": 3,
+          "bounds": [
+            99,
+            9,
+            442,
+            490
+          ],
+          "transparentPixels": 156468
+        },
+        {
+          "index": 4,
+          "bounds": [
+            67,
+            10,
+            431,
+            492
+          ],
+          "transparentPixels": 148516
+        },
+        {
+          "index": 5,
+          "bounds": [
+            83,
+            10,
+            395,
+            492
+          ],
+          "transparentPixels": 159171
+        }
+      ]
+    },
+    {
+      "id": "shun",
+      "frames": [
+        {
+          "index": 0,
+          "bounds": [
+            156,
+            5,
+            402,
+            482
+          ],
+          "transparentPixels": 171956
+        },
+        {
+          "index": 1,
+          "bounds": [
+            125,
+            5,
+            388,
+            482
+          ],
+          "transparentPixels": 165656
+        },
+        {
+          "index": 2,
+          "bounds": [
+            102,
+            5,
+            360,
+            483
+          ],
+          "transparentPixels": 168271
+        },
+        {
+          "index": 3,
+          "bounds": [
+            149,
+            6,
+            400,
+            481
+          ],
+          "transparentPixels": 167924
+        },
+        {
+          "index": 4,
+          "bounds": [
+            125,
+            7,
+            397,
+            481
+          ],
+          "transparentPixels": 162064
+        },
+        {
+          "index": 5,
+          "bounds": [
+            111,
+            4,
+            370,
+            481
+          ],
+          "transparentPixels": 166437
+        }
+      ]
+    },
+    {
+      "id": "sumire",
+      "frames": [
+        {
+          "index": 0,
+          "bounds": [
+            124,
+            14,
+            410,
+            486
+          ],
+          "transparentPixels": 171188
+        },
+        {
+          "index": 1,
+          "bounds": [
+            95,
+            13,
+            414,
+            485
+          ],
+          "transparentPixels": 108229
+        },
+        {
+          "index": 2,
+          "bounds": [
+            103,
+            13,
+            418,
+            485
+          ],
+          "transparentPixels": 117950
+        },
+        {
+          "index": 3,
+          "bounds": [
+            127,
+            15,
+            432,
+            482
+          ],
+          "transparentPixels": 114044
+        },
+        {
+          "index": 4,
+          "bounds": [
+            108,
+            15,
+            374,
+            482
+          ],
+          "transparentPixels": 179094
+        },
+        {
+          "index": 5,
+          "bounds": [
+            97,
+            14,
+            361,
+            482
+          ],
+          "transparentPixels": 122158
+        }
+      ]
+    },
+    {
+      "id": "tsurugi",
+      "frames": [
+        {
+          "index": 0,
+          "bounds": [
+            87,
+            18,
+            431,
+            491
+          ],
+          "transparentPixels": 153573
+        },
+        {
+          "index": 1,
+          "bounds": [
+            68,
+            14,
+            442,
+            487
+          ],
+          "transparentPixels": 148097
+        },
+        {
+          "index": 2,
+          "bounds": [
+            66,
+            17,
+            405,
+            487
+          ],
+          "transparentPixels": 156384
+        },
+        {
+          "index": 3,
+          "bounds": [
+            98,
+            13,
+            438,
+            481
+          ],
+          "transparentPixels": 155128
+        },
+        {
+          "index": 4,
+          "bounds": [
+            72,
+            16,
+            443,
+            481
+          ],
+          "transparentPixels": 148244
+        },
+        {
+          "index": 5,
+          "bounds": [
+            87,
+            12,
+            418,
+            481
+          ],
+          "transparentPixels": 156776
+        }
+      ]
+    },
+    {
+      "id": "akane",
+      "frames": [
+        {
+          "index": 0,
+          "bounds": [
+            89,
+            15,
+            407,
+            481
+          ],
+          "transparentPixels": 140732
+        },
+        {
+          "index": 1,
+          "bounds": [
+            108,
+            9,
+            407,
+            481
+          ],
+          "transparentPixels": 156157
+        },
+        {
+          "index": 2,
+          "bounds": [
+            123,
+            15,
+            446,
+            481
+          ],
+          "transparentPixels": 138313
+        },
+        {
+          "index": 3,
+          "bounds": [
+            138,
+            15,
+            446,
+            480
+          ],
+          "transparentPixels": 131134
+        },
+        {
+          "index": 4,
+          "bounds": [
+            79,
+            15,
+            397,
+            480
+          ],
+          "transparentPixels": 141636
+        },
+        {
+          "index": 5,
+          "bounds": [
+            72,
+            15,
+            389,
+            480
+          ],
+          "transparentPixels": 132767
+        }
+      ]
+    },
+    {
+      "id": "chise",
+      "frames": [
+        {
+          "index": 0,
+          "bounds": [
+            106,
+            19,
+            393,
+            486
+          ],
+          "transparentPixels": 167360
+        },
+        {
+          "index": 1,
+          "bounds": [
+            111,
+            17,
+            413,
+            486
+          ],
+          "transparentPixels": 161479
+        },
+        {
+          "index": 2,
+          "bounds": [
+            116,
+            18,
+            446,
+            486
+          ],
+          "transparentPixels": 160483
+        },
+        {
+          "index": 3,
+          "bounds": [
+            109,
+            21,
+            431,
+            488
+          ],
+          "transparentPixels": 165447
+        },
+        {
+          "index": 4,
+          "bounds": [
+            119,
+            22,
+            380,
+            488
+          ],
+          "transparentPixels": 173505
+        },
+        {
+          "index": 5,
+          "bounds": [
+            112,
+            23,
+            401,
+            491
+          ],
+          "transparentPixels": 177494
+        }
+      ]
+    },
+    {
+      "id": "akari",
+      "frames": [
+        {
+          "index": 0,
+          "bounds": [
+            117,
+            9,
+            405,
+            475
+          ],
+          "transparentPixels": 169844
+        },
+        {
+          "index": 1,
+          "bounds": [
+            108,
+            9,
+            385,
+            476
+          ],
+          "transparentPixels": 168356
+        },
+        {
+          "index": 2,
+          "bounds": [
+            112,
+            10,
+            367,
+            476
+          ],
+          "transparentPixels": 170642
+        },
+        {
+          "index": 3,
+          "bounds": [
+            157,
+            12,
+            392,
+            475
+          ],
+          "transparentPixels": 176142
+        },
+        {
+          "index": 4,
+          "bounds": [
+            139,
+            11,
+            394,
+            476
+          ],
+          "transparentPixels": 168267
+        },
+        {
+          "index": 5,
+          "bounds": [
+            116,
+            10,
+            386,
+            476
+          ],
+          "transparentPixels": 168550
+        }
+      ]
+    },
+    {
+      "id": "hasumi",
+      "frames": [
+        {
+          "index": 0,
+          "bounds": [
+            58,
+            15,
+            452,
+            480
+          ],
+          "transparentPixels": 143018
+        },
+        {
+          "index": 1,
+          "bounds": [
+            55,
+            15,
+            451,
+            479
+          ],
+          "transparentPixels": 141580
+        },
+        {
+          "index": 2,
+          "bounds": [
+            62,
+            15,
+            443,
+            480
+          ],
+          "transparentPixels": 143920
+        },
+        {
+          "index": 3,
+          "bounds": [
+            81,
+            16,
+            428,
+            481
+          ],
+          "transparentPixels": 152979
+        },
+        {
+          "index": 4,
+          "bounds": [
+            54,
+            17,
+            453,
+            481
+          ],
+          "transparentPixels": 139036
+        },
+        {
+          "index": 5,
+          "bounds": [
+            82,
+            16,
+            433,
+            481
+          ],
+          "transparentPixels": 150823
+        }
+      ]
+    },
+    {
+      "id": "nonomi",
+      "frames": [
+        {
+          "index": 0,
+          "bounds": [
+            121,
+            23,
+            410,
+            492
+          ],
+          "transparentPixels": 163268
+        },
+        {
+          "index": 1,
+          "bounds": [
+            109,
+            28,
+            406,
+            491
+          ],
+          "transparentPixels": 160365
+        },
+        {
+          "index": 2,
+          "bounds": [
+            94,
+            22,
+            435,
+            492
+          ],
+          "transparentPixels": 163397
+        },
+        {
+          "index": 3,
+          "bounds": [
+            111,
+            28,
+            415,
+            487
+          ],
+          "transparentPixels": 175244
+        },
+        {
+          "index": 4,
+          "bounds": [
+            115,
+            29,
+            422,
+            487
+          ],
+          "transparentPixels": 169276
+        },
+        {
+          "index": 5,
+          "bounds": [
+            100,
+            28,
+            404,
+            487
+          ],
+          "transparentPixels": 171351
+        }
+      ]
+    },
+    {
+      "id": "kayoko",
+      "frames": [
+        {
+          "index": 0,
+          "bounds": [
+            162,
+            38,
+            394,
+            451
+          ],
+          "transparentPixels": 200866
+        },
+        {
+          "index": 1,
+          "bounds": [
+            147,
+            38,
+            373,
+            451
+          ],
+          "transparentPixels": 202202
+        },
+        {
+          "index": 2,
+          "bounds": [
+            146,
+            38,
+            372,
+            451
+          ],
+          "transparentPixels": 199366
+        },
+        {
+          "index": 3,
+          "bounds": [
+            179,
+            40,
+            377,
+            445
+          ],
+          "transparentPixels": 205515
+        },
+        {
+          "index": 4,
+          "bounds": [
+            150,
+            40,
+            346,
+            445
+          ],
+          "transparentPixels": 205331
+        },
+        {
+          "index": 5,
+          "bounds": [
+            141,
+            40,
+            330,
+            446
+          ],
+          "transparentPixels": 205980
+        }
+      ]
+    },
+    {
+      "id": "mutsuki",
+      "frames": [
+        {
+          "index": 0,
+          "bounds": [
+            128,
+            17,
+            459,
+            486
+          ],
+          "transparentPixels": 139123
+        },
+        {
+          "index": 1,
+          "bounds": [
+            112,
+            17,
+            432,
+            486
+          ],
+          "transparentPixels": 141872
+        },
+        {
+          "index": 2,
+          "bounds": [
+            104,
+            15,
+            401,
+            488
+          ],
+          "transparentPixels": 162732
+        },
+        {
+          "index": 3,
+          "bounds": [
+            149,
+            12,
+            402,
+            486
+          ],
+          "transparentPixels": 174587
+        },
+        {
+          "index": 4,
+          "bounds": [
+            97,
+            14,
+            386,
+            485
+          ],
+          "transparentPixels": 165365
+        },
+        {
+          "index": 5,
+          "bounds": [
+            111,
+            11,
+            360,
+            485
+          ],
+          "transparentPixels": 177085
+        }
+      ]
+    },
+    {
+      "id": "junko",
+      "frames": [
+        {
+          "index": 0,
+          "bounds": [
+            98,
+            8,
+            449,
+            488
+          ],
+          "transparentPixels": 144802
+        },
+        {
+          "index": 1,
+          "bounds": [
+            68,
+            8,
+            450,
+            488
+          ],
+          "transparentPixels": 141935
+        },
+        {
+          "index": 2,
+          "bounds": [
+            63,
+            8,
+            413,
+            489
+          ],
+          "transparentPixels": 148566
+        },
+        {
+          "index": 3,
+          "bounds": [
+            108,
+            7,
+            435,
+            487
+          ],
+          "transparentPixels": 152581
+        },
+        {
+          "index": 4,
+          "bounds": [
+            61,
+            7,
+            446,
+            487
+          ],
+          "transparentPixels": 138925
+        },
+        {
+          "index": 5,
+          "bounds": [
+            68,
+            7,
+            417,
+            487
+          ],
+          "transparentPixels": 141236
+        }
+      ]
+    },
+    {
+      "id": "serika",
+      "frames": [
+        {
+          "index": 0,
+          "bounds": [
+            117,
+            15,
+            401,
+            473
+          ],
+          "transparentPixels": 173640
+        },
+        {
+          "index": 1,
+          "bounds": [
+            95,
+            14,
+            408,
+            473
+          ],
+          "transparentPixels": 163050
+        },
+        {
+          "index": 2,
+          "bounds": [
+            92,
+            14,
+            404,
+            474
+          ],
+          "transparentPixels": 169399
+        },
+        {
+          "index": 3,
+          "bounds": [
+            101,
+            15,
+            407,
+            476
+          ],
+          "transparentPixels": 174721
+        },
+        {
+          "index": 4,
+          "bounds": [
+            92,
+            15,
+            410,
+            474
+          ],
+          "transparentPixels": 162577
+        },
+        {
+          "index": 5,
+          "bounds": [
+            130,
+            15,
+            410,
+            476
+          ],
+          "transparentPixels": 174480
+        }
+      ]
+    },
+    {
+      "id": "tsubaki",
+      "frames": [
+        {
+          "index": 0,
+          "bounds": [
+            136,
+            38,
+            417,
+            447
+          ],
+          "transparentPixels": 183786
+        },
+        {
+          "index": 1,
+          "bounds": [
+            120,
+            42,
+            394,
+            447
+          ],
+          "transparentPixels": 185747
+        },
+        {
+          "index": 2,
+          "bounds": [
+            121,
+            38,
+            367,
+            451
+          ],
+          "transparentPixels": 190964
+        },
+        {
+          "index": 3,
+          "bounds": [
+            157,
+            39,
+            385,
+            443
+          ],
+          "transparentPixels": 196088
+        },
+        {
+          "index": 4,
+          "bounds": [
+            123,
+            41,
+            374,
+            437
+          ],
+          "transparentPixels": 192919
+        },
+        {
+          "index": 5,
+          "bounds": [
+            126,
+            42,
+            359,
+            443
+          ],
+          "transparentPixels": 195365
+        }
+      ]
+    },
+    {
+      "id": "haruka",
+      "frames": [
+        {
+          "index": 0,
+          "bounds": [
+            137,
+            14,
+            390,
+            477
+          ],
+          "transparentPixels": 175667
+        },
+        {
+          "index": 1,
+          "bounds": [
+            114,
+            11,
+            370,
+            475
+          ],
+          "transparentPixels": 175962
+        },
+        {
+          "index": 2,
+          "bounds": [
+            134,
+            15,
+            354,
+            479
+          ],
+          "transparentPixels": 186211
+        },
+        {
+          "index": 3,
+          "bounds": [
+            166,
+            15,
+            399,
+            483
+          ],
+          "transparentPixels": 178296
+        },
+        {
+          "index": 4,
+          "bounds": [
+            142,
+            11,
+            391,
+            482
+          ],
+          "transparentPixels": 177504
+        },
+        {
+          "index": 5,
+          "bounds": [
+            133,
+            15,
+            367,
+            482
+          ],
+          "transparentPixels": 184253
+        }
+      ]
+    },
+    {
+      "id": "asuna",
+      "frames": [
+        {
+          "index": 0,
+          "bounds": [
+            117,
+            15,
+            429,
+            484
+          ],
+          "transparentPixels": 159320
+        },
+        {
+          "index": 1,
+          "bounds": [
+            107,
+            15,
+            409,
+            484
+          ],
+          "transparentPixels": 159809
+        },
+        {
+          "index": 2,
+          "bounds": [
+            92,
+            12,
+            369,
+            484
+          ],
+          "transparentPixels": 173718
+        },
+        {
+          "index": 3,
+          "bounds": [
+            128,
+            13,
+            402,
+            481
+          ],
+          "transparentPixels": 175975
+        },
+        {
+          "index": 4,
+          "bounds": [
+            97,
+            15,
+            407,
+            480
+          ],
+          "transparentPixels": 162162
+        },
+        {
+          "index": 5,
+          "bounds": [
+            106,
+            16,
+            379,
+            480
+          ],
+          "transparentPixels": 169123
+        }
+      ]
+    },
+    {
+      "id": "kotori",
+      "frames": [
+        {
+          "index": 0,
+          "bounds": [
+            108,
+            8,
+            372,
+            477
+          ],
+          "transparentPixels": 165914
+        },
+        {
+          "index": 1,
+          "bounds": [
+            97,
+            7,
+            363,
+            476
+          ],
+          "transparentPixels": 169210
+        },
+        {
+          "index": 2,
+          "bounds": [
+            126,
+            8,
+            360,
+            477
+          ],
+          "transparentPixels": 183772
+        },
+        {
+          "index": 3,
+          "bounds": [
+            152,
+            7,
+            403,
+            472
+          ],
+          "transparentPixels": 169102
+        },
+        {
+          "index": 4,
+          "bounds": [
+            137,
+            7,
+            384,
+            472
+          ],
+          "transparentPixels": 165746
+        },
+        {
+          "index": 5,
+          "bounds": [
+            141,
+            8,
+            375,
+            471
+          ],
+          "transparentPixels": 172893
+        }
+      ]
+    },
+    {
+      "id": "suzumi",
+      "frames": [
+        {
+          "index": 0,
+          "bounds": [
+            117,
+            7,
+            421,
+            482
+          ],
+          "transparentPixels": 152053
+        },
+        {
+          "index": 1,
+          "bounds": [
+            98,
+            5,
+            399,
+            481
+          ],
+          "transparentPixels": 146030
+        },
+        {
+          "index": 2,
+          "bounds": [
+            94,
+            7,
+            372,
+            482
+          ],
+          "transparentPixels": 155557
+        },
+        {
+          "index": 3,
+          "bounds": [
+            137,
+            15,
+            419,
+            481
+          ],
+          "transparentPixels": 162453
+        },
+        {
+          "index": 4,
+          "bounds": [
+            114,
+            12,
+            392,
+            481
+          ],
+          "transparentPixels": 151438
+        },
+        {
+          "index": 5,
+          "bounds": [
+            91,
+            16,
+            373,
+            480
+          ],
+          "transparentPixels": 161512
+        }
+      ]
+    },
+    {
+      "id": "pina",
+      "frames": [
+        {
+          "index": 0,
+          "bounds": [
+            79,
+            8,
+            413,
+            490
+          ],
+          "transparentPixels": 145780
+        },
+        {
+          "index": 1,
+          "bounds": [
+            88,
+            6,
+            401,
+            491
+          ],
+          "transparentPixels": 175643
+        },
+        {
+          "index": 2,
+          "bounds": [
+            110,
+            8,
+            386,
+            490
+          ],
+          "transparentPixels": 154142
+        },
+        {
+          "index": 3,
+          "bounds": [
+            107,
+            5,
+            416,
+            491
+          ],
+          "transparentPixels": 179449
+        },
+        {
+          "index": 4,
+          "bounds": [
+            113,
+            5,
+            420,
+            490
+          ],
+          "transparentPixels": 180758
+        },
+        {
+          "index": 5,
+          "bounds": [
+            113,
+            7,
+            410,
+            490
+          ],
+          "transparentPixels": 136207
+        }
+      ]
+    },
+    {
+      "id": "hibiki",
+      "frames": [
+        {
+          "index": 0,
+          "bounds": [
+            120,
+            10,
+            430,
+            482
+          ],
+          "transparentPixels": 155734
+        },
+        {
+          "index": 1,
+          "bounds": [
+            107,
+            10,
+            401,
+            482
+          ],
+          "transparentPixels": 160309
+        },
+        {
+          "index": 2,
+          "bounds": [
+            107,
+            10,
+            392,
+            482
+          ],
+          "transparentPixels": 164175
+        },
+        {
+          "index": 3,
+          "bounds": [
+            145,
+            7,
+            442,
+            482
+          ],
+          "transparentPixels": 162683
+        },
+        {
+          "index": 4,
+          "bounds": [
+            112,
+            7,
+            405,
+            482
+          ],
+          "transparentPixels": 161712
+        },
+        {
+          "index": 5,
+          "bounds": [
+            71,
+            7,
+            365,
+            482
+          ],
+          "transparentPixels": 163486
+        }
+      ]
+    },
+    {
+      "id": "karin",
+      "frames": [
+        {
+          "index": 0,
+          "bounds": [
+            133,
+            12,
+            462,
+            476
+          ],
+          "transparentPixels": 164055
+        },
+        {
+          "index": 1,
+          "bounds": [
+            98,
+            13,
+            416,
+            476
+          ],
+          "transparentPixels": 160709
+        },
+        {
+          "index": 2,
+          "bounds": [
+            79,
+            12,
+            374,
+            476
+          ],
+          "transparentPixels": 165585
+        },
+        {
+          "index": 3,
+          "bounds": [
+            118,
+            12,
+            437,
+            475
+          ],
+          "transparentPixels": 167829
+        },
+        {
+          "index": 4,
+          "bounds": [
+            105,
+            12,
+            409,
+            476
+          ],
+          "transparentPixels": 160907
+        },
+        {
+          "index": 5,
+          "bounds": [
+            75,
+            11,
+            399,
+            476
+          ],
+          "transparentPixels": 164477
+        }
+      ]
+    },
+    {
+      "id": "saya",
+      "frames": [
+        {
+          "index": 0,
+          "bounds": [
+            101,
+            13,
+            419,
+            484
+          ],
+          "transparentPixels": 144675
+        },
+        {
+          "index": 1,
+          "bounds": [
+            94,
+            12,
+            417,
+            484
+          ],
+          "transparentPixels": 133659
+        },
+        {
+          "index": 2,
+          "bounds": [
+            102,
+            13,
+            401,
+            485
+          ],
+          "transparentPixels": 147225
+        },
+        {
+          "index": 3,
+          "bounds": [
+            120,
+            10,
+            412,
+            477
+          ],
+          "transparentPixels": 156868
+        },
+        {
+          "index": 4,
+          "bounds": [
+            103,
+            14,
+            402,
+            476
+          ],
+          "transparentPixels": 148156
+        },
+        {
+          "index": 5,
+          "bounds": [
+            99,
+            14,
+            406,
+            476
+          ],
+          "transparentPixels": 154209
+        }
+      ]
+    },
+    {
+      "id": "airi",
+      "frames": [
+        {
+          "index": 0,
+          "bounds": [
+            145,
+            12,
+            402,
+            482
+          ],
+          "transparentPixels": 186302
+        },
+        {
+          "index": 1,
+          "bounds": [
+            130,
+            12,
+            379,
+            482
+          ],
+          "transparentPixels": 184566
+        },
+        {
+          "index": 2,
+          "bounds": [
+            111,
+            12,
+            365,
+            482
+          ],
+          "transparentPixels": 186989
+        },
+        {
+          "index": 3,
+          "bounds": [
+            150,
+            11,
+            394,
+            484
+          ],
+          "transparentPixels": 188321
+        },
+        {
+          "index": 4,
+          "bounds": [
+            129,
+            11,
+            381,
+            484
+          ],
+          "transparentPixels": 184641
+        },
+        {
+          "index": 5,
+          "bounds": [
+            117,
+            11,
+            352,
+            484
+          ],
+          "transparentPixels": 187167
+        }
+      ]
+    },
+    {
+      "id": "fuuka",
+      "frames": [
+        {
+          "index": 0,
+          "bounds": [
+            99,
+            7,
+            434,
+            485
+          ],
+          "transparentPixels": 151251
+        },
+        {
+          "index": 1,
+          "bounds": [
+            88,
+            6,
+            416,
+            485
+          ],
+          "transparentPixels": 138481
+        },
+        {
+          "index": 2,
+          "bounds": [
+            87,
+            8,
+            415,
+            484
+          ],
+          "transparentPixels": 149981
+        },
+        {
+          "index": 3,
+          "bounds": [
+            108,
+            11,
+            423,
+            487
+          ],
+          "transparentPixels": 152261
+        },
+        {
+          "index": 4,
+          "bounds": [
+            87,
+            12,
+            415,
+            487
+          ],
+          "transparentPixels": 143082
+        },
+        {
+          "index": 5,
+          "bounds": [
+            90,
+            12,
+            392,
+            488
+          ],
+          "transparentPixels": 157259
+        }
+      ]
+    },
+    {
+      "id": "hanae",
+      "frames": [
+        {
+          "index": 0,
+          "bounds": [
+            106,
+            17,
+            434,
+            474
+          ],
+          "transparentPixels": 147700
+        },
+        {
+          "index": 1,
+          "bounds": [
+            90,
+            13,
+            431,
+            474
+          ],
+          "transparentPixels": 139450
+        },
+        {
+          "index": 2,
+          "bounds": [
+            77,
+            15,
+            383,
+            474
+          ],
+          "transparentPixels": 153290
+        },
+        {
+          "index": 3,
+          "bounds": [
+            124,
+            17,
+            410,
+            474
+          ],
+          "transparentPixels": 155866
+        },
+        {
+          "index": 4,
+          "bounds": [
+            76,
+            14,
+            435,
+            474
+          ],
+          "transparentPixels": 132230
+        },
+        {
+          "index": 5,
+          "bounds": [
+            88,
+            17,
+            406,
+            474
+          ],
+          "transparentPixels": 145964
+        }
+      ]
+    },
+    {
+      "id": "hare",
+      "frames": [
+        {
+          "index": 0,
+          "bounds": [
+            96,
+            13,
+            379,
+            483
+          ],
+          "transparentPixels": 173440
+        },
+        {
+          "index": 1,
+          "bounds": [
+            91,
+            13,
+            393,
+            480
+          ],
+          "transparentPixels": 160966
+        },
+        {
+          "index": 2,
+          "bounds": [
+            101,
+            13,
+            401,
+            481
+          ],
+          "transparentPixels": 163824
+        },
+        {
+          "index": 3,
+          "bounds": [
+            111,
+            16,
+            409,
+            481
+          ],
+          "transparentPixels": 165349
+        },
+        {
+          "index": 4,
+          "bounds": [
+            106,
+            16,
+            414,
+            481
+          ],
+          "transparentPixels": 161365
+        },
+        {
+          "index": 5,
+          "bounds": [
+            111,
+            16,
+            384,
+            481
+          ],
+          "transparentPixels": 169035
+        }
+      ]
+    },
+    {
+      "id": "utaha",
+      "frames": [
+        {
+          "index": 0,
+          "bounds": [
+            109,
+            12,
+            454,
+            483
+          ],
+          "transparentPixels": 135823
+        },
+        {
+          "index": 1,
+          "bounds": [
+            89,
+            12,
+            429,
+            483
+          ],
+          "transparentPixels": 126517
+        },
+        {
+          "index": 2,
+          "bounds": [
+            71,
+            12,
+            391,
+            483
+          ],
+          "transparentPixels": 146485
+        },
+        {
+          "index": 3,
+          "bounds": [
+            130,
+            14,
+            444,
+            481
+          ],
+          "transparentPixels": 134760
+        },
+        {
+          "index": 4,
+          "bounds": [
+            88,
+            15,
+            429,
+            481
+          ],
+          "transparentPixels": 126657
+        },
+        {
+          "index": 5,
+          "bounds": [
+            56,
+            16,
+            378,
+            481
+          ],
+          "transparentPixels": 141085
+        }
+      ]
+    },
+    {
+      "id": "ayane",
+      "frames": [
+        {
+          "index": 0,
+          "bounds": [
+            158,
+            15,
+            368,
+            491
+          ],
+          "transparentPixels": 187480
+        },
+        {
+          "index": 1,
+          "bounds": [
+            143,
+            14,
+            366,
+            491
+          ],
+          "transparentPixels": 184834
+        },
+        {
+          "index": 2,
+          "bounds": [
+            140,
+            14,
+            349,
+            492
+          ],
+          "transparentPixels": 186659
+        },
+        {
+          "index": 3,
+          "bounds": [
+            173,
+            17,
+            374,
+            491
+          ],
+          "transparentPixels": 190233
+        },
+        {
+          "index": 4,
+          "bounds": [
+            144,
+            18,
+            365,
+            491
+          ],
+          "transparentPixels": 187732
+        },
+        {
+          "index": 5,
+          "bounds": [
+            137,
+            17,
+            341,
+            492
+          ],
+          "transparentPixels": 189584
+        }
+      ]
+    },
+    {
+      "id": "chinatsu",
+      "frames": [
+        {
+          "index": 0,
+          "bounds": [
+            124,
+            4,
+            405,
+            492
+          ],
+          "transparentPixels": 172263
+        },
+        {
+          "index": 1,
+          "bounds": [
+            109,
+            8,
+            381,
+            492
+          ],
+          "transparentPixels": 171089
+        },
+        {
+          "index": 2,
+          "bounds": [
+            115,
+            5,
+            336,
+            492
+          ],
+          "transparentPixels": 182513
+        },
+        {
+          "index": 3,
+          "bounds": [
+            146,
+            4,
+            366,
+            489
+          ],
+          "transparentPixels": 186239
+        },
+        {
+          "index": 4,
+          "bounds": [
+            143,
+            7,
+            373,
+            488
+          ],
+          "transparentPixels": 176898
+        },
+        {
+          "index": 5,
+          "bounds": [
+            147,
+            7,
+            373,
+            488
+          ],
+          "transparentPixels": 183042
+        }
+      ]
+    },
+    {
+      "id": "kotama",
+      "frames": [
+        {
+          "index": 0,
+          "bounds": [
+            161,
+            9,
+            454,
+            485
+          ],
+          "transparentPixels": 157293
+        },
+        {
+          "index": 1,
+          "bounds": [
+            87,
+            12,
+            397,
+            485
+          ],
+          "transparentPixels": 150662
+        },
+        {
+          "index": 2,
+          "bounds": [
+            66,
+            9,
+            348,
+            485
+          ],
+          "transparentPixels": 157215
+        },
+        {
+          "index": 3,
+          "bounds": [
+            166,
+            11,
+            430,
+            481
+          ],
+          "transparentPixels": 158549
+        },
+        {
+          "index": 4,
+          "bounds": [
+            115,
+            15,
+            401,
+            480
+          ],
+          "transparentPixels": 162656
+        },
+        {
+          "index": 5,
+          "bounds": [
+            75,
+            11,
+            351,
+            481
+          ],
+          "transparentPixels": 159391
+        }
+      ]
+    },
+    {
+      "id": "juri",
+      "frames": [
+        {
+          "index": 0,
+          "bounds": [
+            114,
+            6,
+            448,
+            477
+          ],
+          "transparentPixels": 76546
+        },
+        {
+          "index": 1,
+          "bounds": [
+            81,
+            6,
+            425,
+            476
+          ],
+          "transparentPixels": 76824
+        },
+        {
+          "index": 2,
+          "bounds": [
+            65,
+            6,
+            396,
+            475
+          ],
+          "transparentPixels": 88827
+        },
+        {
+          "index": 3,
+          "bounds": [
+            125,
+            7,
+            436,
+            477
+          ],
+          "transparentPixels": 110582
+        },
+        {
+          "index": 4,
+          "bounds": [
+            83,
+            8,
+            434,
+            476
+          ],
+          "transparentPixels": 94116
+        },
+        {
+          "index": 5,
+          "bounds": [
+            64,
+            8,
+            392,
+            477
+          ],
+          "transparentPixels": 109603
+        }
+      ]
+    },
+    {
+      "id": "serina",
+      "frames": [
+        {
+          "index": 0,
+          "bounds": [
+            103,
+            10,
+            383,
+            492
+          ],
+          "transparentPixels": 183078
+        },
+        {
+          "index": 1,
+          "bounds": [
+            127,
+            9,
+            421,
+            491
+          ],
+          "transparentPixels": 167936
+        },
+        {
+          "index": 2,
+          "bounds": [
+            118,
+            9,
+            410,
+            492
+          ],
+          "transparentPixels": 174380
+        },
+        {
+          "index": 3,
+          "bounds": [
+            95,
+            9,
+            394,
+            487
+          ],
+          "transparentPixels": 172590
+        },
+        {
+          "index": 4,
+          "bounds": [
+            84,
+            9,
+            371,
+            487
+          ],
+          "transparentPixels": 171071
+        },
+        {
+          "index": 5,
+          "bounds": [
+            119,
+            8,
+            402,
+            489
+          ],
+          "transparentPixels": 183808
+        }
+      ]
+    },
+    {
+      "id": "shimiko",
+      "frames": [
+        {
+          "index": 0,
+          "bounds": [
+            109,
+            10,
+            437,
+            485
+          ],
+          "transparentPixels": 154381
+        },
+        {
+          "index": 1,
+          "bounds": [
+            79,
+            9,
+            425,
+            485
+          ],
+          "transparentPixels": 149442
+        },
+        {
+          "index": 2,
+          "bounds": [
+            64,
+            9,
+            397,
+            485
+          ],
+          "transparentPixels": 157832
+        },
+        {
+          "index": 3,
+          "bounds": [
+            152,
+            11,
+            440,
+            482
+          ],
+          "transparentPixels": 165632
+        },
+        {
+          "index": 4,
+          "bounds": [
+            87,
+            12,
+            427,
+            482
+          ],
+          "transparentPixels": 149470
+        },
+        {
+          "index": 5,
+          "bounds": [
+            68,
+            10,
+            356,
+            482
+          ],
+          "transparentPixels": 167344
+        }
+      ]
+    },
+    {
+      "id": "yoshimi",
+      "frames": [
+        {
+          "index": 0,
+          "bounds": [
+            150,
+            14,
+            393,
+            490
+          ],
+          "transparentPixels": 180021
+        },
+        {
+          "index": 1,
+          "bounds": [
+            123,
+            11,
+            394,
+            489
+          ],
+          "transparentPixels": 153272
+        },
+        {
+          "index": 2,
+          "bounds": [
+            115,
+            9,
+            358,
+            489
+          ],
+          "transparentPixels": 170929
+        },
+        {
+          "index": 3,
+          "bounds": [
+            123,
+            10,
+            404,
+            491
+          ],
+          "transparentPixels": 172636
+        },
+        {
+          "index": 4,
+          "bounds": [
+            123,
+            15,
+            382,
+            490
+          ],
+          "transparentPixels": 161273
+        },
+        {
+          "index": 5,
+          "bounds": [
+            100,
+            9,
+            370,
+            492
+          ],
+          "transparentPixels": 177013
+        }
+      ]
+    },
+    {
+      "id": "mashiro",
+      "frames": [
+        {
+          "index": 0,
+          "bounds": [
+            83,
+            25,
+            401,
+            483
+          ],
+          "transparentPixels": 176454
+        },
+        {
+          "index": 1,
+          "bounds": [
+            83,
+            22,
+            391,
+            483
+          ],
+          "transparentPixels": 173765
+        },
+        {
+          "index": 2,
+          "bounds": [
+            117,
+            24,
+            378,
+            483
+          ],
+          "transparentPixels": 179072
+        },
+        {
+          "index": 3,
+          "bounds": [
+            161,
+            22,
+            412,
+            485
+          ],
+          "transparentPixels": 179062
+        },
+        {
+          "index": 4,
+          "bounds": [
+            125,
+            22,
+            396,
+            482
+          ],
+          "transparentPixels": 175202
+        },
+        {
+          "index": 5,
+          "bounds": [
+            126,
+            22,
+            390,
+            483
+          ],
+          "transparentPixels": 179926
+        }
+      ]
+    },
+    {
+      "id": "shizuko",
+      "frames": [
+        {
+          "index": 0,
+          "bounds": [
+            102,
+            15,
+            427,
+            484
+          ],
+          "transparentPixels": 118544
+        },
+        {
+          "index": 1,
+          "bounds": [
+            79,
+            15,
+            404,
+            484
+          ],
+          "transparentPixels": 124397
+        },
+        {
+          "index": 2,
+          "bounds": [
+            73,
+            15,
+            383,
+            484
+          ],
+          "transparentPixels": 134720
+        },
+        {
+          "index": 3,
+          "bounds": [
+            151,
+            15,
+            433,
+            491
+          ],
+          "transparentPixels": 116028
+        },
+        {
+          "index": 4,
+          "bounds": [
+            106,
+            15,
+            417,
+            490
+          ],
+          "transparentPixels": 118578
+        },
+        {
+          "index": 5,
+          "bounds": [
+            97,
+            15,
+            411,
+            490
+          ],
+          "transparentPixels": 117510
+        }
+      ]
+    },
+    {
+      "id": "momoi",
+      "frames": [
+        {
+          "index": 0,
+          "bounds": [
+            78,
+            11,
+            401,
+            484
+          ],
+          "transparentPixels": 168463
+        },
+        {
+          "index": 1,
+          "bounds": [
+            61,
+            10,
+            383,
+            484
+          ],
+          "transparentPixels": 162787
+        },
+        {
+          "index": 2,
+          "bounds": [
+            116,
+            10,
+            383,
+            484
+          ],
+          "transparentPixels": 168458
+        },
+        {
+          "index": 3,
+          "bounds": [
+            160,
+            9,
+            396,
+            483
+          ],
+          "transparentPixels": 173710
+        },
+        {
+          "index": 4,
+          "bounds": [
+            128,
+            9,
+            403,
+            482
+          ],
+          "transparentPixels": 166010
+        },
+        {
+          "index": 5,
+          "bounds": [
+            128,
+            9,
+            389,
+            482
+          ],
+          "transparentPixels": 172610
+        }
+      ]
+    },
+    {
+      "id": "cherino",
+      "frames": [
+        {
+          "index": 0,
+          "bounds": [
+            140,
+            17,
+            452,
+            479
+          ],
+          "transparentPixels": 133936
+        },
+        {
+          "index": 1,
+          "bounds": [
+            118,
+            13,
+            421,
+            479
+          ],
+          "transparentPixels": 125355
+        },
+        {
+          "index": 2,
+          "bounds": [
+            84,
+            20,
+            369,
+            479
+          ],
+          "transparentPixels": 143995
+        },
+        {
+          "index": 3,
+          "bounds": [
+            126,
+            22,
+            422,
+            477
+          ],
+          "transparentPixels": 148097
+        },
+        {
+          "index": 4,
+          "bounds": [
+            106,
+            17,
+            407,
+            477
+          ],
+          "transparentPixels": 122658
+        },
+        {
+          "index": 5,
+          "bounds": [
+            86,
+            19,
+            391,
+            477
+          ],
+          "transparentPixels": 142416
+        }
+      ]
+    },
+    {
+      "id": "nodoka",
+      "frames": [
+        {
+          "index": 0,
+          "bounds": [
+            104,
+            9,
+            427,
+            486
+          ],
+          "transparentPixels": 146050
+        },
+        {
+          "index": 1,
+          "bounds": [
+            88,
+            9,
+            401,
+            484
+          ],
+          "transparentPixels": 145624
+        },
+        {
+          "index": 2,
+          "bounds": [
+            88,
+            8,
+            391,
+            484
+          ],
+          "transparentPixels": 154710
+        },
+        {
+          "index": 3,
+          "bounds": [
+            115,
+            5,
+            412,
+            488
+          ],
+          "transparentPixels": 150334
+        },
+        {
+          "index": 4,
+          "bounds": [
+            86,
+            9,
+            385,
+            487
+          ],
+          "transparentPixels": 151126
+        },
+        {
+          "index": 5,
+          "bounds": [
+            95,
+            6,
+            382,
+            486
+          ],
+          "transparentPixels": 156511
+        }
+      ]
+    },
+    {
+      "id": "hanako",
+      "frames": [
+        {
+          "index": 0,
+          "bounds": [
+            157,
+            14,
+            409,
+            481
+          ],
+          "transparentPixels": 171130
+        },
+        {
+          "index": 1,
+          "bounds": [
+            92,
+            12,
+            398,
+            480
+          ],
+          "transparentPixels": 138336
+        },
+        {
+          "index": 2,
+          "bounds": [
+            72,
+            10,
+            375,
+            481
+          ],
+          "transparentPixels": 141806
+        },
+        {
+          "index": 3,
+          "bounds": [
+            128,
+            9,
+            408,
+            477
+          ],
+          "transparentPixels": 172426
+        },
+        {
+          "index": 4,
+          "bounds": [
+            108,
+            14,
+            409,
+            476
+          ],
+          "transparentPixels": 142433
+        },
+        {
+          "index": 5,
+          "bounds": [
+            103,
+            9,
+            382,
+            479
+          ],
+          "transparentPixels": 168961
+        }
+      ]
+    },
+    {
+      "id": "kirino",
+      "frames": [
+        {
+          "index": 0,
+          "bounds": [
+            143,
+            10,
+            391,
+            480
+          ],
+          "transparentPixels": 174128
+        },
+        {
+          "index": 1,
+          "bounds": [
+            140,
+            10,
+            389,
+            480
+          ],
+          "transparentPixels": 163664
+        },
+        {
+          "index": 2,
+          "bounds": [
+            126,
+            10,
+            378,
+            480
+          ],
+          "transparentPixels": 168146
+        },
+        {
+          "index": 3,
+          "bounds": [
+            150,
+            11,
+            382,
+            480
+          ],
+          "transparentPixels": 177189
+        },
+        {
+          "index": 4,
+          "bounds": [
+            139,
+            11,
+            369,
+            480
+          ],
+          "transparentPixels": 173287
+        },
+        {
+          "index": 5,
+          "bounds": [
+            130,
+            11,
+            369,
+            480
+          ],
+          "transparentPixels": 173562
+        }
+      ]
+    },
+    {
+      "id": "mari",
+      "frames": [
+        {
+          "index": 0,
+          "bounds": [
+            157,
+            10,
+            410,
+            488
+          ],
+          "transparentPixels": 177690
+        },
+        {
+          "index": 1,
+          "bounds": [
+            126,
+            6,
+            386,
+            488
+          ],
+          "transparentPixels": 172951
+        },
+        {
+          "index": 2,
+          "bounds": [
+            97,
+            9,
+            337,
+            489
+          ],
+          "transparentPixels": 182736
+        },
+        {
+          "index": 3,
+          "bounds": [
+            122,
+            14,
+            341,
+            488
+          ],
+          "transparentPixels": 184610
+        },
+        {
+          "index": 4,
+          "bounds": [
+            137,
+            13,
+            371,
+            487
+          ],
+          "transparentPixels": 181859
+        },
+        {
+          "index": 5,
+          "bounds": [
+            166,
+            14,
+            389,
+            487
+          ],
+          "transparentPixels": 181528
+        }
+      ]
+    },
+    {
+      "id": "hatsune_miku",
+      "frames": [
+        {
+          "index": 0,
+          "bounds": [
+            110,
+            9,
+            440,
+            486
+          ],
+          "transparentPixels": 158049
+        },
+        {
+          "index": 1,
+          "bounds": [
+            59,
+            12,
+            453,
+            486
+          ],
+          "transparentPixels": 129542
+        },
+        {
+          "index": 2,
+          "bounds": [
+            80,
+            12,
+            419,
+            485
+          ],
+          "transparentPixels": 144210
+        },
+        {
+          "index": 3,
+          "bounds": [
+            117,
+            12,
+            456,
+            485
+          ],
+          "transparentPixels": 139455
+        },
+        {
+          "index": 4,
+          "bounds": [
+            58,
+            9,
+            463,
+            485
+          ],
+          "transparentPixels": 115349
+        },
+        {
+          "index": 5,
+          "bounds": [
+            59,
+            11,
+            398,
+            485
+          ],
+          "transparentPixels": 140205
+        }
+      ]
+    },
+    {
+      "id": "ako",
+      "frames": [
+        {
+          "index": 0,
+          "bounds": [
+            187,
+            14,
+            407,
+            478
+          ],
+          "transparentPixels": 187328
+        },
+        {
+          "index": 1,
+          "bounds": [
+            138,
+            14,
+            357,
+            478
+          ],
+          "transparentPixels": 184366
+        },
+        {
+          "index": 2,
+          "bounds": [
+            113,
+            11,
+            336,
+            478
+          ],
+          "transparentPixels": 184997
+        },
+        {
+          "index": 3,
+          "bounds": [
+            187,
+            15,
+            403,
+            481
+          ],
+          "transparentPixels": 188130
+        },
+        {
+          "index": 4,
+          "bounds": [
+            160,
+            15,
+            363,
+            481
+          ],
+          "transparentPixels": 183867
+        },
+        {
+          "index": 5,
+          "bounds": [
+            114,
+            15,
+            325,
+            481
+          ],
+          "transparentPixels": 184485
+        }
+      ]
+    },
+    {
+      "id": "tomoe",
+      "frames": [
+        {
+          "index": 0,
+          "bounds": [
+            117,
+            10,
+            411,
+            487
+          ],
+          "transparentPixels": 155345
+        },
+        {
+          "index": 1,
+          "bounds": [
+            88,
+            12,
+            387,
+            488
+          ],
+          "transparentPixels": 145701
+        },
+        {
+          "index": 2,
+          "bounds": [
+            106,
+            10,
+            366,
+            490
+          ],
+          "transparentPixels": 176073
+        },
+        {
+          "index": 3,
+          "bounds": [
+            176,
+            9,
+            419,
+            486
+          ],
+          "transparentPixels": 175944
+        },
+        {
+          "index": 4,
+          "bounds": [
+            116,
+            9,
+            407,
+            484
+          ],
+          "transparentPixels": 149528
+        },
+        {
+          "index": 5,
+          "bounds": [
+            115,
+            10,
+            394,
+            485
+          ],
+          "transparentPixels": 164096
+        }
+      ]
+    },
+    {
+      "id": "fubuki",
+      "frames": [
+        {
+          "index": 0,
+          "bounds": [
+            121,
+            12,
+            411,
+            472
+          ],
+          "transparentPixels": 158877
+        },
+        {
+          "index": 1,
+          "bounds": [
+            108,
+            12,
+            400,
+            472
+          ],
+          "transparentPixels": 155463
+        },
+        {
+          "index": 2,
+          "bounds": [
+            100,
+            12,
+            371,
+            473
+          ],
+          "transparentPixels": 160375
+        },
+        {
+          "index": 3,
+          "bounds": [
+            177,
+            14,
+            410,
+            471
+          ],
+          "transparentPixels": 167091
+        },
+        {
+          "index": 4,
+          "bounds": [
+            114,
+            13,
+            398,
+            471
+          ],
+          "transparentPixels": 158498
+        },
+        {
+          "index": 5,
+          "bounds": [
+            101,
+            13,
+            335,
+            474
+          ],
+          "transparentPixels": 182357
+        }
+      ]
+    },
+    {
+      "id": "sena",
+      "frames": [
+        {
+          "index": 0,
+          "bounds": [
+            124,
+            7,
+            405,
+            490
+          ],
+          "transparentPixels": 179533
+        },
+        {
+          "index": 1,
+          "bounds": [
+            122,
+            7,
+            402,
+            491
+          ],
+          "transparentPixels": 180754
+        },
+        {
+          "index": 2,
+          "bounds": [
+            139,
+            7,
+            402,
+            490
+          ],
+          "transparentPixels": 181122
+        },
+        {
+          "index": 3,
+          "bounds": [
+            139,
+            7,
+            404,
+            490
+          ],
+          "transparentPixels": 179830
+        },
+        {
+          "index": 4,
+          "bounds": [
+            110,
+            7,
+            388,
+            490
+          ],
+          "transparentPixels": 174618
+        },
+        {
+          "index": 5,
+          "bounds": [
+            111,
+            7,
+            378,
+            490
+          ],
+          "transparentPixels": 180230
+        }
+      ]
+    },
+    {
+      "id": "chihiro",
+      "frames": [
+        {
+          "index": 0,
+          "bounds": [
+            105,
+            20,
+            381,
+            473
+          ],
+          "transparentPixels": 169432
+        },
+        {
+          "index": 1,
+          "bounds": [
+            99,
+            20,
+            367,
+            472
+          ],
+          "transparentPixels": 160334
+        },
+        {
+          "index": 2,
+          "bounds": [
+            111,
+            21,
+            356,
+            473
+          ],
+          "transparentPixels": 172303
+        },
+        {
+          "index": 3,
+          "bounds": [
+            172,
+            22,
+            379,
+            475
+          ],
+          "transparentPixels": 173503
+        },
+        {
+          "index": 4,
+          "bounds": [
+            140,
+            24,
+            388,
+            474
+          ],
+          "transparentPixels": 164700
+        },
+        {
+          "index": 5,
+          "bounds": [
+            133,
+            23,
+            389,
+            475
+          ],
+          "transparentPixels": 169885
+        }
+      ]
+    },
+    {
+      "id": "mimori",
+      "frames": [
+        {
+          "index": 0,
+          "bounds": [
+            118,
+            4,
+            418,
+            486
+          ],
+          "transparentPixels": 156823
+        },
+        {
+          "index": 1,
+          "bounds": [
+            110,
+            4,
+            405,
+            485
+          ],
+          "transparentPixels": 153752
+        },
+        {
+          "index": 2,
+          "bounds": [
+            109,
+            4,
+            372,
+            487
+          ],
+          "transparentPixels": 163354
+        },
+        {
+          "index": 3,
+          "bounds": [
+            146,
+            5,
+            386,
+            486
+          ],
+          "transparentPixels": 178977
+        },
+        {
+          "index": 4,
+          "bounds": [
+            114,
+            6,
+            389,
+            485
+          ],
+          "transparentPixels": 162496
+        },
+        {
+          "index": 5,
+          "bounds": [
+            122,
+            6,
+            372,
+            485
+          ],
+          "transparentPixels": 171313
+        }
+      ]
+    },
+    {
+      "id": "ui",
+      "frames": [
+        {
+          "index": 0,
+          "bounds": [
+            111,
+            13,
+            419,
+            484
+          ],
+          "transparentPixels": 155559
+        },
+        {
+          "index": 1,
+          "bounds": [
+            91,
+            12,
+            404,
+            484
+          ],
+          "transparentPixels": 149721
+        },
+        {
+          "index": 2,
+          "bounds": [
+            87,
+            11,
+            399,
+            485
+          ],
+          "transparentPixels": 162935
+        },
+        {
+          "index": 3,
+          "bounds": [
+            139,
+            10,
+            404,
+            481
+          ],
+          "transparentPixels": 171861
+        },
+        {
+          "index": 4,
+          "bounds": [
+            110,
+            10,
+            401,
+            481
+          ],
+          "transparentPixels": 147837
+        },
+        {
+          "index": 5,
+          "bounds": [
+            114,
+            9,
+            400,
+            481
+          ],
+          "transparentPixels": 156850
+        }
+      ]
+    },
+    {
+      "id": "hinata",
+      "frames": [
+        {
+          "index": 0,
+          "bounds": [
+            116,
+            7,
+            414,
+            480
+          ],
+          "transparentPixels": 163216
+        },
+        {
+          "index": 1,
+          "bounds": [
+            102,
+            7,
+            420,
+            482
+          ],
+          "transparentPixels": 156188
+        },
+        {
+          "index": 2,
+          "bounds": [
+            87,
+            6,
+            377,
+            483
+          ],
+          "transparentPixels": 117486
+        },
+        {
+          "index": 3,
+          "bounds": [
+            107,
+            8,
+            426,
+            482
+          ],
+          "transparentPixels": 53164
+        },
+        {
+          "index": 4,
+          "bounds": [
+            92,
+            9,
+            412,
+            481
+          ],
+          "transparentPixels": 159066
+        },
+        {
+          "index": 5,
+          "bounds": [
+            91,
+            10,
+            399,
+            481
+          ],
+          "transparentPixels": 168011
+        }
+      ]
+    },
+    {
+      "id": "megu",
+      "frames": [
+        {
+          "index": 0,
+          "bounds": [
+            117,
+            45,
+            393,
+            451
+          ],
+          "transparentPixels": 187492
+        },
+        {
+          "index": 1,
+          "bounds": [
+            115,
+            45,
+            384,
+            451
+          ],
+          "transparentPixels": 188721
+        },
+        {
+          "index": 2,
+          "bounds": [
+            98,
+            45,
+            359,
+            451
+          ],
+          "transparentPixels": 191672
+        },
+        {
+          "index": 3,
+          "bounds": [
+            165,
+            46,
+            405,
+            451
+          ],
+          "transparentPixels": 195810
+        },
+        {
+          "index": 4,
+          "bounds": [
+            137,
+            46,
+            399,
+            452
+          ],
+          "transparentPixels": 193296
+        },
+        {
+          "index": 5,
+          "bounds": [
+            124,
+            46,
+            376,
+            451
+          ],
+          "transparentPixels": 196873
+        }
+      ]
+    },
+    {
+      "id": "kanna",
+      "frames": [
+        {
+          "index": 0,
+          "bounds": [
+            174,
+            12,
+            417,
+            481
+          ],
+          "transparentPixels": 181184
+        },
+        {
+          "index": 1,
+          "bounds": [
+            149,
+            12,
+            370,
+            481
+          ],
+          "transparentPixels": 183511
+        },
+        {
+          "index": 2,
+          "bounds": [
+            94,
+            11,
+            320,
+            483
+          ],
+          "transparentPixels": 185750
+        },
+        {
+          "index": 3,
+          "bounds": [
+            192,
+            11,
+            397,
+            478
+          ],
+          "transparentPixels": 189992
+        },
+        {
+          "index": 4,
+          "bounds": [
+            144,
+            11,
+            372,
+            478
+          ],
+          "transparentPixels": 186758
+        },
+        {
+          "index": 5,
+          "bounds": [
+            118,
+            11,
+            350,
+            478
+          ],
+          "transparentPixels": 185933
+        }
+      ]
+    },
+    {
+      "id": "sakurako",
+      "frames": [
+        {
+          "index": 0,
+          "bounds": [
+            97,
+            11,
+            406,
+            484
+          ],
+          "transparentPixels": 153782
+        },
+        {
+          "index": 1,
+          "bounds": [
+            89,
+            11,
+            396,
+            484
+          ],
+          "transparentPixels": 150232
+        },
+        {
+          "index": 2,
+          "bounds": [
+            103,
+            11,
+            366,
+            484
+          ],
+          "transparentPixels": 161855
+        },
+        {
+          "index": 3,
+          "bounds": [
+            154,
+            10,
+            420,
+            484
+          ],
+          "transparentPixels": 163502
+        },
+        {
+          "index": 4,
+          "bounds": [
+            114,
+            12,
+            396,
+            484
+          ],
+          "transparentPixels": 152187
+        },
+        {
+          "index": 5,
+          "bounds": [
+            95,
+            10,
+            395,
+            485
+          ],
+          "transparentPixels": 156595
+        }
+      ]
+    },
+    {
+      "id": "toki",
+      "frames": [
+        {
+          "index": 0,
+          "bounds": [
+            163,
+            10,
+            418,
+            489
+          ],
+          "transparentPixels": 176226
+        },
+        {
+          "index": 1,
+          "bounds": [
+            123,
+            9,
+            376,
+            488
+          ],
+          "transparentPixels": 179065
+        },
+        {
+          "index": 2,
+          "bounds": [
+            114,
+            9,
+            360,
+            488
+          ],
+          "transparentPixels": 179083
+        },
+        {
+          "index": 3,
+          "bounds": [
+            182,
+            8,
+            408,
+            486
+          ],
+          "transparentPixels": 181093
+        },
+        {
+          "index": 4,
+          "bounds": [
+            134,
+            7,
+            384,
+            486
+          ],
+          "transparentPixels": 176689
+        },
+        {
+          "index": 5,
+          "bounds": [
+            103,
+            8,
+            330,
+            486
+          ],
+          "transparentPixels": 181446
+        }
+      ]
+    },
+    {
+      "id": "nagisa",
+      "frames": [
+        {
+          "index": 0,
+          "bounds": [
+            72,
+            8,
+            447,
+            490
+          ],
+          "transparentPixels": 123293
+        },
+        {
+          "index": 1,
+          "bounds": [
+            43,
+            8,
+            407,
+            491
+          ],
+          "transparentPixels": 138554
+        },
+        {
+          "index": 2,
+          "bounds": [
+            54,
+            8,
+            427,
+            490
+          ],
+          "transparentPixels": 129108
+        },
+        {
+          "index": 3,
+          "bounds": [
+            82,
+            10,
+            448,
+            482
+          ],
+          "transparentPixels": 126178
+        },
+        {
+          "index": 4,
+          "bounds": [
+            59,
+            9,
+            416,
+            481
+          ],
+          "transparentPixels": 126742
+        },
+        {
+          "index": 5,
+          "bounds": [
+            62,
+            9,
+            430,
+            482
+          ],
+          "transparentPixels": 128368
+        }
+      ]
+    },
+    {
+      "id": "koyuki",
+      "frames": [
+        {
+          "index": 0,
+          "bounds": [
+            84,
+            12,
+            420,
+            480
+          ],
+          "transparentPixels": 123042
+        },
+        {
+          "index": 1,
+          "bounds": [
+            94,
+            11,
+            399,
+            480
+          ],
+          "transparentPixels": 129868
+        },
+        {
+          "index": 2,
+          "bounds": [
+            78,
+            13,
+            423,
+            480
+          ],
+          "transparentPixels": 119352
+        },
+        {
+          "index": 3,
+          "bounds": [
+            141,
+            14,
+            450,
+            477
+          ],
+          "transparentPixels": 119224
+        },
+        {
+          "index": 4,
+          "bounds": [
+            111,
+            15,
+            433,
+            477
+          ],
+          "transparentPixels": 122688
+        },
+        {
+          "index": 5,
+          "bounds": [
+            74,
+            9,
+            392,
+            477
+          ],
+          "transparentPixels": 135502
+        }
+      ]
+    },
+    {
+      "id": "kaho",
+      "frames": [
+        {
+          "index": 0,
+          "bounds": [
+            145,
+            14,
+            400,
+            479
+          ],
+          "transparentPixels": 158132
+        },
+        {
+          "index": 1,
+          "bounds": [
+            134,
+            14,
+            385,
+            479
+          ],
+          "transparentPixels": 160069
+        },
+        {
+          "index": 2,
+          "bounds": [
+            82,
+            11,
+            329,
+            481
+          ],
+          "transparentPixels": 175286
+        },
+        {
+          "index": 3,
+          "bounds": [
+            162,
+            13,
+            384,
+            485
+          ],
+          "transparentPixels": 181759
+        },
+        {
+          "index": 4,
+          "bounds": [
+            131,
+            15,
+            378,
+            480
+          ],
+          "transparentPixels": 160525
+        },
+        {
+          "index": 5,
+          "bounds": [
+            124,
+            15,
+            363,
+            480
+          ],
+          "transparentPixels": 168272
+        }
+      ]
+    },
+    {
+      "id": "reisa",
+      "frames": [
+        {
+          "index": 0,
+          "bounds": [
+            146,
+            18,
+            437,
+            481
+          ],
+          "transparentPixels": 154449
+        },
+        {
+          "index": 1,
+          "bounds": [
+            121,
+            18,
+            394,
+            482
+          ],
+          "transparentPixels": 149258
+        },
+        {
+          "index": 2,
+          "bounds": [
+            78,
+            19,
+            337,
+            485
+          ],
+          "transparentPixels": 177517
+        },
+        {
+          "index": 3,
+          "bounds": [
+            183,
+            16,
+            420,
+            485
+          ],
+          "transparentPixels": 173468
+        },
+        {
+          "index": 4,
+          "bounds": [
+            119,
+            17,
+            379,
+            484
+          ],
+          "transparentPixels": 164458
+        },
+        {
+          "index": 5,
+          "bounds": [
+            87,
+            14,
+            359,
+            485
+          ],
+          "transparentPixels": 166376
+        }
+      ]
+    },
+    {
+      "id": "rumi",
+      "frames": [
+        {
+          "index": 0,
+          "bounds": [
+            151,
+            13,
+            384,
+            491
+          ],
+          "transparentPixels": 160037
+        },
+        {
+          "index": 1,
+          "bounds": [
+            135,
+            13,
+            368,
+            492
+          ],
+          "transparentPixels": 156720
+        },
+        {
+          "index": 2,
+          "bounds": [
+            122,
+            13,
+            340,
+            493
+          ],
+          "transparentPixels": 176867
+        },
+        {
+          "index": 3,
+          "bounds": [
+            149,
+            15,
+            366,
+            490
+          ],
+          "transparentPixels": 172297
+        },
+        {
+          "index": 4,
+          "bounds": [
+            135,
+            15,
+            370,
+            491
+          ],
+          "transparentPixels": 161022
+        },
+        {
+          "index": 5,
+          "bounds": [
+            139,
+            16,
+            358,
+            490
+          ],
+          "transparentPixels": 163653
+        }
+      ]
+    },
+    {
+      "id": "mina",
+      "frames": [
+        {
+          "index": 0,
+          "bounds": [
+            149,
+            14,
+            403,
+            480
+          ],
+          "transparentPixels": 167297
+        },
+        {
+          "index": 1,
+          "bounds": [
+            122,
+            18,
+            376,
+            480
+          ],
+          "transparentPixels": 167831
+        },
+        {
+          "index": 2,
+          "bounds": [
+            143,
+            19,
+            369,
+            479
+          ],
+          "transparentPixels": 191966
+        },
+        {
+          "index": 3,
+          "bounds": [
+            160,
+            16,
+            394,
+            483
+          ],
+          "transparentPixels": 175499
+        },
+        {
+          "index": 4,
+          "bounds": [
+            154,
+            20,
+            359,
+            479
+          ],
+          "transparentPixels": 195432
+        },
+        {
+          "index": 5,
+          "bounds": [
+            146,
+            20,
+            364,
+            479
+          ],
+          "transparentPixels": 198596
+        }
+      ]
+    },
+    {
+      "id": "minori",
+      "frames": [
+        {
+          "index": 0,
+          "bounds": [
+            135,
+            16,
+            424,
+            494
+          ],
+          "transparentPixels": 163575
+        },
+        {
+          "index": 1,
+          "bounds": [
+            96,
+            12,
+            381,
+            494
+          ],
+          "transparentPixels": 163875
+        },
+        {
+          "index": 2,
+          "bounds": [
+            116,
+            13,
+            355,
+            494
+          ],
+          "transparentPixels": 170448
+        },
+        {
+          "index": 3,
+          "bounds": [
+            166,
+            11,
+            434,
+            491
+          ],
+          "transparentPixels": 165973
+        },
+        {
+          "index": 4,
+          "bounds": [
+            129,
+            5,
+            403,
+            491
+          ],
+          "transparentPixels": 162991
+        },
+        {
+          "index": 5,
+          "bounds": [
+            105,
+            11,
+            387,
+            491
+          ],
+          "transparentPixels": 164643
+        }
+      ]
+    },
+    {
+      "id": "meru",
+      "frames": [
+        {
+          "index": 0,
+          "bounds": [
+            154,
+            23,
+            449,
+            479
+          ],
+          "transparentPixels": 159723
+        },
+        {
+          "index": 1,
+          "bounds": [
+            105,
+            21,
+            401,
+            479
+          ],
+          "transparentPixels": 156129
+        },
+        {
+          "index": 2,
+          "bounds": [
+            66,
+            23,
+            369,
+            479
+          ],
+          "transparentPixels": 156894
+        },
+        {
+          "index": 3,
+          "bounds": [
+            148,
+            14,
+            417,
+            476
+          ],
+          "transparentPixels": 164706
+        },
+        {
+          "index": 4,
+          "bounds": [
+            101,
+            15,
+            376,
+            476
+          ],
+          "transparentPixels": 161631
+        },
+        {
+          "index": 5,
+          "bounds": [
+            82,
+            14,
+            354,
+            478
+          ],
+          "transparentPixels": 163076
+        }
+      ]
+    },
+    {
+      "id": "momiji",
+      "frames": [
+        {
+          "index": 0,
+          "bounds": [
+            98,
+            10,
+            445,
+            491
+          ],
+          "transparentPixels": 148668
+        },
+        {
+          "index": 1,
+          "bounds": [
+            79,
+            8,
+            421,
+            492
+          ],
+          "transparentPixels": 146006
+        },
+        {
+          "index": 2,
+          "bounds": [
+            76,
+            10,
+            415,
+            491
+          ],
+          "transparentPixels": 152645
+        },
+        {
+          "index": 3,
+          "bounds": [
+            107,
+            11,
+            434,
+            489
+          ],
+          "transparentPixels": 143258
+        },
+        {
+          "index": 4,
+          "bounds": [
+            78,
+            12,
+            431,
+            489
+          ],
+          "transparentPixels": 131307
+        },
+        {
+          "index": 5,
+          "bounds": [
+            78,
+            11,
+            405,
+            489
+          ],
+          "transparentPixels": 153320
+        }
+      ]
+    },
+    {
+      "id": "ichika",
+      "frames": [
+        {
+          "index": 0,
+          "bounds": [
+            111,
+            13,
+            441,
+            482
+          ],
+          "transparentPixels": 171815
+        },
+        {
+          "index": 1,
+          "bounds": [
+            89,
+            13,
+            419,
+            482
+          ],
+          "transparentPixels": 172102
+        },
+        {
+          "index": 2,
+          "bounds": [
+            72,
+            11,
+            345,
+            486
+          ],
+          "transparentPixels": 180534
+        },
+        {
+          "index": 3,
+          "bounds": [
+            117,
+            16,
+            425,
+            482
+          ],
+          "transparentPixels": 176317
+        },
+        {
+          "index": 4,
+          "bounds": [
+            90,
+            17,
+            423,
+            483
+          ],
+          "transparentPixels": 172961
+        },
+        {
+          "index": 5,
+          "bounds": [
+            77,
+            22,
+            395,
+            482
+          ],
+          "transparentPixels": 176955
+        }
+      ]
+    },
+    {
+      "id": "kasumi",
+      "frames": [
+        {
+          "index": 0,
+          "bounds": [
+            137,
+            43,
+            389,
+            422
+          ],
+          "transparentPixels": 197540
+        },
+        {
+          "index": 1,
+          "bounds": [
+            99,
+            43,
+            368,
+            422
+          ],
+          "transparentPixels": 198238
+        },
+        {
+          "index": 2,
+          "bounds": [
+            98,
+            43,
+            357,
+            424
+          ],
+          "transparentPixels": 201786
+        },
+        {
+          "index": 3,
+          "bounds": [
+            162,
+            39,
+            426,
+            438
+          ],
+          "transparentPixels": 196539
+        },
+        {
+          "index": 4,
+          "bounds": [
+            140,
+            39,
+            406,
+            437
+          ],
+          "transparentPixels": 194460
+        },
+        {
+          "index": 5,
+          "bounds": [
+            131,
+            40,
+            393,
+            438
+          ],
+          "transparentPixels": 193616
+        }
+      ]
+    },
+    {
+      "id": "misaka_mikoto",
+      "frames": [
+        {
+          "index": 0,
+          "bounds": [
+            162,
+            62,
+            385,
+            489
+          ],
+          "transparentPixels": 186514
+        },
+        {
+          "index": 1,
+          "bounds": [
+            142,
+            62,
+            363,
+            487
+          ],
+          "transparentPixels": 191004
+        },
+        {
+          "index": 2,
+          "bounds": [
+            134,
+            62,
+            357,
+            488
+          ],
+          "transparentPixels": 191045
+        },
+        {
+          "index": 3,
+          "bounds": [
+            166,
+            59,
+            370,
+            486
+          ],
+          "transparentPixels": 190962
+        },
+        {
+          "index": 4,
+          "bounds": [
+            149,
+            59,
+            362,
+            486
+          ],
+          "transparentPixels": 194092
+        },
+        {
+          "index": 5,
+          "bounds": [
+            141,
+            59,
+            349,
+            487
+          ],
+          "transparentPixels": 188097
+        }
+      ]
+    },
+    {
+      "id": "shokuhou_misaki",
+      "frames": [
+        {
+          "index": 0,
+          "bounds": [
+            100,
+            70,
+            394,
+            483
+          ],
+          "transparentPixels": 169864
+        },
+        {
+          "index": 1,
+          "bounds": [
+            99,
+            70,
+            380,
+            484
+          ],
+          "transparentPixels": 168463
+        },
+        {
+          "index": 2,
+          "bounds": [
+            79,
+            69,
+            350,
+            484
+          ],
+          "transparentPixels": 184277
+        },
+        {
+          "index": 3,
+          "bounds": [
+            172,
+            70,
+            425,
+            484
+          ],
+          "transparentPixels": 175615
+        },
+        {
+          "index": 4,
+          "bounds": [
+            110,
+            71,
+            407,
+            485
+          ],
+          "transparentPixels": 164574
+        },
+        {
+          "index": 5,
+          "bounds": [
+            90,
+            70,
+            354,
+            484
+          ],
+          "transparentPixels": 179236
+        }
+      ]
+    },
+    {
+      "id": "saten_ruiko",
+      "frames": [
+        {
+          "index": 0,
+          "bounds": [
+            158,
+            71,
+            394,
+            486
+          ],
+          "transparentPixels": 193429
+        },
+        {
+          "index": 1,
+          "bounds": [
+            131,
+            72,
+            381,
+            486
+          ],
+          "transparentPixels": 191804
+        },
+        {
+          "index": 2,
+          "bounds": [
+            110,
+            71,
+            349,
+            486
+          ],
+          "transparentPixels": 193327
+        },
+        {
+          "index": 3,
+          "bounds": [
+            170,
+            68,
+            402,
+            486
+          ],
+          "transparentPixels": 194183
+        },
+        {
+          "index": 4,
+          "bounds": [
+            132,
+            68,
+            378,
+            486
+          ],
+          "transparentPixels": 192932
+        },
+        {
+          "index": 5,
+          "bounds": [
+            111,
+            68,
+            335,
+            487
+          ],
+          "transparentPixels": 194898
+        }
+      ]
+    },
+    {
+      "id": "yukari",
+      "frames": [
+        {
+          "index": 0,
+          "bounds": [
+            84,
+            13,
+            470,
+            485
+          ],
+          "transparentPixels": 155513
+        },
+        {
+          "index": 1,
+          "bounds": [
+            64,
+            18,
+            448,
+            485
+          ],
+          "transparentPixels": 152422
+        },
+        {
+          "index": 2,
+          "bounds": [
+            52,
+            13,
+            433,
+            485
+          ],
+          "transparentPixels": 155930
+        },
+        {
+          "index": 3,
+          "bounds": [
+            81,
+            12,
+            426,
+            479
+          ],
+          "transparentPixels": 150993
+        },
+        {
+          "index": 4,
+          "bounds": [
+            64,
+            16,
+            445,
+            477
+          ],
+          "transparentPixels": 146941
+        },
+        {
+          "index": 5,
+          "bounds": [
+            75,
+            13,
+            430,
+            479
+          ],
+          "transparentPixels": 160063
+        }
+      ]
+    },
+    {
+      "id": "renge",
+      "frames": [
+        {
+          "index": 0,
+          "bounds": [
+            76,
+            10,
+            368,
+            478
+          ],
+          "transparentPixels": 158367
+        },
+        {
+          "index": 1,
+          "bounds": [
+            88,
+            11,
+            405,
+            479
+          ],
+          "transparentPixels": 150784
+        },
+        {
+          "index": 2,
+          "bounds": [
+            122,
+            10,
+            443,
+            479
+          ],
+          "transparentPixels": 144953
+        },
+        {
+          "index": 3,
+          "bounds": [
+            138,
+            10,
+            430,
+            481
+          ],
+          "transparentPixels": 140957
+        },
+        {
+          "index": 4,
+          "bounds": [
+            123,
+            8,
+            389,
+            487
+          ],
+          "transparentPixels": 176331
+        },
+        {
+          "index": 5,
+          "bounds": [
+            98,
+            9,
+            370,
+            487
+          ],
+          "transparentPixels": 174244
+        }
+      ]
+    },
+    {
+      "id": "kikyou",
+      "frames": [
+        {
+          "index": 0,
+          "bounds": [
+            114,
+            10,
+            387,
+            482
+          ],
+          "transparentPixels": 172639
+        },
+        {
+          "index": 1,
+          "bounds": [
+            115,
+            8,
+            403,
+            482
+          ],
+          "transparentPixels": 167714
+        },
+        {
+          "index": 2,
+          "bounds": [
+            123,
+            11,
+            417,
+            483
+          ],
+          "transparentPixels": 167862
+        },
+        {
+          "index": 3,
+          "bounds": [
+            126,
+            10,
+            399,
+            484
+          ],
+          "transparentPixels": 158416
+        },
+        {
+          "index": 4,
+          "bounds": [
+            117,
+            12,
+            398,
+            484
+          ],
+          "transparentPixels": 150890
+        },
+        {
+          "index": 5,
+          "bounds": [
+            129,
+            11,
+            349,
+            484
+          ],
+          "transparentPixels": 189566
+        }
+      ]
+    },
+    {
+      "id": "ibuki",
+      "frames": [
+        {
+          "index": 0,
+          "bounds": [
+            116,
+            7,
+            399,
+            483
+          ],
+          "transparentPixels": 146792
+        },
+        {
+          "index": 1,
+          "bounds": [
+            100,
+            8,
+            397,
+            484
+          ],
+          "transparentPixels": 147294
+        },
+        {
+          "index": 2,
+          "bounds": [
+            112,
+            7,
+            389,
+            484
+          ],
+          "transparentPixels": 157444
+        },
+        {
+          "index": 3,
+          "bounds": [
+            114,
+            7,
+            385,
+            487
+          ],
+          "transparentPixels": 153266
+        },
+        {
+          "index": 4,
+          "bounds": [
+            98,
+            7,
+            393,
+            487
+          ],
+          "transparentPixels": 147331
+        },
+        {
+          "index": 5,
+          "bounds": [
+            107,
+            10,
+            385,
+            489
+          ],
+          "transparentPixels": 152144
+        }
+      ]
+    },
+    {
+      "id": "makoto",
+      "frames": [
+        {
+          "index": 0,
+          "bounds": [
+            87,
+            21,
+            463,
+            478
+          ],
+          "transparentPixels": 120020
+        },
+        {
+          "index": 1,
+          "bounds": [
+            75,
+            21,
+            438,
+            478
+          ],
+          "transparentPixels": 113570
+        },
+        {
+          "index": 2,
+          "bounds": [
+            43,
+            21,
+            408,
+            477
+          ],
+          "transparentPixels": 113145
+        },
+        {
+          "index": 3,
+          "bounds": [
+            145,
+            19,
+            469,
+            476
+          ],
+          "transparentPixels": 113944
+        },
+        {
+          "index": 4,
+          "bounds": [
+            72,
+            20,
+            440,
+            476
+          ],
+          "transparentPixels": 112576
+        },
+        {
+          "index": 5,
+          "bounds": [
+            41,
+            20,
+            370,
+            476
+          ],
+          "transparentPixels": 123621
+        }
+      ]
+    },
+    {
+      "id": "umika",
+      "frames": [
+        {
+          "index": 0,
+          "bounds": [
+            143,
+            24,
+            427,
+            484
+          ],
+          "transparentPixels": 175148
+        },
+        {
+          "index": 1,
+          "bounds": [
+            118,
+            23,
+            404,
+            484
+          ],
+          "transparentPixels": 172545
+        },
+        {
+          "index": 2,
+          "bounds": [
+            106,
+            24,
+            371,
+            484
+          ],
+          "transparentPixels": 176648
+        },
+        {
+          "index": 3,
+          "bounds": [
+            111,
+            23,
+            411,
+            485
+          ],
+          "transparentPixels": 170623
+        },
+        {
+          "index": 4,
+          "bounds": [
+            106,
+            24,
+            402,
+            485
+          ],
+          "transparentPixels": 172007
+        },
+        {
+          "index": 5,
+          "bounds": [
+            94,
+            24,
+            394,
+            485
+          ],
+          "transparentPixels": 176225
+        }
+      ]
+    },
+    {
+      "id": "kirara",
+      "frames": [
+        {
+          "index": 0,
+          "bounds": [
+            111,
+            5,
+            415,
+            489
+          ],
+          "transparentPixels": 160736
+        },
+        {
+          "index": 1,
+          "bounds": [
+            93,
+            6,
+            410,
+            487
+          ],
+          "transparentPixels": 151999
+        },
+        {
+          "index": 2,
+          "bounds": [
+            98,
+            6,
+            413,
+            489
+          ],
+          "transparentPixels": 158204
+        },
+        {
+          "index": 3,
+          "bounds": [
+            138,
+            7,
+            426,
+            493
+          ],
+          "transparentPixels": 165894
+        },
+        {
+          "index": 4,
+          "bounds": [
+            111,
+            6,
+            414,
+            490
+          ],
+          "transparentPixels": 157516
+        },
+        {
+          "index": 5,
+          "bounds": [
+            81,
+            6,
+            368,
+            493
+          ],
+          "transparentPixels": 165471
+        }
+      ]
+    },
+    {
+      "id": "shiroko_terror",
+      "frames": [
+        {
+          "index": 0,
+          "bounds": [
+            119,
+            9,
+            421,
+            484
+          ],
+          "transparentPixels": 160029
+        },
+        {
+          "index": 1,
+          "bounds": [
+            87,
+            9,
+            396,
+            484
+          ],
+          "transparentPixels": 159301
+        },
+        {
+          "index": 2,
+          "bounds": [
+            73,
+            9,
+            379,
+            484
+          ],
+          "transparentPixels": 162405
+        },
+        {
+          "index": 3,
+          "bounds": [
+            149,
+            17,
+            443,
+            485
+          ],
+          "transparentPixels": 165836
+        },
+        {
+          "index": 4,
+          "bounds": [
+            112,
+            18,
+            403,
+            486
+          ],
+          "transparentPixels": 163892
+        },
+        {
+          "index": 5,
+          "bounds": [
+            82,
+            18,
+            359,
+            486
+          ],
+          "transparentPixels": 168381
+        }
+      ]
+    },
+    {
+      "id": "reijo",
+      "frames": [
+        {
+          "index": 0,
+          "bounds": [
+            164,
+            12,
+            400,
+            486
+          ],
+          "transparentPixels": 179353
+        },
+        {
+          "index": 1,
+          "bounds": [
+            139,
+            12,
+            372,
+            486
+          ],
+          "transparentPixels": 177996
+        },
+        {
+          "index": 2,
+          "bounds": [
+            110,
+            12,
+            340,
+            486
+          ],
+          "transparentPixels": 182939
+        },
+        {
+          "index": 3,
+          "bounds": [
+            154,
+            11,
+            373,
+            486
+          ],
+          "transparentPixels": 189171
+        },
+        {
+          "index": 4,
+          "bounds": [
+            134,
+            11,
+            365,
+            486
+          ],
+          "transparentPixels": 183703
+        },
+        {
+          "index": 5,
+          "bounds": [
+            110,
+            14,
+            339,
+            486
+          ],
+          "transparentPixels": 181347
+        }
+      ]
+    },
+    {
+      "id": "kisaki",
+      "frames": [
+        {
+          "index": 0,
+          "bounds": [
+            157,
+            10,
+            391,
+            490
+          ],
+          "transparentPixels": 179689
+        },
+        {
+          "index": 1,
+          "bounds": [
+            120,
+            11,
+            369,
+            488
+          ],
+          "transparentPixels": 162081
+        },
+        {
+          "index": 2,
+          "bounds": [
+            119,
+            10,
+            367,
+            488
+          ],
+          "transparentPixels": 162879
+        },
+        {
+          "index": 3,
+          "bounds": [
+            160,
+            8,
+            391,
+            486
+          ],
+          "transparentPixels": 165647
+        },
+        {
+          "index": 4,
+          "bounds": [
+            150,
+            10,
+            370,
+            486
+          ],
+          "transparentPixels": 169592
+        },
+        {
+          "index": 5,
+          "bounds": [
+            150,
+            9,
+            362,
+            487
+          ],
+          "transparentPixels": 187679
+        }
+      ]
+    },
+    {
+      "id": "chiaki",
+      "frames": [
+        {
+          "index": 0,
+          "bounds": [
+            127,
+            7,
+            413,
+            482
+          ],
+          "transparentPixels": 158054
+        },
+        {
+          "index": 1,
+          "bounds": [
+            108,
+            7,
+            394,
+            481
+          ],
+          "transparentPixels": 155853
+        },
+        {
+          "index": 2,
+          "bounds": [
+            109,
+            7,
+            389,
+            481
+          ],
+          "transparentPixels": 161083
+        },
+        {
+          "index": 3,
+          "bounds": [
+            145,
+            8,
+            412,
+            484
+          ],
+          "transparentPixels": 159805
+        },
+        {
+          "index": 4,
+          "bounds": [
+            107,
+            8,
+            391,
+            484
+          ],
+          "transparentPixels": 157877
+        },
+        {
+          "index": 5,
+          "bounds": [
+            107,
+            8,
+            365,
+            483
+          ],
+          "transparentPixels": 165978
+        }
+      ]
+    },
+    {
+      "id": "satsuki",
+      "frames": [
+        {
+          "index": 0,
+          "bounds": [
+            130,
+            5,
+            398,
+            486
+          ],
+          "transparentPixels": 165904
+        },
+        {
+          "index": 1,
+          "bounds": [
+            112,
+            5,
+            402,
+            487
+          ],
+          "transparentPixels": 167849
+        },
+        {
+          "index": 2,
+          "bounds": [
+            80,
+            5,
+            367,
+            487
+          ],
+          "transparentPixels": 168376
+        },
+        {
+          "index": 3,
+          "bounds": [
+            122,
+            11,
+            393,
+            483
+          ],
+          "transparentPixels": 171274
+        },
+        {
+          "index": 4,
+          "bounds": [
+            119,
+            10,
+            387,
+            483
+          ],
+          "transparentPixels": 169168
+        },
+        {
+          "index": 5,
+          "bounds": [
+            83,
+            11,
+            357,
+            483
+          ],
+          "transparentPixels": 170433
+        }
+      ]
+    },
+    {
+      "id": "seia",
+      "frames": [
+        {
+          "index": 0,
+          "bounds": [
+            117,
+            12,
+            415,
+            480
+          ],
+          "transparentPixels": 159195
+        },
+        {
+          "index": 1,
+          "bounds": [
+            106,
+            13,
+            397,
+            481
+          ],
+          "transparentPixels": 162576
+        },
+        {
+          "index": 2,
+          "bounds": [
+            99,
+            16,
+            368,
+            481
+          ],
+          "transparentPixels": 168628
+        },
+        {
+          "index": 3,
+          "bounds": [
+            145,
+            18,
+            412,
+            481
+          ],
+          "transparentPixels": 170439
+        },
+        {
+          "index": 4,
+          "bounds": [
+            99,
+            19,
+            393,
+            482
+          ],
+          "transparentPixels": 160483
+        },
+        {
+          "index": 5,
+          "bounds": [
+            102,
+            17,
+            370,
+            481
+          ],
+          "transparentPixels": 168252
+        }
+      ]
+    },
+    {
+      "id": "rio",
+      "frames": [
+        {
+          "index": 0,
+          "bounds": [
+            150,
+            22,
+            444,
+            477
+          ],
+          "transparentPixels": 165155
+        },
+        {
+          "index": 1,
+          "bounds": [
+            112,
+            22,
+            399,
+            477
+          ],
+          "transparentPixels": 164858
+        },
+        {
+          "index": 2,
+          "bounds": [
+            69,
+            21,
+            336,
+            483
+          ],
+          "transparentPixels": 174175
+        },
+        {
+          "index": 3,
+          "bounds": [
+            181,
+            23,
+            442,
+            475
+          ],
+          "transparentPixels": 170398
+        },
+        {
+          "index": 4,
+          "bounds": [
+            108,
+            24,
+            401,
+            474
+          ],
+          "transparentPixels": 156140
+        },
+        {
+          "index": 5,
+          "bounds": [
+            73,
+            24,
+            334,
+            476
+          ],
+          "transparentPixels": 165216
+        }
+      ]
+    },
+    {
+      "id": "rei",
+      "frames": [
+        {
+          "index": 0,
+          "bounds": [
+            140,
+            14,
+            397,
+            492
+          ],
+          "transparentPixels": 181850
+        },
+        {
+          "index": 1,
+          "bounds": [
+            109,
+            11,
+            379,
+            490
+          ],
+          "transparentPixels": 165288
+        },
+        {
+          "index": 2,
+          "bounds": [
+            105,
+            14,
+            375,
+            491
+          ],
+          "transparentPixels": 169308
+        },
+        {
+          "index": 3,
+          "bounds": [
+            149,
+            16,
+            404,
+            489
+          ],
+          "transparentPixels": 176204
+        },
+        {
+          "index": 4,
+          "bounds": [
+            133,
+            16,
+            374,
+            489
+          ],
+          "transparentPixels": 175593
+        },
+        {
+          "index": 5,
+          "bounds": [
+            110,
+            17,
+            363,
+            489
+          ],
+          "transparentPixels": 179006
+        }
+      ]
+    },
+    {
+      "id": "hikari",
+      "frames": [
+        {
+          "index": 0,
+          "bounds": [
+            142,
+            16,
+            390,
+            491
+          ],
+          "transparentPixels": 173184
+        },
+        {
+          "index": 1,
+          "bounds": [
+            123,
+            16,
+            386,
+            490
+          ],
+          "transparentPixels": 168703
+        },
+        {
+          "index": 2,
+          "bounds": [
+            124,
+            16,
+            373,
+            490
+          ],
+          "transparentPixels": 171181
+        },
+        {
+          "index": 3,
+          "bounds": [
+            146,
+            18,
+            387,
+            488
+          ],
+          "transparentPixels": 176744
+        },
+        {
+          "index": 4,
+          "bounds": [
+            128,
+            18,
+            381,
+            488
+          ],
+          "transparentPixels": 163051
+        },
+        {
+          "index": 5,
+          "bounds": [
+            116,
+            15,
+            367,
+            489
+          ],
+          "transparentPixels": 172845
+        }
+      ]
+    },
+    {
+      "id": "nozomi",
+      "frames": [
+        {
+          "index": 0,
+          "bounds": [
+            136,
+            19,
+            417,
+            492
+          ],
+          "transparentPixels": 154314
+        },
+        {
+          "index": 1,
+          "bounds": [
+            114,
+            19,
+            405,
+            492
+          ],
+          "transparentPixels": 151198
+        },
+        {
+          "index": 2,
+          "bounds": [
+            90,
+            18,
+            375,
+            493
+          ],
+          "transparentPixels": 173637
+        },
+        {
+          "index": 3,
+          "bounds": [
+            174,
+            15,
+            428,
+            481
+          ],
+          "transparentPixels": 176646
+        },
+        {
+          "index": 4,
+          "bounds": [
+            103,
+            16,
+            409,
+            481
+          ],
+          "transparentPixels": 160506
+        },
+        {
+          "index": 5,
+          "bounds": [
+            85,
+            16,
+            337,
+            481
+          ],
+          "transparentPixels": 168161
+        }
+      ]
+    },
+    {
+      "id": "aoba",
+      "frames": [
+        {
+          "index": 0,
+          "bounds": [
+            119,
+            13,
+            370,
+            492
+          ],
+          "transparentPixels": 173454
+        },
+        {
+          "index": 1,
+          "bounds": [
+            125,
+            13,
+            365,
+            493
+          ],
+          "transparentPixels": 177275
+        },
+        {
+          "index": 2,
+          "bounds": [
+            118,
+            13,
+            374,
+            493
+          ],
+          "transparentPixels": 176787
+        },
+        {
+          "index": 3,
+          "bounds": [
+            125,
+            16,
+            364,
+            489
+          ],
+          "transparentPixels": 180451
+        },
+        {
+          "index": 4,
+          "bounds": [
+            124,
+            16,
+            363,
+            489
+          ],
+          "transparentPixels": 175751
+        },
+        {
+          "index": 5,
+          "bounds": [
+            145,
+            13,
+            375,
+            489
+          ],
+          "transparentPixels": 178183
+        }
+      ]
+    },
+    {
+      "id": "nagusa",
+      "frames": [
+        {
+          "index": 0,
+          "bounds": [
+            155,
+            12,
+            437,
+            484
+          ],
+          "transparentPixels": 159442
+        },
+        {
+          "index": 1,
+          "bounds": [
+            109,
+            12,
+            400,
+            484
+          ],
+          "transparentPixels": 151313
+        },
+        {
+          "index": 2,
+          "bounds": [
+            70,
+            12,
+            353,
+            483
+          ],
+          "transparentPixels": 152355
+        },
+        {
+          "index": 3,
+          "bounds": [
+            171,
+            11,
+            437,
+            482
+          ],
+          "transparentPixels": 164147
+        },
+        {
+          "index": 4,
+          "bounds": [
+            109,
+            11,
+            399,
+            482
+          ],
+          "transparentPixels": 153252
+        },
+        {
+          "index": 5,
+          "bounds": [
+            70,
+            10,
+            345,
+            482
+          ],
+          "transparentPixels": 159045
+        }
+      ]
+    },
+    {
+      "id": "niya",
+      "frames": [
+        {
+          "index": 0,
+          "bounds": [
+            153,
+            8,
+            407,
+            495
+          ],
+          "transparentPixels": 178920
+        },
+        {
+          "index": 1,
+          "bounds": [
+            123,
+            8,
+            389,
+            495
+          ],
+          "transparentPixels": 170538
+        },
+        {
+          "index": 2,
+          "bounds": [
+            105,
+            8,
+            355,
+            495
+          ],
+          "transparentPixels": 177681
+        },
+        {
+          "index": 3,
+          "bounds": [
+            166,
+            8,
+            400,
+            492
+          ],
+          "transparentPixels": 181090
+        },
+        {
+          "index": 4,
+          "bounds": [
+            130,
+            6,
+            381,
+            492
+          ],
+          "transparentPixels": 171098
+        },
+        {
+          "index": 5,
+          "bounds": [
+            114,
+            8,
+            345,
+            492
+          ],
+          "transparentPixels": 184453
+        }
+      ]
+    },
+    {
+      "id": "eri",
+      "frames": [
+        {
+          "index": 0,
+          "bounds": [
+            122,
+            18,
+            432,
+            486
+          ],
+          "transparentPixels": 160234
+        },
+        {
+          "index": 1,
+          "bounds": [
+            96,
+            17,
+            411,
+            486
+          ],
+          "transparentPixels": 156883
+        },
+        {
+          "index": 2,
+          "bounds": [
+            109,
+            18,
+            419,
+            486
+          ],
+          "transparentPixels": 160673
+        },
+        {
+          "index": 3,
+          "bounds": [
+            153,
+            17,
+            432,
+            489
+          ],
+          "transparentPixels": 173558
+        },
+        {
+          "index": 4,
+          "bounds": [
+            116,
+            14,
+            393,
+            489
+          ],
+          "transparentPixels": 169226
+        },
+        {
+          "index": 5,
+          "bounds": [
+            102,
+            18,
+            377,
+            488
+          ],
+          "transparentPixels": 162283
+        }
+      ]
+    },
+    {
+      "id": "kanoe",
+      "frames": [
+        {
+          "index": 0,
+          "bounds": [
+            137,
+            36,
+            370,
+            448
+          ],
+          "transparentPixels": 168700
+        },
+        {
+          "index": 1,
+          "bounds": [
+            142,
+            37,
+            383,
+            448
+          ],
+          "transparentPixels": 169602
+        },
+        {
+          "index": 2,
+          "bounds": [
+            146,
+            37,
+            380,
+            448
+          ],
+          "transparentPixels": 177337
+        },
+        {
+          "index": 3,
+          "bounds": [
+            164,
+            38,
+            371,
+            448
+          ],
+          "transparentPixels": 180323
+        },
+        {
+          "index": 4,
+          "bounds": [
+            142,
+            36,
+            372,
+            448
+          ],
+          "transparentPixels": 178094
+        },
+        {
+          "index": 5,
+          "bounds": [
+            143,
+            37,
+            357,
+            448
+          ],
+          "transparentPixels": 182928
+        }
+      ]
+    },
+    {
+      "id": "miyo",
+      "frames": [
+        {
+          "index": 0,
+          "bounds": [
+            140,
+            6,
+            407,
+            495
+          ],
+          "transparentPixels": 158840
+        },
+        {
+          "index": 1,
+          "bounds": [
+            138,
+            5,
+            380,
+            495
+          ],
+          "transparentPixels": 167225
+        },
+        {
+          "index": 2,
+          "bounds": [
+            108,
+            6,
+            359,
+            494
+          ],
+          "transparentPixels": 167754
+        },
+        {
+          "index": 3,
+          "bounds": [
+            152,
+            5,
+            403,
+            493
+          ],
+          "transparentPixels": 162923
+        },
+        {
+          "index": 4,
+          "bounds": [
+            127,
+            5,
+            379,
+            493
+          ],
+          "transparentPixels": 158763
+        },
+        {
+          "index": 5,
+          "bounds": [
+            109,
+            6,
+            374,
+            493
+          ],
+          "transparentPixels": 162695
+        }
+      ]
+    },
+    {
+      "id": "fuyu",
+      "frames": [
+        {
+          "index": 0,
+          "bounds": [
+            133,
+            12,
+            396,
+            488
+          ],
+          "transparentPixels": 178239
+        },
+        {
+          "index": 1,
+          "bounds": [
+            127,
+            11,
+            393,
+            488
+          ],
+          "transparentPixels": 178608
+        },
+        {
+          "index": 2,
+          "bounds": [
+            135,
+            11,
+            386,
+            489
+          ],
+          "transparentPixels": 182754
+        },
+        {
+          "index": 3,
+          "bounds": [
+            133,
+            9,
+            383,
+            486
+          ],
+          "transparentPixels": 180159
+        },
+        {
+          "index": 4,
+          "bounds": [
+            130,
+            9,
+            380,
+            486
+          ],
+          "transparentPixels": 181852
+        },
+        {
+          "index": 5,
+          "bounds": [
+            122,
+            9,
+            374,
+            485
+          ],
+          "transparentPixels": 180165
+        }
+      ]
+    },
+    {
+      "id": "ritsu",
+      "frames": [
+        {
+          "index": 0,
+          "bounds": [
+            150,
+            4,
+            393,
+            489
+          ],
+          "transparentPixels": 181206
+        },
+        {
+          "index": 1,
+          "bounds": [
+            137,
+            4,
+            369,
+            488
+          ],
+          "transparentPixels": 183392
+        },
+        {
+          "index": 2,
+          "bounds": [
+            106,
+            4,
+            347,
+            489
+          ],
+          "transparentPixels": 183855
+        },
+        {
+          "index": 3,
+          "bounds": [
+            167,
+            6,
+            380,
+            486
+          ],
+          "transparentPixels": 186049
+        },
+        {
+          "index": 4,
+          "bounds": [
+            144,
+            3,
+            367,
+            485
+          ],
+          "transparentPixels": 183357
+        },
+        {
+          "index": 5,
+          "bounds": [
+            132,
+            5,
+            346,
+            486
+          ],
+          "transparentPixels": 185294
+        }
+      ]
+    },
+    {
+      "id": "rabu",
+      "frames": [
+        {
+          "index": 0,
+          "bounds": [
+            125,
+            9,
+            464,
+            490
+          ],
+          "transparentPixels": 142717
+        },
+        {
+          "index": 1,
+          "bounds": [
+            85,
+            6,
+            426,
+            490
+          ],
+          "transparentPixels": 149879
+        },
+        {
+          "index": 2,
+          "bounds": [
+            78,
+            9,
+            395,
+            490
+          ],
+          "transparentPixels": 153137
+        },
+        {
+          "index": 3,
+          "bounds": [
+            111,
+            9,
+            428,
+            487
+          ],
+          "transparentPixels": 145552
+        },
+        {
+          "index": 4,
+          "bounds": [
+            78,
+            4,
+            402,
+            487
+          ],
+          "transparentPixels": 133676
+        },
+        {
+          "index": 5,
+          "bounds": [
+            90,
+            11,
+            395,
+            488
+          ],
+          "transparentPixels": 137605
+        }
+      ]
+    },
+    {
+      "id": "subaru",
+      "frames": [
+        {
+          "index": 0,
+          "bounds": [
+            142,
+            14,
+            393,
+            497
+          ],
+          "transparentPixels": 185588
+        },
+        {
+          "index": 1,
+          "bounds": [
+            149,
+            12,
+            385,
+            494
+          ],
+          "transparentPixels": 182337
+        },
+        {
+          "index": 2,
+          "bounds": [
+            114,
+            15,
+            375,
+            493
+          ],
+          "transparentPixels": 183357
+        },
+        {
+          "index": 3,
+          "bounds": [
+            121,
+            11,
+            401,
+            493
+          ],
+          "transparentPixels": 184148
+        },
+        {
+          "index": 4,
+          "bounds": [
+            108,
+            10,
+            358,
+            493
+          ],
+          "transparentPixels": 184472
+        },
+        {
+          "index": 5,
+          "bounds": [
+            138,
+            17,
+            404,
+            493
+          ],
+          "transparentPixels": 184893
+        }
+      ]
+    },
+    {
+      "id": "takane",
+      "frames": [
+        {
+          "index": 0,
+          "bounds": [
+            125,
+            18,
+            427,
+            485
+          ],
+          "transparentPixels": 168945
+        },
+        {
+          "index": 1,
+          "bounds": [
+            92,
+            18,
+            404,
+            485
+          ],
+          "transparentPixels": 166575
+        },
+        {
+          "index": 2,
+          "bounds": [
+            86,
+            18,
+            359,
+            489
+          ],
+          "transparentPixels": 176238
+        },
+        {
+          "index": 3,
+          "bounds": [
+            152,
+            14,
+            394,
+            488
+          ],
+          "transparentPixels": 177688
+        },
+        {
+          "index": 4,
+          "bounds": [
+            104,
+            14,
+            380,
+            485
+          ],
+          "transparentPixels": 172368
+        },
+        {
+          "index": 5,
+          "bounds": [
+            89,
+            14,
+            344,
+            488
+          ],
+          "transparentPixels": 177035
+        }
+      ]
+    },
+    {
+      "id": "yakumo",
+      "frames": [
+        {
+          "index": 0,
+          "bounds": [
+            150,
+            7,
+            397,
+            482
+          ],
+          "transparentPixels": 173923
+        },
+        {
+          "index": 1,
+          "bounds": [
+            126,
+            7,
+            366,
+            482
+          ],
+          "transparentPixels": 178607
+        },
+        {
+          "index": 2,
+          "bounds": [
+            117,
+            8,
+            351,
+            485
+          ],
+          "transparentPixels": 178616
+        },
+        {
+          "index": 3,
+          "bounds": [
+            149,
+            9,
+            373,
+            483
+          ],
+          "transparentPixels": 179674
+        },
+        {
+          "index": 4,
+          "bounds": [
+            133,
+            11,
+            365,
+            483
+          ],
+          "transparentPixels": 180859
+        },
+        {
+          "index": 5,
+          "bounds": [
+            123,
+            9,
+            367,
+            484
+          ],
+          "transparentPixels": 173241
+        }
+      ]
+    },
+    {
+      "id": "kei",
+      "frames": [
+        {
+          "index": 0,
+          "bounds": [
+            108,
+            20,
+            477,
+            482
+          ],
+          "transparentPixels": 156317
+        },
+        {
+          "index": 1,
+          "bounds": [
+            80,
+            20,
+            446,
+            482
+          ],
+          "transparentPixels": 150693
+        },
+        {
+          "index": 2,
+          "bounds": [
+            83,
+            18,
+            444,
+            485
+          ],
+          "transparentPixels": 164485
+        },
+        {
+          "index": 3,
+          "bounds": [
+            89,
+            22,
+            437,
+            482
+          ],
+          "transparentPixels": 173039
+        },
+        {
+          "index": 4,
+          "bounds": [
+            57,
+            26,
+            410,
+            481
+          ],
+          "transparentPixels": 152938
+        },
+        {
+          "index": 5,
+          "bounds": [
+            53,
+            24,
+            383,
+            481
+          ],
+          "transparentPixels": 160047
+        }
+      ]
+    },
+    {
+      "id": "konoka",
+      "frames": [
+        {
+          "index": 0,
+          "bounds": [
+            154,
+            16,
+            402,
+            486
+          ],
+          "transparentPixels": 176406
+        },
+        {
+          "index": 1,
+          "bounds": [
+            136,
+            16,
+            382,
+            486
+          ],
+          "transparentPixels": 175676
+        },
+        {
+          "index": 2,
+          "bounds": [
+            116,
+            16,
+            353,
+            486
+          ],
+          "transparentPixels": 182416
+        },
+        {
+          "index": 3,
+          "bounds": [
+            148,
+            13,
+            383,
+            487
+          ],
+          "transparentPixels": 187001
+        },
+        {
+          "index": 4,
+          "bounds": [
+            127,
+            16,
+            369,
+            485
+          ],
+          "transparentPixels": 172844
+        },
+        {
+          "index": 5,
+          "bounds": [
+            116,
+            16,
+            356,
+            485
+          ],
+          "transparentPixels": 180448
+        }
+      ]
+    },
+    {
+      "id": "rena",
+      "frames": [
+        {
+          "index": 0,
+          "bounds": [
+            158,
+            10,
+            390,
+            484
+          ],
+          "transparentPixels": 160994
+        },
+        {
+          "index": 1,
+          "bounds": [
+            130,
+            9,
+            378,
+            484
+          ],
+          "transparentPixels": 158028
+        },
+        {
+          "index": 2,
+          "bounds": [
+            120,
+            10,
+            356,
+            485
+          ],
+          "transparentPixels": 163922
+        },
+        {
+          "index": 3,
+          "bounds": [
+            183,
+            10,
+            390,
+            484
+          ],
+          "transparentPixels": 158469
+        },
+        {
+          "index": 4,
+          "bounds": [
+            129,
+            10,
+            381,
+            484
+          ],
+          "transparentPixels": 140276
+        },
+        {
+          "index": 5,
+          "bounds": [
+            120,
+            12,
+            326,
+            484
+          ],
+          "transparentPixels": 159614
+        }
+      ]
+    },
+    {
+      "id": "niko",
+      "frames": [
+        {
+          "index": 0,
+          "bounds": [
+            127,
+            11,
+            373,
+            491
+          ],
+          "transparentPixels": 162251
+        },
+        {
+          "index": 1,
+          "bounds": [
+            123,
+            10,
+            365,
+            491
+          ],
+          "transparentPixels": 157655
+        },
+        {
+          "index": 2,
+          "bounds": [
+            128,
+            10,
+            376,
+            491
+          ],
+          "transparentPixels": 164920
+        },
+        {
+          "index": 3,
+          "bounds": [
+            140,
+            11,
+            374,
+            485
+          ],
+          "transparentPixels": 169094
+        },
+        {
+          "index": 4,
+          "bounds": [
+            141,
+            10,
+            377,
+            485
+          ],
+          "transparentPixels": 158335
+        },
+        {
+          "index": 5,
+          "bounds": [
+            139,
+            11,
+            376,
+            485
+          ],
+          "transparentPixels": 169704
+        }
+      ]
+    },
+    {
+      "id": "kurumi",
+      "frames": [
+        {
+          "index": 0,
+          "bounds": [
+            118,
+            14,
+            420,
+            481
+          ],
+          "transparentPixels": 170023
+        },
+        {
+          "index": 1,
+          "bounds": [
+            105,
+            14,
+            401,
+            481
+          ],
+          "transparentPixels": 170557
+        },
+        {
+          "index": 2,
+          "bounds": [
+            102,
+            15,
+            391,
+            481
+          ],
+          "transparentPixels": 172145
+        },
+        {
+          "index": 3,
+          "bounds": [
+            143,
+            15,
+            416,
+            481
+          ],
+          "transparentPixels": 175213
+        },
+        {
+          "index": 4,
+          "bounds": [
+            119,
+            14,
+            394,
+            479
+          ],
+          "transparentPixels": 171600
+        },
+        {
+          "index": 5,
+          "bounds": [
+            91,
+            16,
+            373,
+            481
+          ],
+          "transparentPixels": 169760
+        }
+      ]
+    },
+    {
+      "id": "otogi",
+      "frames": [
+        {
+          "index": 0,
+          "bounds": [
+            71,
+            9,
+            385,
+            480
+          ],
+          "transparentPixels": 185041
+        },
+        {
+          "index": 1,
+          "bounds": [
+            108,
+            9,
+            380,
+            480
+          ],
+          "transparentPixels": 177592
+        },
+        {
+          "index": 2,
+          "bounds": [
+            122,
+            10,
+            403,
+            480
+          ],
+          "transparentPixels": 178226
+        },
+        {
+          "index": 3,
+          "bounds": [
+            117,
+            10,
+            420,
+            480
+          ],
+          "transparentPixels": 174107
+        },
+        {
+          "index": 4,
+          "bounds": [
+            119,
+            9,
+            387,
+            480
+          ],
+          "transparentPixels": 176897
+        },
+        {
+          "index": 5,
+          "bounds": [
+            109,
+            12,
+            395,
+            481
+          ],
+          "transparentPixels": 179584
+        }
+      ]
+    },
+    {
+      "id": "erika",
+      "frames": [
+        {
+          "index": 0,
+          "bounds": [
+            144,
+            12,
+            402,
+            486
+          ],
+          "transparentPixels": 167781
+        },
+        {
+          "index": 1,
+          "bounds": [
+            119,
+            12,
+            370,
+            486
+          ],
+          "transparentPixels": 161791
+        },
+        {
+          "index": 2,
+          "bounds": [
+            100,
+            12,
+            341,
+            486
+          ],
+          "transparentPixels": 174410
+        },
+        {
+          "index": 3,
+          "bounds": [
+            167,
+            8,
+            417,
+            489
+          ],
+          "transparentPixels": 164836
+        },
+        {
+          "index": 4,
+          "bounds": [
+            137,
+            5,
+            381,
+            487
+          ],
+          "transparentPixels": 155241
+        },
+        {
+          "index": 5,
+          "bounds": [
+            112,
+            8,
+            336,
+            491
+          ],
+          "transparentPixels": 192398
+        }
+      ]
+    },
+    {
+      "id": "marina",
+      "frames": [
+        {
+          "index": 0,
+          "bounds": [
+            176,
+            13,
+            381,
+            477
+          ],
+          "transparentPixels": 202687
+        },
+        {
+          "index": 1,
+          "bounds": [
+            133,
+            12,
+            396,
+            475
+          ],
+          "transparentPixels": 179775
+        },
+        {
+          "index": 2,
+          "bounds": [
+            120,
+            12,
+            386,
+            475
+          ],
+          "transparentPixels": 186453
+        },
+        {
+          "index": 3,
+          "bounds": [
+            129,
+            20,
+            409,
+            477
+          ],
+          "transparentPixels": 167069
+        },
+        {
+          "index": 4,
+          "bounds": [
+            116,
+            18,
+            374,
+            478
+          ],
+          "transparentPixels": 177269
+        },
+        {
+          "index": 5,
+          "bounds": [
+            143,
+            20,
+            375,
+            476
+          ],
+          "transparentPixels": 183687
+        }
+      ]
+    },
+    {
+      "id": "miyako",
+      "frames": [
+        {
+          "index": 0,
+          "bounds": [
+            138,
+            11,
+            414,
+            491
+          ],
+          "transparentPixels": 152248
+        },
+        {
+          "index": 1,
+          "bounds": [
+            121,
+            12,
+            385,
+            490
+          ],
+          "transparentPixels": 157049
+        },
+        {
+          "index": 2,
+          "bounds": [
+            91,
+            11,
+            364,
+            491
+          ],
+          "transparentPixels": 158290
+        },
+        {
+          "index": 3,
+          "bounds": [
+            159,
+            12,
+            414,
+            492
+          ],
+          "transparentPixels": 165853
+        },
+        {
+          "index": 4,
+          "bounds": [
+            131,
+            12,
+            387,
+            490
+          ],
+          "transparentPixels": 162938
+        },
+        {
+          "index": 5,
+          "bounds": [
+            96,
+            12,
+            359,
+            492
+          ],
+          "transparentPixels": 165758
+        }
+      ]
+    },
+    {
+      "id": "saki",
+      "frames": [
+        {
+          "index": 0,
+          "bounds": [
+            142,
+            9,
+            360,
+            492
+          ],
+          "transparentPixels": 159931
+        },
+        {
+          "index": 1,
+          "bounds": [
+            140,
+            9,
+            361,
+            491
+          ],
+          "transparentPixels": 161347
+        },
+        {
+          "index": 2,
+          "bounds": [
+            141,
+            9,
+            362,
+            492
+          ],
+          "transparentPixels": 166866
+        },
+        {
+          "index": 3,
+          "bounds": [
+            155,
+            9,
+            363,
+            492
+          ],
+          "transparentPixels": 161285
+        },
+        {
+          "index": 4,
+          "bounds": [
+            149,
+            10,
+            368,
+            492
+          ],
+          "transparentPixels": 156097
+        },
+        {
+          "index": 5,
+          "bounds": [
+            147,
+            13,
+            364,
+            493
+          ],
+          "transparentPixels": 169251
+        }
+      ]
+    },
+    {
+      "id": "miyu",
+      "frames": [
+        {
+          "index": 0,
+          "bounds": [
+            146,
+            17,
+            416,
+            492
+          ],
+          "transparentPixels": 169790
+        },
+        {
+          "index": 1,
+          "bounds": [
+            144,
+            17,
+            387,
+            492
+          ],
+          "transparentPixels": 169964
+        },
+        {
+          "index": 2,
+          "bounds": [
+            133,
+            17,
+            367,
+            492
+          ],
+          "transparentPixels": 172700
+        },
+        {
+          "index": 3,
+          "bounds": [
+            139,
+            20,
+            400,
+            489
+          ],
+          "transparentPixels": 163224
+        },
+        {
+          "index": 4,
+          "bounds": [
+            129,
+            20,
+            367,
+            489
+          ],
+          "transparentPixels": 167791
+        },
+        {
+          "index": 5,
+          "bounds": [
+            111,
+            20,
+            336,
+            489
+          ],
+          "transparentPixels": 175941
+        }
+      ]
+    },
+    {
+      "id": "kaede",
+      "frames": [
+        {
+          "index": 0,
+          "bounds": [
+            149,
+            11,
+            392,
+            496
+          ],
+          "transparentPixels": 167416
+        },
+        {
+          "index": 1,
+          "bounds": [
+            132,
+            11,
+            374,
+            496
+          ],
+          "transparentPixels": 163799
+        },
+        {
+          "index": 2,
+          "bounds": [
+            101,
+            10,
+            348,
+            497
+          ],
+          "transparentPixels": 173665
+        },
+        {
+          "index": 3,
+          "bounds": [
+            157,
+            11,
+            392,
+            492
+          ],
+          "transparentPixels": 169412
+        },
+        {
+          "index": 4,
+          "bounds": [
+            119,
+            14,
+            363,
+            492
+          ],
+          "transparentPixels": 165899
+        },
+        {
+          "index": 5,
+          "bounds": [
+            124,
+            10,
+            354,
+            494
+          ],
+          "transparentPixels": 178070
+        }
+      ]
+    },
+    {
+      "id": "iroha",
+      "frames": [
+        {
+          "index": 0,
+          "bounds": [
+            137,
+            7,
+            422,
+            468
+          ],
+          "transparentPixels": 173514
+        },
+        {
+          "index": 1,
+          "bounds": [
+            79,
+            7,
+            393,
+            468
+          ],
+          "transparentPixels": 165829
+        },
+        {
+          "index": 2,
+          "bounds": [
+            64,
+            7,
+            336,
+            468
+          ],
+          "transparentPixels": 175630
+        },
+        {
+          "index": 3,
+          "bounds": [
+            184,
+            9,
+            448,
+            473
+          ],
+          "transparentPixels": 171636
+        },
+        {
+          "index": 4,
+          "bounds": [
+            113,
+            7,
+            403,
+            471
+          ],
+          "transparentPixels": 166611
+        },
+        {
+          "index": 5,
+          "bounds": [
+            69,
+            8,
+            329,
+            473
+          ],
+          "transparentPixels": 172970
+        }
+      ]
+    },
+    {
+      "id": "michiru",
+      "frames": [
+        {
+          "index": 0,
+          "bounds": [
+            86,
+            7,
+            449,
+            492
+          ],
+          "transparentPixels": 147398
+        },
+        {
+          "index": 1,
+          "bounds": [
+            60,
+            7,
+            437,
+            491
+          ],
+          "transparentPixels": 138044
+        },
+        {
+          "index": 2,
+          "bounds": [
+            57,
+            8,
+            388,
+            490
+          ],
+          "transparentPixels": 152349
+        },
+        {
+          "index": 3,
+          "bounds": [
+            110,
+            7,
+            429,
+            487
+          ],
+          "transparentPixels": 153212
+        },
+        {
+          "index": 4,
+          "bounds": [
+            66,
+            8,
+            441,
+            487
+          ],
+          "transparentPixels": 139582
+        },
+        {
+          "index": 5,
+          "bounds": [
+            82,
+            8,
+            409,
+            487
+          ],
+          "transparentPixels": 150104
+        }
+      ]
+    },
+    {
+      "id": "tsukuyo",
+      "frames": [
+        {
+          "index": 0,
+          "bounds": [
+            134,
+            10,
+            414,
+            500
+          ],
+          "transparentPixels": 142002
+        },
+        {
+          "index": 1,
+          "bounds": [
+            115,
+            10,
+            387,
+            500
+          ],
+          "transparentPixels": 128647
+        },
+        {
+          "index": 2,
+          "bounds": [
+            99,
+            10,
+            365,
+            500
+          ],
+          "transparentPixels": 140445
+        },
+        {
+          "index": 3,
+          "bounds": [
+            141,
+            8,
+            419,
+            497
+          ],
+          "transparentPixels": 146627
+        },
+        {
+          "index": 4,
+          "bounds": [
+            129,
+            8,
+            389,
+            498
+          ],
+          "transparentPixels": 130981
+        },
+        {
+          "index": 5,
+          "bounds": [
+            92,
+            8,
+            376,
+            498
+          ],
+          "transparentPixels": 142791
+        }
+      ]
+    },
+    {
+      "id": "misaki",
+      "frames": [
+        {
+          "index": 0,
+          "bounds": [
+            107,
+            11,
+            387,
+            493
+          ],
+          "transparentPixels": 176086
+        },
+        {
+          "index": 1,
+          "bounds": [
+            48,
+            10,
+            421,
+            494
+          ],
+          "transparentPixels": 160036
+        },
+        {
+          "index": 2,
+          "bounds": [
+            74,
+            10,
+            440,
+            495
+          ],
+          "transparentPixels": 162986
+        },
+        {
+          "index": 3,
+          "bounds": [
+            77,
+            9,
+            441,
+            491
+          ],
+          "transparentPixels": 160706
+        },
+        {
+          "index": 4,
+          "bounds": [
+            83,
+            8,
+            425,
+            491
+          ],
+          "transparentPixels": 163161
+        },
+        {
+          "index": 5,
+          "bounds": [
+            103,
+            6,
+            424,
+            492
+          ],
+          "transparentPixels": 175177
+        }
+      ]
+    },
+    {
+      "id": "hiyori",
+      "frames": [
+        {
+          "index": 0,
+          "bounds": [
+            118,
+            11,
+            448,
+            483
+          ],
+          "transparentPixels": 144651
+        },
+        {
+          "index": 1,
+          "bounds": [
+            83,
+            11,
+            419,
+            483
+          ],
+          "transparentPixels": 149639
+        },
+        {
+          "index": 2,
+          "bounds": [
+            79,
+            12,
+            394,
+            483
+          ],
+          "transparentPixels": 152721
+        },
+        {
+          "index": 3,
+          "bounds": [
+            130,
+            10,
+            428,
+            482
+          ],
+          "transparentPixels": 155237
+        },
+        {
+          "index": 4,
+          "bounds": [
+            96,
+            11,
+            411,
+            481
+          ],
+          "transparentPixels": 146832
+        },
+        {
+          "index": 5,
+          "bounds": [
+            115,
+            10,
+            386,
+            482
+          ],
+          "transparentPixels": 160811
+        }
+      ]
+    },
+    {
+      "id": "atsuko",
+      "frames": [
+        {
+          "index": 0,
+          "bounds": [
+            127,
+            16,
+            411,
+            486
+          ],
+          "transparentPixels": 168411
+        },
+        {
+          "index": 1,
+          "bounds": [
+            102,
+            15,
+            398,
+            485
+          ],
+          "transparentPixels": 169600
+        },
+        {
+          "index": 2,
+          "bounds": [
+            112,
+            15,
+            370,
+            485
+          ],
+          "transparentPixels": 168725
+        },
+        {
+          "index": 3,
+          "bounds": [
+            166,
+            16,
+            398,
+            487
+          ],
+          "transparentPixels": 178340
+        },
+        {
+          "index": 4,
+          "bounds": [
+            101,
+            15,
+            392,
+            487
+          ],
+          "transparentPixels": 169589
+        },
+        {
+          "index": 5,
+          "bounds": [
+            104,
+            17,
+            352,
+            487
+          ],
+          "transparentPixels": 174302
+        }
+      ]
+    },
+    {
+      "id": "saori",
+      "frames": [
+        {
+          "index": 0,
+          "bounds": [
+            136,
+            16,
+            407,
+            462
+          ],
+          "transparentPixels": 171267
+        },
+        {
+          "index": 1,
+          "bounds": [
+            110,
+            18,
+            376,
+            462
+          ],
+          "transparentPixels": 167762
+        },
+        {
+          "index": 2,
+          "bounds": [
+            107,
+            16,
+            350,
+            464
+          ],
+          "transparentPixels": 178277
+        },
+        {
+          "index": 3,
+          "bounds": [
+            136,
+            19,
+            405,
+            469
+          ],
+          "transparentPixels": 170993
+        },
+        {
+          "index": 4,
+          "bounds": [
+            129,
+            16,
+            401,
+            466
+          ],
+          "transparentPixels": 173102
+        },
+        {
+          "index": 5,
+          "bounds": [
+            112,
+            14,
+            380,
+            469
+          ],
+          "transparentPixels": 175221
+        }
+      ]
+    },
+    {
+      "id": "moe",
+      "frames": [
+        {
+          "index": 0,
+          "bounds": [
+            106,
+            12,
+            352,
+            488
+          ],
+          "transparentPixels": 177474
+        },
+        {
+          "index": 1,
+          "bounds": [
+            142,
+            12,
+            355,
+            488
+          ],
+          "transparentPixels": 176351
+        },
+        {
+          "index": 2,
+          "bounds": [
+            156,
+            13,
+            407,
+            489
+          ],
+          "transparentPixels": 170953
+        },
+        {
+          "index": 3,
+          "bounds": [
+            92,
+            15,
+            344,
+            481
+          ],
+          "transparentPixels": 171385
+        },
+        {
+          "index": 4,
+          "bounds": [
+            126,
+            14,
+            358,
+            481
+          ],
+          "transparentPixels": 181988
+        },
+        {
+          "index": 5,
+          "bounds": [
+            167,
+            14,
+            419,
+            481
+          ],
+          "transparentPixels": 174596
+        }
+      ]
+    },
+    {
+      "id": "kazusa",
+      "frames": [
+        {
+          "index": 0,
+          "bounds": [
+            108,
+            14,
+            406,
+            492
+          ],
+          "transparentPixels": 172193
+        },
+        {
+          "index": 1,
+          "bounds": [
+            95,
+            16,
+            377,
+            491
+          ],
+          "transparentPixels": 173751
+        },
+        {
+          "index": 2,
+          "bounds": [
+            92,
+            15,
+            362,
+            492
+          ],
+          "transparentPixels": 176191
+        },
+        {
+          "index": 3,
+          "bounds": [
+            185,
+            9,
+            423,
+            496
+          ],
+          "transparentPixels": 177531
+        },
+        {
+          "index": 4,
+          "bounds": [
+            135,
+            12,
+            392,
+            494
+          ],
+          "transparentPixels": 174406
+        },
+        {
+          "index": 5,
+          "bounds": [
+            114,
+            9,
+            394,
+            496
+          ],
+          "transparentPixels": 169015
+        }
+      ]
+    },
+    {
+      "id": "kokona",
+      "frames": [
+        {
+          "index": 0,
+          "bounds": [
+            109,
+            9,
+            422,
+            481
+          ],
+          "transparentPixels": 169706
+        },
+        {
+          "index": 1,
+          "bounds": [
+            87,
+            10,
+            416,
+            481
+          ],
+          "transparentPixels": 164950
+        },
+        {
+          "index": 2,
+          "bounds": [
+            88,
+            8,
+            361,
+            482
+          ],
+          "transparentPixels": 165906
+        },
+        {
+          "index": 3,
+          "bounds": [
+            156,
+            12,
+            425,
+            481
+          ],
+          "transparentPixels": 178219
+        },
+        {
+          "index": 4,
+          "bounds": [
+            89,
+            11,
+            419,
+            481
+          ],
+          "transparentPixels": 167545
+        },
+        {
+          "index": 5,
+          "bounds": [
+            90,
+            10,
+            391,
+            481
+          ],
+          "transparentPixels": 174764
+        }
+      ]
+    },
+    {
+      "id": "himari",
+      "frames": [
+        {
+          "index": 0,
+          "bounds": [
+            117,
+            5,
+            427,
+            489
+          ],
+          "transparentPixels": 111096
+        },
+        {
+          "index": 1,
+          "bounds": [
+            115,
+            4,
+            398,
+            489
+          ],
+          "transparentPixels": 105005
+        },
+        {
+          "index": 2,
+          "bounds": [
+            76,
+            6,
+            398,
+            490
+          ],
+          "transparentPixels": 151536
+        },
+        {
+          "index": 3,
+          "bounds": [
+            111,
+            9,
+            418,
+            486
+          ],
+          "transparentPixels": 120339
+        },
+        {
+          "index": 4,
+          "bounds": [
+            115,
+            9,
+            398,
+            484
+          ],
+          "transparentPixels": 117055
+        },
+        {
+          "index": 5,
+          "bounds": [
+            85,
+            9,
+            397,
+            485
+          ],
+          "transparentPixels": 128710
+        }
+      ]
+    },
+    {
+      "id": "shigure",
+      "frames": [
+        {
+          "index": 0,
+          "bounds": [
+            143,
+            11,
+            414,
+            480
+          ],
+          "transparentPixels": 173716
+        },
+        {
+          "index": 1,
+          "bounds": [
+            129,
+            13,
+            374,
+            479
+          ],
+          "transparentPixels": 180198
+        },
+        {
+          "index": 2,
+          "bounds": [
+            112,
+            11,
+            360,
+            480
+          ],
+          "transparentPixels": 178919
+        },
+        {
+          "index": 3,
+          "bounds": [
+            169,
+            11,
+            388,
+            480
+          ],
+          "transparentPixels": 184109
+        },
+        {
+          "index": 4,
+          "bounds": [
+            120,
+            14,
+            355,
+            480
+          ],
+          "transparentPixels": 181499
+        },
+        {
+          "index": 5,
+          "bounds": [
+            115,
+            15,
+            356,
+            480
+          ],
+          "transparentPixels": 181697
+        }
+      ]
+    },
+    {
+      "id": "mine",
+      "frames": [
+        {
+          "index": 0,
+          "bounds": [
+            108,
+            9,
+            444,
+            479
+          ],
+          "transparentPixels": 149277
+        },
+        {
+          "index": 1,
+          "bounds": [
+            91,
+            9,
+            414,
+            478
+          ],
+          "transparentPixels": 148993
+        },
+        {
+          "index": 2,
+          "bounds": [
+            78,
+            9,
+            382,
+            477
+          ],
+          "transparentPixels": 149442
+        },
+        {
+          "index": 3,
+          "bounds": [
+            125,
+            10,
+            410,
+            484
+          ],
+          "transparentPixels": 156825
+        },
+        {
+          "index": 4,
+          "bounds": [
+            97,
+            10,
+            404,
+            484
+          ],
+          "transparentPixels": 151810
+        },
+        {
+          "index": 5,
+          "bounds": [
+            94,
+            9,
+            384,
+            483
+          ],
+          "transparentPixels": 158006
+        }
+      ]
+    }
+  ],
+  "directionRepair": {
+    "completedAt": "2026-11-30T10:21:50.130371+00:00",
+    "state": "complete",
+    "units": 52,
+    "regeneratedFrames": 80,
+    "reviewedFrames": 312,
+    "layoutReorderedUnits": 6,
+    "layoutReorderedRows": 7,
+    "ids": [
+      "sumire",
+      "tsurugi",
+      "akane",
+      "chise",
+      "mutsuki",
+      "tsubaki",
+      "haruka",
+      "asuna",
+      "kotori",
+      "pina",
+      "hare",
+      "chinatsu",
+      "serina",
+      "yoshimi",
+      "hanako",
+      "mari",
+      "hatsune_miku",
+      "tomoe",
+      "fubuki",
+      "mimori",
+      "ui",
+      "hinata",
+      "kanna",
+      "nagisa",
+      "kaho",
+      "reisa",
+      "rumi",
+      "mina",
+      "ichika",
+      "misaka_mikoto",
+      "shokuhou_misaki",
+      "renge",
+      "kikyou",
+      "reijo",
+      "kisaki",
+      "rio",
+      "rei",
+      "nozomi",
+      "eri",
+      "subaru",
+      "takane",
+      "yakumo",
+      "kei",
+      "konoka",
+      "otogi",
+      "erika",
+      "marina",
+      "kaede",
+      "misaki",
+      "moe",
+      "kokona",
+      "himari"
+    ],
+    "visualReview": "passed",
+    "technicalChecks": "passed",
+    "unchangedOtherStudents": 72,
+    "previousAmbiguousOnlyIdsOutsideRepairScope": [
+      "karin",
+      "mashiro",
+      "shizuko",
+      "nodoka",
+      "sakurako",
+      "meru",
+      "kasumi",
+      "shiroko_terror",
+      "seia",
+      "ritsu",
+      "kurumi",
+      "hiyori",
+      "kazusa"
+    ],
+    "scope": "52 units with confirmed directional issues; original 20 units are outside this 124-student expansion.",
+    "frameOrder": [
+      "front-left",
+      "front",
+      "front-right",
+      "back-left",
+      "back",
+      "back-right"
+    ],
+    "leftRightConvention": "Screen-relative direction of the whole head, torso and feet/chair."
+  }
+}

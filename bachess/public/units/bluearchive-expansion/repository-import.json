@@ -1,0 +1,39 @@
+{
+  "importedAt": "2026-12-01T11:25:46.604277+00:00",
+  "sourceArchive": "bluearchive-base-students-124-direction-fixed.zip",
+  "sourceArchiveSha256": "6c6f1f4ee34dfa5dc3da0f86e12c4ecc2ca4b59d3859645750d495edf42d2ae6",
+  "baseCommit": "5ad179fd1c7b9edcace14577a11dee4e99b04dad",
+  "repositoryPath": "bachess/public/units/bluearchive-expansion",
+  "importedFiles": 459,
+  "imageFiles": 269,
+  "students": 124,
+  "directionFrames": 744,
+  "sheetSize": [
+    1536,
+    1024
+  ],
+  "iconSize": [
+    512,
+    512
+  ],
+  "correctedStudents": 52,
+  "regeneratedDirectionFrames": 80,
+  "checks": {
+    "all124SheetsValid": true,
+    "all744FramesValid": true,
+    "all124IconsMatchFrontCenter": true,
+    "all52RepairHashesMatch": true,
+    "all269ImagesMatchDeliveredArchive": true,
+    "all459SourceFilesMatchAfterCsvNewlineNormalization": true
+  },
+  "runtimeRegistration": "Image asset catalog; student stats and the playable roster are managed separately.",
+  "csvNewlineNormalization": {
+    "from": "CRLF",
+    "to": "LF",
+    "files": [
+      "completed-students.csv",
+      "direction-repair/corrected-students.csv",
+      "students.csv"
+    ]
+  }
+}

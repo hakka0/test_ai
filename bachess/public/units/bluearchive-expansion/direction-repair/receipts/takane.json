@@ -1,0 +1,48 @@
+{
+  "number": 98,
+  "id": "takane",
+  "name": "타카네",
+  "front": "duplicate_outer",
+  "back": "ok",
+  "front_label": "양측 칸의 방향 중복",
+  "back_label": "뚜렷한 문제 미발견",
+  "confirmed_issue": true,
+  "needs_review": false,
+  "front_frames": [
+    0,
+    2
+  ],
+  "back_frames": [],
+  "note": "앞0·2 같은 쪽 얼굴·몸통. 뒤는 양측 회전 구별.",
+  "sheet": "sheets/takane.png",
+  "sheet_sha256": "802b6742037b3b3160d497de2e098eaa76e3033744b7c28076ca1e96574d56fb",
+  "review_page": "../review-pages/page-13.jpg",
+  "repairFrames": [
+    2
+  ],
+  "repairPrompt": "Edit the attached existing 타카네 (takane) game sprite atlas. This is a precise DIRECTION CORRECTION, not a redesign. Match its EXACT existing clean chibi style, proportions, face and hair colors, halo shape, default/base costume, equipment, asymmetrical accessories, line weight, sparse square hair glints and simple cel shading. Do not add props, halos, hats or costumes. Preserve the same character scale and cell alignment.\n\nThe atlas is a 1536x1024 transparent RGBA image with 3 equal columns and 2 equal rows, six 512x512 cells. Correct ONLY these cells:\nCELL 2 (TOP RIGHT): FRONT-RIGHT: entire character faces diagonally toward SCREEN RIGHT, about 40 degrees away from front. Nose tip, chest, knees and toes point RIGHT; front costume and both eyes visible, far eye narrower. NOT looking left.\n\nAll OTHER cells must remain unchanged. Corrected views must match the retained references as a physical rotation of the SAME asymmetric character, NOT a simple horizontal mirror. Keep anatomical accessory and weapon handedness consistent. Rotate the WHOLE head AND torso AND feet (and chair if present); changing only pupils or halo is not sufficient. Never repeat the same-facing direction in both outer cells. The COMPLETE atlas must clearly read: TOP screen-LEFT diagonal / straight FRONT / screen-RIGHT diagonal; BOTTOM rear screen-LEFT diagonal / directly AWAY / rear screen-RIGHT diagonal. Distinguish silhouette, face plane, shoulder foreshortening and feet/chair angle. Keep both hands and all original carried equipment.\n\nOne complete full-body sprite per cell including halo and weapon. Use consistent baseline and generous genuine transparent margins, at least 16px clearance from each cell edge. Do not clip hair, halo, shoes or weapons. Output the COMPLETE 1536x1024 3x2 atlas, genuine transparency, no text, labels, grid, floor, backgrounds or cast shadow. Retain the existing fully clothed, neutral, age-appropriate character design.",
+  "reference": "/workspace/shared/bluearchive-direction-repair/originals/takane.png",
+  "generatedFile": "/workspace/generated_images/exec-8abdf49b-e463-4e40-b0a7-edbecb278b2c.png",
+  "appliedFrames": [
+    2
+  ],
+  "nonTargetFramesPreservedExactly": true,
+  "directionVisualReview": "accepted",
+  "frameChecks": [
+    {
+      "frame": 2,
+      "bounds": [
+        86,
+        18,
+        359,
+        489
+      ],
+      "zeroAlphaPixels": 176238
+    }
+  ],
+  "repairedAt": "2026-11-30T10:07:48.309314+00:00",
+  "originalSha256": "802b6742037b3b3160d497de2e098eaa76e3033744b7c28076ca1e96574d56fb",
+  "finalVisualReview": "passed",
+  "finalVisualReviewAt": "2026-11-30T10:21:50.130371+00:00",
+  "finalSha256": "eb2ce571942a676bdc8afc621900c16e3a4778f5e60cdc97134eb0164db4cd32"
+}

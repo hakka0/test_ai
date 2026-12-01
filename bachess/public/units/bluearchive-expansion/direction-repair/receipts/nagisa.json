@@ -1,0 +1,47 @@
+{
+  "number": 57,
+  "id": "nagisa",
+  "name": "나기사",
+  "front": "center_oblique",
+  "back": "ok",
+  "front_label": "중앙 전신이 사선",
+  "back_label": "뚜렷한 문제 미발견",
+  "confirmed_issue": true,
+  "needs_review": false,
+  "front_frames": [
+    1
+  ],
+  "back_frames": [],
+  "note": "앞1의 얼굴은 정면에 가깝지만 의자·하체는0과 같은 사선으로 중앙 전신상이 부족. 뒤는 구별.",
+  "sheet": "sheets/nagisa.png",
+  "sheet_sha256": "43be2df05f2cdb70030fd5dbb374227402c0d0f45d945619865edab9bbbbc005",
+  "review_page": "../review-pages/page-08.jpg",
+  "repairFrames": [
+    1
+  ],
+  "repairPrompt": "Edit the attached existing 나기사 (nagisa) game sprite atlas. This is a precise DIRECTION CORRECTION, not a redesign. Match its EXACT existing clean chibi style, proportions, face and hair colors, halo shape, default/base costume, equipment, asymmetrical accessories, line weight, sparse square hair glints and simple cel shading. Do not add props, halos, hats or costumes. Preserve the same character scale and cell alignment.\n\nThe atlas is a 1536x1024 transparent RGBA image with 3 equal columns and 2 equal rows, six 512x512 cells. Correct ONLY these cells:\nCELL 1 (TOP CENTER): EXACT FRONT: entire head, torso, knees, toes AND any chair/table face squarely toward the viewer. Bilateral forward projection, no 3/4 twist, no side-facing seat. Looking directly at camera.\n\nAll OTHER cells must remain unchanged. Corrected views must match the retained references as a physical rotation of the SAME asymmetric character, NOT a simple horizontal mirror. Keep anatomical accessory and weapon handedness consistent. Rotate the WHOLE head AND torso AND feet (and chair if present); changing only pupils or halo is not sufficient. Never repeat the same-facing direction in both outer cells. The COMPLETE atlas must clearly read: TOP screen-LEFT diagonal / straight FRONT / screen-RIGHT diagonal; BOTTOM rear screen-LEFT diagonal / directly AWAY / rear screen-RIGHT diagonal. Distinguish silhouette, face plane, shoulder foreshortening and feet/chair angle. Keep both hands and all original carried equipment.\n\nOne complete full-body sprite per cell including halo and weapon. Use consistent baseline and generous genuine transparent margins, at least 16px clearance from each cell edge. Do not clip hair, halo, shoes or weapons. Output the COMPLETE 1536x1024 3x2 atlas, genuine transparency, no text, labels, grid, floor, backgrounds or cast shadow. Retain the existing fully clothed, neutral, age-appropriate character design.",
+  "reference": "/workspace/shared/bluearchive-direction-repair/originals/nagisa.png",
+  "generatedFile": "/workspace/generated_images/exec-d3f93b5b-b001-4044-b03e-39d4381ef1f5.png",
+  "appliedFrames": [
+    1
+  ],
+  "nonTargetFramesPreservedExactly": true,
+  "directionVisualReview": "accepted",
+  "frameChecks": [
+    {
+      "frame": 1,
+      "bounds": [
+        43,
+        8,
+        407,
+        491
+      ],
+      "zeroAlphaPixels": 138554
+    }
+  ],
+  "repairedAt": "2026-11-30T09:46:23.788391+00:00",
+  "originalSha256": "43be2df05f2cdb70030fd5dbb374227402c0d0f45d945619865edab9bbbbc005",
+  "finalVisualReview": "passed",
+  "finalVisualReviewAt": "2026-11-30T10:21:50.130371+00:00",
+  "finalSha256": "f2a83688b65b74b306bd69413b6a54d7348301e2e0f9afff7ff9f1a127abc746"
+}

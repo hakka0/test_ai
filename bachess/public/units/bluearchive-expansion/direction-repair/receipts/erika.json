@@ -1,0 +1,48 @@
+{
+  "number": 106,
+  "id": "erika",
+  "name": "에리카",
+  "front": "ok",
+  "back": "duplicate_outer",
+  "front_label": "뚜렷한 문제 미발견",
+  "back_label": "양측 칸의 방향 중복",
+  "confirmed_issue": true,
+  "needs_review": false,
+  "front_frames": [],
+  "back_frames": [
+    3,
+    5
+  ],
+  "note": "확대 재확인: 앞 양측은 서로 반대 회전. 뒤3·5는 같은 쪽 어깨·몸통·발 각도로 보임.",
+  "sheet": "sheets/erika.png",
+  "sheet_sha256": "b2cb6845051742ce808984b0b939c5be4d9311890f3f4b8407329eec67438955",
+  "review_page": "../review-pages/page-14.jpg",
+  "repairFrames": [
+    5
+  ],
+  "repairPrompt": "Edit the attached existing 에리카 (erika) game sprite atlas. This is a precise DIRECTION CORRECTION, not a redesign. Match its EXACT existing clean chibi style, proportions, face and hair colors, halo shape, default/base costume, equipment, asymmetrical accessories, line weight, sparse square hair glints and simple cel shading. Do not add props, halos, hats or costumes. Preserve the same character scale and cell alignment.\n\nThe atlas is a 1536x1024 transparent RGBA image with 3 equal columns and 2 equal rows, six 512x512 cells. Correct ONLY these cells:\nCELL 5 (BOTTOM RIGHT): REAR-RIGHT: back-facing character turned diagonally toward SCREEN RIGHT. Show back of head, back of uniform and rear shoulder planes; only a tiny right-edge cheek silhouette allowed. Body, feet and any chair point AWAY and RIGHT. Do NOT show frontal face or two eyes; do NOT point left.\n\nAll OTHER cells must remain unchanged. Corrected views must match the retained references as a physical rotation of the SAME asymmetric character, NOT a simple horizontal mirror. Keep anatomical accessory and weapon handedness consistent. Rotate the WHOLE head AND torso AND feet (and chair if present); changing only pupils or halo is not sufficient. Never repeat the same-facing direction in both outer cells. The COMPLETE atlas must clearly read: TOP screen-LEFT diagonal / straight FRONT / screen-RIGHT diagonal; BOTTOM rear screen-LEFT diagonal / directly AWAY / rear screen-RIGHT diagonal. Distinguish silhouette, face plane, shoulder foreshortening and feet/chair angle. Keep both hands and all original carried equipment.\n\nOne complete full-body sprite per cell including halo and weapon. Use consistent baseline and generous genuine transparent margins, at least 16px clearance from each cell edge. Do not clip hair, halo, shoes or weapons. Output the COMPLETE 1536x1024 3x2 atlas, genuine transparency, no text, labels, grid, floor, backgrounds or cast shadow. Retain the existing fully clothed, neutral, age-appropriate character design.",
+  "reference": "/workspace/shared/bluearchive-direction-repair/originals/erika.png",
+  "generatedFile": "/workspace/generated_images/exec-80587b3e-5c3a-4bd6-ac6a-d67b1250052f.png",
+  "appliedFrames": [
+    5
+  ],
+  "nonTargetFramesPreservedExactly": true,
+  "directionVisualReview": "accepted",
+  "frameChecks": [
+    {
+      "frame": 5,
+      "bounds": [
+        112,
+        8,
+        336,
+        491
+      ],
+      "zeroAlphaPixels": 192398
+    }
+  ],
+  "repairedAt": "2026-11-30T10:11:46.711678+00:00",
+  "originalSha256": "b2cb6845051742ce808984b0b939c5be4d9311890f3f4b8407329eec67438955",
+  "finalVisualReview": "passed",
+  "finalVisualReviewAt": "2026-11-30T10:21:50.130371+00:00",
+  "finalSha256": "9b81085cb5df68fc899a3b5b560b9ab4ffd69daf9e370912cb39271a51f28c1a"
+}

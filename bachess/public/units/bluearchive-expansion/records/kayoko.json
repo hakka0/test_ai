@@ -1,0 +1,15 @@
+{
+  "id": "kayoko",
+  "studentId": 13005,
+  "name": "Kayoko",
+  "sourceUrl": "https://schaledb.com/student/kayoko",
+  "nameKo": "카요코",
+  "sourcePortraitUrl": "https://schaledb.com/images/student/portrait/13005.webp",
+  "reference": "../bluearchive-references/kayoko.webp",
+  "sheet": "sheets/kayoko.png",
+  "icon": "icons/kayoko.png",
+  "generatedFile": "/workspace/generated_images/exec-12c92e9f-17a5-48b0-91e1-7dda709b77d5.png",
+  "status": "generated",
+  "createdAt": "2026-11-30T07:45:12.412557+00:00",
+  "repair": "Additional transparent padding in each 512px cell"
+}

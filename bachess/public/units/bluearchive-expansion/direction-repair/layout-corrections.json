@@ -1,0 +1,45 @@
+[
+  {
+    "id": "akane",
+    "rows": [
+      "front"
+    ],
+    "operation": "Swap complete outer cells without mirroring or changing pixels"
+  },
+  {
+    "id": "chise",
+    "rows": [
+      "front"
+    ],
+    "operation": "Swap complete outer cells without mirroring or changing pixels"
+  },
+  {
+    "id": "renge",
+    "rows": [
+      "front"
+    ],
+    "operation": "Swap complete outer cells without mirroring or changing pixels"
+  },
+  {
+    "id": "kikyou",
+    "rows": [
+      "front"
+    ],
+    "operation": "Swap complete outer cells without mirroring or changing pixels"
+  },
+  {
+    "id": "mari",
+    "rows": [
+      "back"
+    ],
+    "operation": "Swap complete outer cells without mirroring or changing pixels"
+  },
+  {
+    "id": "moe",
+    "rows": [
+      "front",
+      "back"
+    ],
+    "operation": "Swap complete outer cells without mirroring or changing pixels"
+  }
+]
