@@ -43,7 +43,12 @@ SchaleDB의 이미지 목록과 공개 한국어·영어 보관본을 기준으�
 
 ### 스킬과 표시
 
-144명의 스킬은 EX 기술의 전투 역할을 샬레 오토 배틀의 마나, 칸 단위 판정, 발동 규칙과 자체 이펙트에 맞춰 구성했습니다. 아루는 단일 공격 후 같은 위치에서 범위 폭발을 일으킵니다. 코하루의 투척은 같은 곳의 적에게 피해를 주고 아군을 회복합니다. 와카모의 표식은 아군이 준 피해를 누적한 뒤 폭발하며, 히후미의 유인 장치는 일정 시간 적의 공격을 끌어당깁니다. 대상 지정, 지속 시간, 자원 소비 방식은 자동 전투에 맞췄습니다. 지형·장갑 조건, 카드 복제, 여러 배치물을 고르는 등의 특수 행동은 현재 엔진으로 구현할 수 있는 가까운 동작으로 바꿨습니다. [아루 EX 자료](https://gagether.wiki/en/games/bluearchive/characters/10000) · [라브 EX 자료](https://gagether.wiki/en/games/bluearchive/characters/16018?region=kr)
+PC 학생 144명의 EX 이름은 학생 ID로 한국어 위키 자료와 대조했습니다. SchaleDB 한국어 보관본과 한국어 원문 데이터는 전체 대조에, 가게더는 표기 차이와 추가 EX 단계의 확인에 사용했습니다. 상점 툴팁, 학생 정보, 시전 알림은 같은 이름을 표시합니다. [SchaleDB 한국어 보관본](https://github.com/SchaleDB/SchaleDB/blob/main/data/kr/students.json) · [가게더 한국어 학생 목록](https://gagether.wiki/ko/games/bluearchive/characters?region=kr) · [한국어 원문 기준 데이터](https://github.com/arisu-archive/bluearchive-data/tree/c99245ef2a88a4dc872703538fb9a0ae69a06bf9/ExcelDB)
+
+- 아루의 후속 폭발과 코하루의 피해·회복은 첫 착탄 위치를 공유합니다. 치히로는 중장갑에만 기절을 적용하고, 나기사는 경장갑의 방어를 먼저 낮춥니다. 히비키의 다섯 원은 피해가 겹칠 수 있고, 키쿄의 십자 범위는 경고와 판정이 같은 좌표를 사용합니다. [아루](https://gagether.wiki/ko/games/bluearchive/characters/10000?region=kr) · [치히로](https://gagether.wiki/ko/games/bluearchive/characters/20013?region=kr)
+- 케이의 증폭 범위는 진입·이탈을 계속 판정합니다. 라브는 자동 선택으로 헬멧단을 최대 3명까지 소환하며, 소환 한도에 도달하면 가까운 적 사이에 연쇄 공격을 사용합니다. 토키는 변신 후 세 번의 EX 공격을 사용하면 해제됩니다. [케이](https://gagether.wiki/ko/games/bluearchive/characters/10135?region=kr) · [라브](https://gagether.wiki/ko/games/bluearchive/characters/16018?region=kr) · [토키](https://gagether.wiki/ko/games/bluearchive/characters/10062?region=kr)
+
+판정 단위와 피해량·지속 시간은 샬레 오토 배틀의 보드와 전투 길이에 맞춰 환산했습니다. 수동 위치 지정은 자동 대상 선택으로, 코스트 추가 소모와 카드 순환은 충전 및 다음 EX의 마나 규칙으로 표현했습니다. 원작 컷인 없이 게임 캔버스에서 전기, 광선, 포격, 연막과 회복 등의 효과를 그립니다.
 
 PC판은 경기를 시작하기 전에 초상화와 전장 시트를 내려받아 브라우저 캐시에 저장합니다. 캐시 저장을 사용할 수 없는 환경에서는 열린 탭에서 내려받은 파일을 사용합니다. 512px 프레임은 학생이 대기석이나 전장에 나타날 때 보드 표시용 256px 캔버스로 잘라 사용합니다. 이전 편집기 데이터의 이름·소속·무기가 예전 표시와 일치하는 혼용 항목은 당시 화면에 표시된 학생에게 이어집니다.
 
