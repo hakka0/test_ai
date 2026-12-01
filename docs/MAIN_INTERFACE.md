@@ -2,11 +2,11 @@
 
 - 기존 툰 20명과 추가 124명을 학생 ID로 대조해 상점, 봇 편성, 전장에 연결했습니다. PC에서 학생 툴팁을 열면 한국어 이름과 영어 이름을 함께 확인할 수 있습니다.
 - 추가 초상화와 6방향 시트는 화면에 해당 학생이 필요할 때 읽습니다. 총기 11종의 사거리와 공격 속도, 학생 능력치 환산 방법은 이미지 카탈로그에 있습니다. [학생 데이터와 이미지 카탈로그](UNIT_IMAGE_CATALOG.md)
-- 게임은 `bachess/public/units/`에서 이미지 파일을 읽습니다. 학생과 이미지의 대응표, 출처, 검수 요약은 `docs/unit-art/`에서 관리합니다. 별빛 전술 연습판의 기존 이미지는 저장소 루트의 `public/units/blue-archive/`에 있습니다.
+- 게임은 학생 144명의 전투 시트를 `bachess/public/units/students/sheets/`에서, 초상화를 `bachess/public/units/students/icons/`에서 읽습니다. 학생과 이미지의 대응표, 출처, 검수 요약은 `docs/unit-art/`에서 관리합니다.
 
 # 추가 학생 이미지 카탈로그 — 2026-12-01
 
-- 기존 20명 외 추가 학생 124명의 시트·아이콘을 `bachess/public/units/bluearchive-expansion/`에 등록했습니다. 방향 오류가 확인된 52명의 수정본을 포함합니다.
+- 추가 학생 124명의 시트·아이콘은 방향 오류가 확인된 52명의 수정본을 포함합니다. 현재 경로는 `bachess/public/units/students/`입니다.
 - 이미지 경로와 512px 프레임 규격은 [유닛 이미지 카탈로그](UNIT_IMAGE_CATALOG.md)에 있습니다. 실제 학생 능력치와 상점 등록은 게임 데이터에서 관리합니다.
 
 # 샬레 오토 배틀 PC 규칙 조합형 스킬
@@ -26,7 +26,7 @@
 # 별빛 전술 연습판 GitHub Pages 이미지 적용 당시 기록
 
 - Pages PC 연습판의 로비·상점·대기석·유닛 상세·전투 기록과 전장에서 Sites와 같은 도트 원본을 표시합니다. 전장은 256×256 프레임 6개를 가진 유닛 시트를 사용합니다.
-- `bachess/public/units/toon-pixel-test-20261117`에서 유닛 ID와 같은 이름의 시트와 `icons/` 초상화를 갱신하면 `main`의 Pages 빌드에 자동으로 반영됩니다. 기존 GitHub Actions 워크플로가 Pages 배포를 실행합니다.
+- 연습판 Pages 빌드는 출처 목록에 있는 기존 학생의 시트와 초상화를 `bachess/public/units/students/`에서, 미니언을 `bachess/public/units/minions/`에서 불러옵니다.
 - Pages의 6인 연습 경기는 사용자 1명과 봇 5명으로 구성됩니다. 실제 서버 경기의 지원 범위는 2명입니다.
 
 # 샬레 오토 배틀 PC 3단계 GUI (접근성 · 설정 · TS 기능 이식)

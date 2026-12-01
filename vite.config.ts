@@ -1,30 +1,30 @@
 import { createHash } from "node:crypto";
-import { readFileSync, readdirSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { defineConfig } from "vite";
 
 const version=JSON.parse(readFileSync(new URL("./package.json",import.meta.url),"utf8")).version;
-const pagesArtPath = "bachess/public/units/toon-pixel-test-20261117/";
-const pagesArtDirectory = new URL("./" + pagesArtPath, import.meta.url);
-
 function readPagesUnitArt() {
-  return ["", "icons/"].flatMap(folder =>
-    readdirSync(new URL(folder, pagesArtDirectory), { withFileTypes: true })
-      .filter(file => file.isFile() && file.name.endsWith(".png"))
-      .map(file => {
-        const key = folder + file.name;
-        const source = readFileSync(new URL(key, pagesArtDirectory));
-        const hash = createHash("sha256").update(source).digest("hex").slice(0, 16);
-        const fileName = `assets/${folder}${file.name.slice(0, -4)}-${hash}.png`;
-        return { key, fileName, source };
-      }),
+  // The practice build uses the original 20 students and two minions.
+  const report: { files: { file: string }[] } = JSON.parse(
+    readFileSync(new URL("./docs/unit-art/toon-archive-source.json", import.meta.url), "utf8"),
   );
+  return report.files.map(({ file: key }) => {
+    let relativePath = `students/sheets/${key}`;
+    if (key.startsWith("icons/")) relativePath = `students/${key}`;
+    if (key.startsWith("minion-")) relativePath = `minions/${key}`;
+    const path = `bachess/public/units/${relativePath}`;
+    const source = readFileSync(new URL(path, import.meta.url));
+    const hash = createHash("sha256").update(source).digest("hex").slice(0, 16);
+    const fileName = `assets/${key.slice(0, -4)}-${hash}.png`;
+    return { key, fileName, path, source };
+  });
 }
 
 export default defineConfig(({command, mode}) => {
   const pages = mode === "pages";
   const art = pages ? readPagesUnitArt() : [];
-  const unitImages = Object.fromEntries(art.map(({key, fileName}) =>
-    [key, command === "build" ? fileName : pagesArtPath + key],
+  const unitImages = Object.fromEntries(art.map(({key, fileName, path}) =>
+    [key, command === "build" ? fileName : path],
   ));
   return {
     base: pages ? (process.env.PAGES_BASE_PATH || "/test_ai/") : "/",

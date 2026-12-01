@@ -2,7 +2,7 @@
 
 `bachess.zip`을 바탕으로 PC판 상점, 대기석, 유닛 상세, 편성 미리보기와 전장에 구 버전의 유닛 이미지를 연결한 프로젝트입니다. 사용자 1명과 봇 7명이 브라우저에서 대전합니다.
 
-추가 학생 124명의 기본 의상 이미지와 방향 수정본은 `public/units/bluearchive-expansion/`에 있습니다.
+기존 20명과 추가 124명의 기본 이미지는 `public/units/students/`에 있습니다.
 시트·아이콘·이름별 파일과 검수 기록은 [유닛 이미지 카탈로그](../docs/UNIT_IMAGE_CATALOG.md)를 확인하세요.
 
 ## 실행
@@ -34,6 +34,6 @@ python -m http.server 3000 --directory public
 
 ## 유닛 이미지
 
-기존 툰 20명의 시트와 아이콘은 `public/units/toon-pixel-test-20261117/`에 있습니다. 시트는 256px 프레임 여섯 칸으로 구성됩니다. 추가 124명은 `public/units/bluearchive-expansion/`의 512px 원본 프레임을 사용합니다. 별빛 전술 연습판의 128px 시트는 저장소 루트의 `public/units/blue-archive/`에서 제공됩니다. [이미지 카탈로그와 출처](../docs/UNIT_IMAGE_CATALOG.md)
+`public/units/students/sheets/`에는 6방향 전투 시트, `public/units/students/icons/`에는 초상화가 있습니다. 파일명은 학생 이미지 ID에 맞춥니다. 기존 20명은 256px 프레임, 추가 124명은 512px 프레임입니다. 별빛 전술 연습판의 Pages 빌드는 기존 20명의 이미지와 `public/units/minions/`에 있는 미니언 2종을 사용합니다. 연습판의 128px 시트는 저장소 루트의 `public/units/blue-archive/`에서 제공됩니다. [이미지 카탈로그와 출처](../docs/UNIT_IMAGE_CATALOG.md)
 
 저장소 루트에서 `node bachess/tools/check-toon-zip.mjs`로 툰 PNG 42개의 해시·규격과 학생 20명의 방향별 프레임 120개를, `node bachess/tools/test-pc-students.mjs`로 추가 학생의 이미지와 게임 데이터 연결을 확인할 수 있습니다.

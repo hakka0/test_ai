@@ -5,10 +5,13 @@ import {createHash} from 'node:crypto';
 import {DEFAULT_UNITS} from '../public/js/data.js';
 import {portraitURL,getImportedSprite,UNIT_SOURCE_FRAME_SIZE} from '../public/js/sprites.js';
 
-const root=new URL('../public/units/toon-pixel-test-20261117/',import.meta.url);
+const root=new URL('../public/units/',import.meta.url);
 const report=JSON.parse(await readFile(new URL('../../docs/unit-art/toon-archive-source.json',import.meta.url),'utf8'));
 for(const file of report.files){
- const data=await readFile(new URL(file.file,root));
+ const key=file.file;
+ const path=key.startsWith('icons/') ? `students/${key}` :
+  key.startsWith('minion-') ? `minions/${key}` : `students/sheets/${key}`;
+ const data=await readFile(new URL(path,root));
  assert.equal(createHash('sha256').update(data).digest('hex'),file.sha256,file.file);
  assert.deepEqual([data.readUInt32BE(16),data.readUInt32BE(20)],[file.width,file.height]);
 }
@@ -28,7 +31,7 @@ assert.equal(new Set(imported.map(u=>u.imageKey)).size,20);
 const aims=[2.4,Math.PI/2,.75,-2.4,-Math.PI/2,-.75];
 let frames=0;
 for(const unit of imported){
- const icon=new URL(portraitURL(unit));assert.ok(icon.pathname.includes('/units/toon-pixel-test-20261117/icons/'));
+ const icon=new URL(portraitURL(unit));assert.equal(icon.href,new URL(`students/icons/${unit.imageKey}.png`,root).href);
  const bytes=await readFile(fileURLToPath(icon));assert.deepEqual([bytes.readUInt32BE(16),bytes.readUInt32BE(20)],[256,256]);
  getImportedSprite(unit,aims[0]);
  // decode reads the local PNG asynchronously, just as Image.decode does in Chrome.
