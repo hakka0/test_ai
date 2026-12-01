@@ -1,5 +1,6 @@
 import unitEdits from './unit-edits.js';
 import { describeRules } from './rule-schema.js';
+import { createPcStudentRoster } from './student-roster.js';
 
 // 게임 데이터: 학생, 역할, 무기, 장비, 시너지, 적 웨이브
 export const PC_MODE = globalThis.matchMedia?.('(hover: hover) and (pointer: fine)').matches ?? true;
@@ -27,6 +28,19 @@ export const SCHOOLS = {
   gehenna:    { name: '게헨나',    color: '#e2505c', letter: '게' },
   trinity:    { name: '트리니티',  color: '#e9a82e', letter: '트' },
   millennium: { name: '밀레니엄',  color: '#7d6be0', letter: '밀' },
+  ...(PC_MODE ? {
+    hyakkiyako: { name: '백귀야행', color: '#d9789b', letter: '백' },
+    redwinter: { name: '붉은겨울', color: '#c45a5b', letter: '붉' },
+    arius: { name: '아리우스', color: '#71819b', letter: '아' },
+    shanhaijing: { name: '산해경', color: '#349477', letter: '산' },
+    valkyrie: { name: '발키리', color: '#5578ba', letter: '발' },
+    wildhunt: { name: '와일드헌트', color: '#a067ad', letter: '와' },
+    srt: { name: 'SRT', color: '#647d53', letter: 'S' },
+    highlander: { name: '하이랜더', color: '#337b96', letter: '하' },
+    tokiwadai: { name: '토키와다이', color: '#be764b', letter: '토' },
+    sakugawa: { name: '사쿠가와', color: '#7a9460', letter: '사' },
+    other: { name: '기타', color: '#5c778e', letter: '기' },
+  } : {}),
 };
 
 export const ROLES = {
@@ -43,6 +57,13 @@ export const WEAPONS = {
   HG:  { name: '권총',       range: 3, atk: 0.85, as: 1.05, pellets: 1, spread: 0.03, speed: 1200, color: '#fff0b8', kick: 4, len: 12 },
   MG:  { name: '기관총',     range: 4, atk: 0.50, as: 2.4,  pellets: 1, spread: 0.14, speed: 1200, color: '#ffc861', kick: 4, len: 28 },
   SR:  { name: '저격총',     range: 6, atk: 2.4,  as: 0.55, pellets: 1, spread: 0.0,  speed: 2400, color: '#8be4ff', kick: 12, len: 34 },
+  ...(PC_MODE ? {
+    GL: { name: '유탄발사기', range: 4, atk: 1.45, as: 0.8, pellets: 1, spread: 0.06, speed: 920, color: '#ffc786', kick: 8, len: 24 },
+    RL: { name: '로켓발사기', range: 5, atk: 1.9, as: 0.6, pellets: 1, spread: 0.06, speed: 980, color: '#ffa060', kick: 11, len: 32 },
+    RG: { name: '레일건', range: 6, atk: 2.15, as: 0.6, pellets: 1, spread: 0, speed: 2300, color: '#80cdff', kick: 12, len: 34 },
+    MT: { name: '박격포', range: 5, atk: 1.8, as: 0.65, pellets: 1, spread: 0.07, speed: 900, color: '#ffd494', kick: 9, len: 21 },
+    FT: { name: '화염방사기', range: 2, atk: 0.6, as: 2, pellets: 3, spread: 0.16, speed: 810, color: '#ff9b59', kick: 4, len: 24 },
+  } : {}),
 };
 
 // ---------- 학생 ----------
@@ -51,7 +72,7 @@ function student(def, imageKey, name = def.name) {
   if (!PC_MODE || !imageKey) return def;
   return { ...def, imageKey, name };
 }
-export const DEFAULT_UNITS = [
+const LEGACY_UNITS = [
   // ★1 코스트
   student({ key: 'serika',  name: '세리카',  school: 'abydos',     role: 'dealer',  weapon: 'SMG', cost: 1, hair: '#2b2b3a', eye: '#e8a43a', style: 'twin',  acc: 'ears',    halo: '#ffe56b', outfit: ['#f4f7fb', '#e8a43a'],
     skill: { name: '와일드 러시', type: 'buff', scope: 'self', as: 0.7, dur: 4, mana: [30, 70] } }, 'izuna', '이즈나'),
@@ -106,9 +127,22 @@ export const DEFAULT_UNITS = [
   student({ key: 'nagisa',  name: '나기사',  school: 'trinity',    role: 'support', weapon: 'HG',  cost: 5, hair: '#f6f0d8', eye: '#6ab0e8', style: 'long',  acc: 'ribbon',  halo: '#fff2a0', outfit: ['#f6f3ea', '#8ab8e8'],
     skill: { name: '티 파티', type: 'heal', amt: 0, atkMult: 0, pct: 0.28, count: 0, shield: 0.12, mana: [50, 100] } }),
 ];
+export const DEFAULT_UNITS = PC_MODE
+  ? createPcStudentRoster(SCHOOLS, WEAPONS, new Map(LEGACY_UNITS.map((unit) => [unit.key, unit])))
+  : LEGACY_UNITS;
+
 export function pcUnitsWith(edits) {
   const units = new Map(DEFAULT_UNITS.map((unit) => [unit.key, unit]));
-  for (const [key, patch] of Object.entries(edits)) units.set(key, { ...units.get(key), ...patch, key });
+  for (const [key, patch] of Object.entries(edits)) {
+    // Old PC catalog entries sometimes displayed a different student's name and artwork.
+    const legacy = LEGACY_UNITS.find((unit) => unit.key === key);
+    const oldDisplayKey = legacy?.imageKey;
+    const matchesOldDisplay = oldDisplayKey && oldDisplayKey !== key && units.get(key)?.name !== legacy.name
+      && patch.name === legacy.name && patch.school === legacy.school && patch.weapon === legacy.weapon && units.has(oldDisplayKey);
+    if (matchesOldDisplay && Object.hasOwn(edits, oldDisplayKey)) continue;
+    const destination = matchesOldDisplay ? oldDisplayKey : key;
+    units.set(destination, { ...units.get(destination), ...patch, key: destination });
+  }
   return Array.from(units.values());
 }
 export const UNITS = PC_MODE ? pcUnitsWith(unitEdits) : DEFAULT_UNITS;

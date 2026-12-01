@@ -17,7 +17,7 @@ export function calcSynergies(defs) {
   for (const d of defs) {
     if (seen.has(d.key)) continue;
     seen.add(d.key);
-    if (d.school) counts[d.school]++;
+    if (Object.hasOwn(counts, d.school)) counts[d.school]++;
     counts[d.role]++;
   }
   const active = {};
@@ -77,7 +77,7 @@ function makeBattler(o) {
     maxHp: s.maxHp, hp: s.maxHp, atk: s.atk, as: s.as, defense: s.def, range: s.range, manaMax: s.manaMax,
     mana: Math.min(s.mana0, s.manaMax - 1), manaGain: s.manaGain, crit: s.crit, critDmg: s.critDmg,
     steal: s.steal, pen: s.pen, skillAmp: s.skillAmp, regen: s.regen, hitMana: s.hitMana,
-    shield: s.shield0 || 0, shieldT: s.shield0 ? 99 : 0, tauntT: 0, atkCd: 0.2 + rand() * 0.4, castT: 0,
+    shield: s.shield0 || 0, shieldT: s.shield0 ? 99 : 0, tauntT: 0, stunT: 0, atkCd: 0.2 + rand() * 0.4, castT: 0,
     target: null, retargetT: 0, buffs: [], alive: true, deadT: 0, aim: o.team === 0 ? -Math.PI / 2 : Math.PI / 2,
     moving: false, volley: null, speed: o.boss ? 62 : (o.def.role === 'tank' ? 84 : 96),
     recoil: 0, hitFlash: 0, castFlash: 0, uid: o.uid, damageDealt: 0, damageTaken: 0, healDone: 0, items: o.items || [],
@@ -157,8 +157,50 @@ export class Battle {
     }
   }
 
-  effAs(u) { let b = 0; for (const f of u.buffs) b += f.as || 0; return u.as * (1 + b); }
-  effAtk(u) { let b = 0; for (const f of u.buffs) b += f.atkp || 0; return u.atk * (1 + b); }
+  placeDevice(owner, position, { mode, health, power, duration }) {
+    if (!owner.alive) return;
+    for (const unit of this.units) {
+      if (unit.alive && unit.deviceOwner === owner) this.kill(unit, null);
+    }
+    const device = makeBattler({
+      def: {
+        key: `device-${mode}`, name: { turret: '지원 포탑', decoy: '유인 장치', medic: '회복 장치' }[mode],
+        role: 'support', weapon: 'AR', device: mode, skill: { type: 'none', name: '', mana: [0, 1] },
+      },
+      team: owner.team, col: 0, row: 0, star: 1, scale: 0.64,
+      stats: {
+        maxHp: Math.max(1, Math.round(owner.maxHp * health / 100)), atk: this.effAtk(owner) * power / 100,
+        as: 1, def: 0.08, range: 4, mana0: 0, manaMax: 1, manaGain: 0, hitMana: 0,
+        crit: 0, critDmg: 1, skillAmp: 1, shield0: 0, pen: 0, regen: 0, steal: 0,
+      },
+    });
+    const ahead = position === owner ? 0.65 * CW : 0;
+    const x = clamp(position.x + ahead * Math.cos(owner.aim), 20, BOARD_W - 20);
+    const y = clamp(position.y + ahead * Math.sin(owner.aim), 20, BOARD_H - 20);
+    Object.assign(device, { x, y, hx: x, hy: y, speed: 0, aim: owner.aim, deviceOwner: owner, deviceUntil: this.time + duration });
+    if (mode === 'decoy') device.tauntT = duration;
+    this.units.push(device);
+  }
+
+  updateMedic(device) {
+    if (device.atkCd > 0) return;
+    const target = this.alive(device.team).filter((ally) => !ally.deviceOwner && ally.hp < ally.maxHp
+      && dist(device, ally) <= CW * 2.5)
+      .sort((a, b) => a.hp / a.maxHp - b.hp / b.maxHp)[0];
+    if (!target) return;
+    device.atkCd = 1.25;
+    const before = target.hp;
+    this.heal(target, device.atk, device.deviceOwner);
+    this.emit('heal', { u: target, amt: Math.round(target.hp - before), from: device });
+  }
+
+  skillModifier(unit, stat) {
+    let multiplier = 1;
+    for (const buff of unit.buffs) if (buff.stat === stat) multiplier += buff.adjust;
+    return clamp(multiplier, 0.15, 4);
+  }
+  effAs(u) { let b = 0; for (const f of u.buffs) b += f.as || 0; return u.as * (1 + b) * this.skillModifier(u, 'speed'); }
+  effAtk(u) { let b = 0; for (const f of u.buffs) b += f.atkp || 0; return u.atk * (1 + b) * this.skillModifier(u, 'attack'); }
 
   step(dt) {
     const wasFever = this.fever;
@@ -170,6 +212,10 @@ export class Battle {
     this.ruleCombat?.advance();
     for (const u of us) {
       if (!u.alive) { u.deadT += dt; continue; }
+      if (u.deviceOwner && (this.time >= u.deviceUntil || !u.deviceOwner.alive)) {
+        this.kill(u, null);
+        continue;
+      }
       // 타이머
       u.recoil = Math.max(0, u.recoil - dt * 7);
       u.hitFlash = Math.max(0, u.hitFlash - dt * 6);
@@ -181,6 +227,9 @@ export class Battle {
       if (!PC_MODE && this.time > MOBILE_SUDDEN_AT) this.hurtRaw(u, u.maxHp * 0.05 * dt);
       if (!u.alive) continue;
       u.atkCd -= dt;
+      if (u.stunT > 0) { u.stunT = Math.max(0, u.stunT - dt); u.moving = false; continue; }
+      if (u.def.device === 'decoy') continue;
+      if (u.def.device === 'medic') { this.updateMedic(u); continue; }
       if (u.castT > 0) { u.castT -= dt; u.moving = false; }
       if (u.volley) this.stepVolley(u, dt);
       if (u.castT > 0) continue;
@@ -192,7 +241,7 @@ export class Battle {
       if (u.skill.type === 'rules' && this.ruleCombat?.checkTurn(u)) continue;
       if (!t) { u.moving = false; continue; }
       const d = dist(u, t);
-      const reach = u.range * 82 + 40 + t.scale * 8;
+      const reach = u.range * this.skillModifier(u, 'range') * 82 + 40 + t.scale * 8;
       // 스킬
       if (u.skill.type !== 'rules' && u.mana >= u.manaMax && u.skill.type !== 'none') {
         if (this.canCast(u, d, reach)) { this.castSkill(u); continue; }
@@ -202,7 +251,7 @@ export class Battle {
         if (u.atkCd <= 0) this.fire(u);
       } else {
         u.moving = true;
-        const sp = u.speed * dt;
+        const sp = u.speed * this.skillModifier(u, 'walk') * dt;
         u.x += ((t.x - u.x) / d) * sp;
         u.y += ((t.y - u.y) / d) * sp;
       }
@@ -210,7 +259,11 @@ export class Battle {
     this.separate();
     this.stepBullets(dt);
     // 종료 판정
-    const a = this.alive(0).length, b = this.alive(1).length;
+    const a = this.alive(0).filter((u) => !u.deviceOwner).length;
+    const b = this.alive(1).filter((u) => !u.deviceOwner).length;
+    for (let i = us.length - 1; i >= 0; i--) {
+      if (us[i].deviceOwner && !us[i].alive && us[i].deadT >= 0.45) us.splice(i, 1);
+    }
     if (a === 0 || b === 0 || this.time > HARD_END) {
       this.over = true;
       this.winner = b === 0 && a > 0 ? 0 : (a === 0 && b > 0 ? 1 : (a === 0 && b === 0 ? 1 : 1));
@@ -268,7 +321,7 @@ export class Battle {
     u.recoil = 1;
     const ang = u.aim;
     const mx = u.x + Math.cos(ang) * (w.len + 6), my = u.y - 8 + Math.sin(ang) * (w.len + 6);
-    const crit = rand() < u.crit;
+    const crit = rand() < u.crit * this.skillModifier(u, 'crit');
     const total = this.effAtk(u) * (crit ? u.critDmg : 1);
     this.emit('shot', { u, ang, mx, my, weapon: u.weapon, big: false });
     const n = w.pellets;
@@ -326,26 +379,34 @@ export class Battle {
   hurt(src, tgt, amount, o = {}) {
     if (!tgt.alive) return;
     const pen = src ? src.pen : 0;
-    let dmg = amount * (1 - clamp(tgt.defense - pen, 0, 0.8));
+    const defense = tgt.defense * this.skillModifier(tgt, 'defense');
+    let dmg = amount * (1 - clamp(defense - pen, 0, 0.8)) * this.skillModifier(tgt, 'hurt');
     if (this.fever) dmg *= FEVER_DAMAGE;
     const hx = o.x ?? tgt.x, hy = o.y ?? (tgt.y - 10);
     let shielded = false;
+    let absorbed = 0;
     if (tgt.shield > 0) {
-      const ab = Math.min(tgt.shield, dmg);
-      tgt.shield -= ab; dmg -= ab; shielded = true;
-      tgt.damageTaken += ab;
+      absorbed = Math.min(tgt.shield, dmg);
+      tgt.shield -= absorbed; dmg -= absorbed; shielded = true;
+      tgt.damageTaken += absorbed;
       this.emit('barrierHit', { u: tgt, x: hx, y: hy, ang: o.ang ?? 0, broke: tgt.shield <= 0 });
       if (tgt.shield <= 0) tgt.shieldT = 0;
     }
     if (dmg > 0) {
       tgt.hp -= dmg; tgt.hitFlash = 1;
       tgt.damageTaken += dmg;
-      if (src) { src.damageDealt += dmg; if (src.steal) this.heal(src, dmg * src.steal, src); }
+      if (src) {
+        (src.deviceOwner ?? src).damageDealt += dmg;
+        if (src.steal) this.heal(src, dmg * src.steal, src);
+      }
     }
     if (tgt.skill.type !== 'none') tgt.mana = Math.min(tgt.manaMax, tgt.mana + 4 * tgt.hitMana);
     this.emit('hit', { u: tgt, x: hx, y: hy, dmg, crit: !!o.crit, shielded, skill: !!o.skill, ang: o.ang ?? 0 });
     if (tgt.hp <= 0) this.kill(tgt, src);
-    else if (amount > 0) this.ruleCombat?.enqueue(tgt, 'onDamaged', src);
+    else if (amount > 0) {
+      this.ruleCombat?.enqueue(tgt, 'onDamaged', src);
+      if (src && !o.ignoreMarks && dmg + absorbed > 0) this.ruleCombat?.recordHit(src, tgt, dmg + absorbed);
+    }
   }
 
   hurtRaw(u, amount) {
@@ -356,9 +417,9 @@ export class Battle {
   kill(u, src) {
     if (!u.alive) return;
     u.alive = false; u.hp = 0; u.deadT = 0; u.shield = 0;
-    if (u.team === 1) this.kills++;
+    if (u.team === 1 && !u.deviceOwner) this.kills++;
     this.emit('death', { u, src });
-    if (src?.team !== u.team) this.ruleCombat?.enqueue(src, 'onKill', u);
+    if (!u.deviceOwner && src?.team !== u.team) this.ruleCombat?.enqueue(src?.deviceOwner ?? src, 'onKill', u);
   }
 
   // ----- 스킬 -----
