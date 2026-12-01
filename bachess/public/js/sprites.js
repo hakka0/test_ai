@@ -123,7 +123,7 @@ function drawEnemy(ctx, d, color) {
   ctx.strokeStyle = 'rgba(255,255,255,.3)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(38, 54); ctx.lineTo(58, 54); ctx.moveTo(38, 57); ctx.lineTo(58, 57); ctx.stroke();
 }
 
-const artRoot = new URL('../units/toon-pixel-test-20261117/', import.meta.url);
+const studentArtRoot = new URL('../units/students/', import.meta.url);
 // 프레임 크기는 이미지를 자를 때 사용한다. 화면 표시 배율은 전장 렌더러가 정한다.
 export const UNIT_FRAME_SIZE = 128;
 export const UNIT_SOURCE_FRAME_SIZE = PC_MODE ? 256 : UNIT_FRAME_SIZE;
@@ -139,20 +139,18 @@ const loadedPcArt = new Set();
 const PC_ART_VERSION = '20261117-v1';
 const PC_ART_CACHE = `bachess-pc-art:${new URL('../', import.meta.url).pathname}:${PC_ART_VERSION}`;
 
-function unitArtURL(key) { return new URL(`${key}.png`, artRoot); }
 function customArtURL(file) { return new URL(`../units/custom/${file}`, import.meta.url); }
 
-function expansionArtURL(path, key) {
-  return new URL(`../units/bluearchive-expansion/${path}/${key}.png`, import.meta.url);
+function studentArtURL(folder, def) {
+  const key = def.expansionArt ?? def.imageKey;
+  return key && new URL(`${folder}/${key}.png`, studentArtRoot);
 }
 
-function unitSheetURL(def) {
-  if (!def.sheet && def.expansionArt) return expansionArtURL('sheets', def.expansionArt);
-  return def.sheet ? customArtURL(def.sheet) : def.imageKey && unitArtURL(def.imageKey);
+export function unitSheetURL(def) {
+  return def.sheet ? customArtURL(def.sheet) : studentArtURL('sheets', def);
 }
 function unitPortraitURL(def) {
-  if (!def.portrait && def.expansionArt) return expansionArtURL('icons', def.expansionArt);
-  return def.portrait ? customArtURL(def.portrait) : def.imageKey && unitArtURL(`icons/${def.imageKey}`);
+  return def.portrait ? customArtURL(def.portrait) : studentArtURL('icons', def);
 }
 const weaponSprites = ['SG', 'SMG', 'AR', 'HG', 'MG', 'SR'];
 function weaponArtURL(type) { return new URL(`../units/weapons/${type.toLowerCase()}.png`, import.meta.url); }

@@ -1,8 +1,6 @@
 # 블루 아카이브 유닛 이미지 카탈로그
 
-2026-12-01에 추가 학생 124명의 최종 이미지 묶음을 저장소에 등록했습니다.
-기존 20명의 툰 이미지는 `bachess/public/units/toon-pixel-test-20261117/`에 있고,
-추가 124명은 `bachess/public/units/bluearchive-expansion/`에 있습니다.
+기존 툰 20명과 추가 124명의 기본 이미지는 `bachess/public/units/students/`에 있습니다. 학생 이미지 ID로 전투 시트와 초상화를 찾을 수 있습니다.
 
 ## PC판 상점과 전투 연결
 
@@ -53,12 +51,13 @@ SchaleDB의 이미지 목록과 공개 한국어·영어 보관본을 기준으�
 
 | 경로 | 내용 |
 | --- | --- |
-| [추가 학생 시트](../bachess/public/units/bluearchive-expansion/sheets/) | 학생 124명의 1536×1024px 투명 RGBA 시트 |
-| [추가 학생 아이콘](../bachess/public/units/bluearchive-expansion/icons/) | 각 시트의 앞 중앙 프레임에서 추출한 512×512px 정면 아이콘 |
+| [학생 시트](../bachess/public/units/students/sheets/) | 기존 20명의 768×512px 시트와 추가 124명의 1536×1024px 시트 |
+| [학생 아이콘](../bachess/public/units/students/icons/) | 기존 20명의 256×256px 초상화와 추가 124명의 512×512px 초상화 |
+| [미니언](../bachess/public/units/minions/) | 별빛 전술 연습판 Pages 빌드용 드론과 포탑 |
 | [추가 학생 대응표](unit-art/expansion-students.json) | 학생 ID, 한국어·영어 이름, 출처 URL, 시트와 아이콘 경로 |
 | [추가 학생 검수 요약](unit-art/expansion-import.json) | 전달 ZIP의 해시, 등록 수량과 파일 검사 결과 |
 | [기존 툰 이미지 출처](unit-art/toon-archive-source.json) | 툰 PNG 42개의 크기와 해시 |
 
-추가 시트는 3열×2행입니다. 윗줄은 앞모습, 아랫줄은 뒷모습이며 화면 기준으로 왼쪽·가운데·오른쪽 순서입니다. 학생 대응표의 이미지 경로는 `bachess/public/units/bluearchive-expansion/` 기준입니다.
+전투 시트는 3열×2행입니다. 윗줄은 앞모습, 아랫줄은 뒷모습이며 화면 기준으로 왼쪽·가운데·오른쪽 순서입니다. 학생 대응표의 이미지 경로는 `bachess/public/units/students/` 기준입니다.
 
 방향이 잘못된 52명의 프레임 80개를 다시 생성했습니다. 6명의 7개 행은 좌우 칸을 교환했습니다. 이때의 미리보기, 작업 중 기록, 검수 이미지와 상세 결과는 이미지 등록 당시 커밋에서 확인할 수 있습니다. [추가 학생 이미지 등록 기록](https://github.com/hakka0/test_ai/tree/68ccfb63590326a18ae00cb9b6062888f42df2a2/bachess/public/units/bluearchive-expansion)

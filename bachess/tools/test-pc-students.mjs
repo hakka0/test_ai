@@ -6,10 +6,9 @@ import { PC_STUDENTS } from '../public/js/pc-students.js';
 import { Battle, buildTeamBattlers } from '../public/js/sim.js';
 import { G, newGame, combatReport } from '../public/js/state.js';
 import { validateSkillRules } from '../public/js/rule-schema.js';
+import { portraitURL, unitSheetURL } from '../public/js/sprites.js';
 
-const artRoot = new URL('../public/units/', import.meta.url);
-const expansionRoot = new URL('bluearchive-expansion/', artRoot);
-const toonRoot = new URL('toon-pixel-test-20261117/', artRoot);
+const studentArtRoot = new URL('../public/units/students/', import.meta.url);
 const manifest = JSON.parse(readFileSync(new URL('../../docs/unit-art/expansion-students.json', import.meta.url), 'utf8'));
 
 function pngSize(url) {
@@ -30,11 +29,15 @@ test('all 144 source identities, local PNG mappings, and skill rules are valid',
   for (const { id, studentId, name, nameKo, sheet, icon } of manifest) {
     const unit = byId.get(studentId);
     assert.deepEqual([unit.expansionArt, unit.nameEn, unit.name], [id, name, nameKo]);
-    assert.deepEqual(pngSize(new URL(sheet, expansionRoot)), [1536, 1024]);
-    assert.deepEqual(pngSize(new URL(icon, expansionRoot)), [512, 512]);
+    assert.equal(unitSheetURL(unit).href, new URL(sheet, studentArtRoot).href);
+    assert.equal(portraitURL(unit), new URL(icon, studentArtRoot).href);
+    assert.deepEqual(pngSize(unitSheetURL(unit)), [1536, 1024]);
+    assert.deepEqual(pngSize(new URL(portraitURL(unit))), [512, 512]);
   }
-  const toonKeys = readdirSync(new URL('icons/', toonRoot)).filter((name) => name.endsWith('.png')).map((name) => name.slice(0, -4)).sort();
-  assert.deepEqual(DEFAULT_UNITS.filter((unit) => unit.imageKey).map((unit) => unit.imageKey).sort(), toonKeys);
+  const files = DEFAULT_UNITS.map((unit) => `${unit.expansionArt ?? unit.imageKey}.png`).sort();
+  for (const folder of ['sheets/', 'icons/']) {
+    assert.deepEqual(readdirSync(new URL(folder, studentArtRoot)).filter((name) => name.endsWith('.png')).sort(), files);
+  }
   assert.equal(UNIT_BY_KEY.serika.expansionArt, 'serika');
   assert.equal(UNIT_BY_KEY.izuna.imageKey, 'izuna');
   assert.equal(UNIT_BY_KEY.hasumi.expansionArt, 'hasumi');
