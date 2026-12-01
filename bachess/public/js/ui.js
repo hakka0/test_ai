@@ -5,7 +5,7 @@ import {
 } from './data.js';
 import { computeUnitStats, buildTeamBattlers, FEVER_AT } from './sim.js';
 import * as S from './state.js';
-import { portraitURL, itemURL, getEnemySprite, roleIconSVG } from './sprites.js';
+import { portraitURL, itemURL, getEnemySprite, roleIconSVG, preloadExpansionSprite } from './sprites.js';
 import { unproject } from './battlefield-view.js';
 import { sfx, setMuted, isMuted, setVolumes } from './audio.js';
 import { MATCH_TIME } from './bots.js';
@@ -602,6 +602,7 @@ function renderBench() {
   $('#benchRow').innerHTML = G.bench.map((u, i) => {
     if (!u) return `<div class="bslot" data-bslot="${i}"></div>`;
     const d = S.defOf(u);
+    preloadExpansionSprite(d);
     const eqs = u.items.map((k) => `<i style="--c:${ITEMS[k].color}"></i>`).join('');
     const kb = PC_MODE ? ` tabindex="0" role="button" aria-label="${escapeHTML(d.name)} ${u.star}성 대기석 ${i + 1}번"` : '';
     const roleTag = PC_MODE ? `<i class="rico" aria-hidden="true">${roleIconSVG(d.role)}</i>${ROLES[d.role].name}` : ROLES[d.role].name;

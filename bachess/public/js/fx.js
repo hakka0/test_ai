@@ -19,9 +19,10 @@ function bodyPose(u, time, sprite) {
   const bob = u.alive
     ? (u.moving ? -4 * Math.abs(Math.sin(time * 13 + u.id)) : PC_MODE ? 0 : 1.2 * Math.sin(time * 2.6 + u.id))
     : 0;
-  const offsetY = PC_MODE
-    ? (UNIT_TOP_RATIO + UNIT_FOOT_RATIO - spriteFootRatio(sprite)) * UNIT_SIZE * u.scale
-    : -dy * recoil * 2.2;
+  let offsetY = -dy * recoil * 2.2;
+  if (PC_MODE) {
+    offsetY = sprite ? (UNIT_TOP_RATIO + UNIT_FOOT_RATIO - spriteFootRatio(sprite)) * UNIT_SIZE * u.scale : 0;
+  }
   return {
     x: u.x - dx * recoil * 3.2,
     y: u.y + bob + offsetY,
@@ -30,7 +31,9 @@ function bodyPose(u, time, sprite) {
 }
 
 function unitSprite(u, imported) {
-  return imported ?? (u.def.isEnemy ? getEnemySprite(u.def, u.enemyColor) : getSprite(u.def));
+  if (imported) return imported;
+  if (u.def.isEnemy) return getEnemySprite(u.def, u.enemyColor);
+  if (!PC_MODE || u.def.device) return getSprite(u.def);
 }
 
 function pixelWeaponPose(u, aim) {
@@ -500,42 +503,44 @@ export class BoardRenderer {
       ctx.drawImage(g, u.x - size * 0.8, u.y - size * 0.9, size * 1.6, size * 1.6);
       ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = alpha;
     }
-    // 반동으로 몸 기울기
-    ctx.translate(cx, cy);
-    if (rec > 0) ctx.rotate(tilt);
-    if (!u.alive) { const k = 1 - u.deadT / 0.45; ctx.scale(1 + (1 - k) * 0.15, k * 0.5 + 0.5); }
-    if (PC_MODE && imported) {
-      ctx.imageSmoothingEnabled = true;
-      ctx.imageSmoothingQuality = 'high';
-    }
-    if (PC_MODE && u.alive && u.team === 0 && this.synergyHighlights?.has(u.def.key)) {
-      const { image, scalePadding } = synergyOutline(sprite);
-      const margin = size * scalePadding;
-      ctx.drawImage(image, -size / 2 - margin, spriteTop - margin, size + 2 * margin, size + 2 * margin);
-    }
-    if (pixelWeapon && weaponBehind) drawPixelWeapon(ctx, u, pixelWeapon);
-    ctx.drawImage(sprite, -size / 2, spriteTop, size, size);
-    if (u.hitFlash > 0.05) {
-      ctx.globalAlpha = alpha * u.hitFlash * 0.55;
-      if (this.quality === 'high') ctx.globalCompositeOperation = 'lighter';
+    // 시트를 기다리는 동안에는 전장 위치와 상태 표시만 그린다.
+    if (sprite) {
+      ctx.translate(cx, cy);
+      if (rec > 0) ctx.rotate(tilt);
+      if (!u.alive) { const k = 1 - u.deadT / 0.45; ctx.scale(1 + (1 - k) * 0.15, k * 0.5 + 0.5); }
+      if (PC_MODE && imported) {
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
+      }
+      if (PC_MODE && u.alive && u.team === 0 && this.synergyHighlights?.has(u.def.key)) {
+        const { image, scalePadding } = synergyOutline(sprite);
+        const margin = size * scalePadding;
+        ctx.drawImage(image, -size / 2 - margin, spriteTop - margin, size + 2 * margin, size + 2 * margin);
+      }
+      if (pixelWeapon && weaponBehind) drawPixelWeapon(ctx, u, pixelWeapon);
       ctx.drawImage(sprite, -size / 2, spriteTop, size, size);
-      ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = alpha;
-    }
-    if (pixelWeapon && !weaponBehind) drawPixelWeapon(ctx, u, pixelWeapon);
-    if (u.alive && !pixelWeapon && !u.deviceOwner) {
-      ctx.save();
-      ctx.translate(0, -size * 0.12);
-      ctx.rotate(u.aim);
-      if (Math.cos(u.aim) < 0) ctx.scale(1, -1);
-      ctx.translate(size * 0.12 - rec * 5, 0);
-      const ws = size / UNIT_SIZE;
-      ctx.scale(ws, ws);
-      drawWeapon(ctx, u.weapon);
-      ctx.restore();
+      if (u.hitFlash > 0.05) {
+        ctx.globalAlpha = alpha * u.hitFlash * 0.55;
+        if (this.quality === 'high') ctx.globalCompositeOperation = 'lighter';
+        ctx.drawImage(sprite, -size / 2, spriteTop, size, size);
+        ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = alpha;
+      }
+      if (pixelWeapon && !weaponBehind) drawPixelWeapon(ctx, u, pixelWeapon);
+      if (u.alive && !pixelWeapon && !u.deviceOwner) {
+        ctx.save();
+        ctx.translate(0, -size * 0.12);
+        ctx.rotate(u.aim);
+        if (Math.cos(u.aim) < 0) ctx.scale(1, -1);
+        ctx.translate(size * 0.12 - rec * 5, 0);
+        const ws = size / UNIT_SIZE;
+        ctx.scale(ws, ws);
+        drawWeapon(ctx, u.weapon);
+        ctx.restore();
+      }
     }
     ctx.restore();
     // 헤일로
-    if (!u.def.isEnemy && u.alive && !imported && !u.deviceOwner) {
+    if (sprite && !u.def.isEnemy && u.alive && !imported && !u.deviceOwner) {
       const hy = cy + spriteTop - 1;
       ctx.save();
       ctx.translate(cx, hy);
