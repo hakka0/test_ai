@@ -1,7 +1,7 @@
 // Shared by the game, the standalone editor, and its save endpoint.
 const number = (label, initial, min, max, step = 0.1) => ({ label, initial, min, max, step });
 const choice = (label, initial, options) => ({ label, initial, options });
-const unitScope = { enemy: '적', ally: '아군 (자신 포함)', all: '양 팀', self: '자신' };
+const unitScope = { enemy: '적', ally: '아군 (자신 포함)', otherAlly: '다른 아군', all: '양 팀', self: '자신' };
 const radius = number('반경 (칸)', 2, 0.1, 12);
 const duration = number('지속 시간 (초)', 3, 0.1, 30);
 const count = number('최소 인원', 3, 1, 18, 1);
@@ -29,6 +29,8 @@ export const CONDITIONS = {
   selfHp: { label: '내 체력 비율', fields: { percent: hp } },
   targetHp: { label: '첫 단계 중심 유닛의 체력 비율', fields: { percent: hp } },
   enemyCount: { label: '범위 내 적 수', fields: countArea },
+  areaTargets: { label: '첫 단계의 유효 대상 수', fields: { count: number('최소 대상 수', 1, 1, 18, 1) } },
+  allyStudent: { label: '특정 학생과 함께 편성', fields: { studentId: number('학생 출처 ID', 10000, 1, 1000000, 1) } },
   allyCount: { label: '범위 내 아군 수 (자신 포함)', fields: countArea },
   elapsed: { label: '전투 경과 시간', fields: { seconds: number('최소 경과 시간 (초)', 5, 0, 75) } },
   mana: { label: '현재 마나', fields: { amount: number('최소 마나', 30, 0, 1000, 1) } },
@@ -37,7 +39,8 @@ export const CONDITIONS = {
 export const TARGET_FIELDS = {
   anchor: choice('중심 유닛', 'nearestEnemy', {
     self: '시전자', currentEnemy: '현재 공격 대상', nearestEnemy: '가장 가까운 적',
-    lowestAlly: '체력 비율이 가장 낮은 아군 (자신 포함)', eventUnit: '공격 대상·공격자·처치 대상',
+    lowestAlly: '체력 비율이 가장 낮은 아군 (자신 포함)', lowestOtherAlly: '체력 비율이 가장 낮은 다른 아군',
+    previousArea: '직전 단계와 같은 위치', eventUnit: '공격 대상·공격자·처치 대상',
   }),
   search: number('중심 유닛 탐색 거리 (칸)', 5, 0.1, 16),
   team: choice('효과를 받는 대상', 'enemy', unitScope),
@@ -56,6 +59,9 @@ const attack = number('공격력 배율', 1, 0, 100);
 const percent = number('대상 최대 체력 비율 (%)', 20, 0, 100, 1);
 export const EFFECTS = {
   damage: { label: '피해', fields: { amount, attack } },
+  healthDamage: { label: '대상 체력 비례 피해', fields: {
+    attack, high: number('대상 체력이 가득할 때 위력 배율', 2, 1, 5),
+  } },
   heal: { label: '회복', fields: { amount, percent } },
   shield: { label: '배리어', fields: { amount, percent, duration } },
   buff: { label: '공격력·공격 속도 강화', fields: {
@@ -63,6 +69,31 @@ export const EFFECTS = {
     speed: number('공격 속도 증가 (%)', 20, 0, 500, 1), duration,
   } },
   taunt: { label: '도발 부여', fields: { duration } },
+  stun: { label: '행동 방해', fields: { duration } },
+  cleanse: { label: '해로운 효과 제거', fields: {} },
+  mark: { label: '피해 표식', fields: {
+    mode: choice('표식 방식', 'stored', { stored: '피해를 모아 폭발', extra: '아군 명중마다 추가 피해' }),
+    percent: number('모으는 피해 비율 (%)', 45, 1, 100, 1),
+    attack: number('피해 상한 또는 추가 피해의 공격력 배율', 2, 0.1, 12),
+    duration,
+  } },
+  adjust: { label: '능력치 증감', fields: {
+    stat: choice('대상 능력치', 'attack', {
+      attack: '공격력', speed: '공격 속도', defense: '방어력', range: '공격 사거리',
+      walk: '이동 속도', crit: '치명타 확률', skill: '스킬 위력', hurt: '받는 피해',
+    }),
+    percent: number('증감 (%)', 20, -80, 200, 1), duration,
+  } },
+  deploy: { label: '지원 장치 배치', fields: {
+    mode: choice('장치 종류', 'turret', { turret: '사격 장치', decoy: '유인 장치', medic: '회복 장치' }),
+    health: number('시전자 최대 체력 비율 (%)', 28, 1, 100, 1),
+    power: number('시전자 공격력 비율 (%)', 45, 1, 150, 1),
+    duration,
+  } },
+  move: { label: '위치 이동', fields: {
+    motion: choice('이동 방식', 'push', { push: '밀쳐내기', pull: '시전자 쪽으로 당기기', dash: '대상 쪽으로 돌진' }),
+    distance: number('이동 거리 (칸)', 0.6, 0, 4),
+  } },
   mana: { label: '마나 회복', fields: { amount: number('회복량', 20, 0, 1000, 1) } },
 };
 
@@ -169,10 +200,12 @@ export function validateSkillStep(step, path = '단계') {
 }
 
 export function validateSkillRule(rule, path = '규칙') {
+  const steps = validateList(rule?.steps, 1, RULE_LIMITS.steps, `${path} 단계`, validateSkillStep);
+  if (steps[0].target.anchor === 'previousArea') throw new Error(`${path}의 첫 단계는 시작 위치를 지정해야 합니다.`);
   return {
     ...validateFields(rule, RULE_FIELDS, path),
     conditions: validateList(rule?.conditions, 0, RULE_LIMITS.conditions, `${path} 조건`, (value, label) => validateKind(value, CONDITIONS, label)),
-    steps: validateList(rule?.steps, 1, RULE_LIMITS.steps, `${path} 단계`, validateSkillStep),
+    steps,
   };
 }
 
@@ -192,6 +225,8 @@ function describeCondition(condition) {
     case 'targetHp': return `중심 유닛의 체력 ${condition.percent}% 이하`;
     case 'elapsed': return `전투 시작 ${condition.seconds}초 이후`;
     case 'mana': return `현재 마나 ${condition.amount} 이상`;
+    case 'areaTargets': return `첫 단계 유효 대상 ${condition.count}명 이상`;
+    case 'allyStudent': return `지정 학생(${condition.studentId})과 함께 편성`;
     case 'enemyCount':
     case 'allyCount': {
       const center = condition.center === 'self' ? '자신' : '중심 유닛';

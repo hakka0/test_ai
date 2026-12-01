@@ -1,5 +1,5 @@
 // 학생 이미지와 코드로 그리는 기본 스프라이트 / 아이템 아이콘
-import { SCHOOLS, ITEMS, COST_COLORS, PC_MODE, UNITS, WEAPONS } from './data.js';
+import { SCHOOLS, ITEMS, COST_COLORS, PC_MODE, UNITS } from './data.js';
 
 const OUT = 'rgba(32,44,78,0.62)';
 const SKIN = '#ffe7d6';
@@ -123,12 +123,14 @@ function drawEnemy(ctx, d, color) {
   ctx.strokeStyle = 'rgba(255,255,255,.3)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(38, 54); ctx.lineTo(58, 54); ctx.moveTo(38, 57); ctx.lineTo(58, 57); ctx.stroke();
 }
 
-const artRoot = new URL(PC_MODE ? '../units/toon-pixel-test-20261117/' : '../units/blue-archive/', import.meta.url);
+const artRoot = new URL('../units/toon-pixel-test-20261117/', import.meta.url);
 // 프레임 크기는 이미지를 자를 때 사용한다. 화면 표시 배율은 전장 렌더러가 정한다.
 export const UNIT_FRAME_SIZE = 128;
 export const UNIT_SOURCE_FRAME_SIZE = PC_MODE ? 256 : UNIT_FRAME_SIZE;
 export const DRAWN_FRAME_SIZE = 96;
 const sheets = new Map();
+const expansionSheets = new Map();
+const MAX_EXPANSION_SHEETS = 28;
 const spriteFeet = new WeakMap();
 const weaponImages = new Map();
 const pcPortraits = new Map();
@@ -140,19 +142,26 @@ const PC_ART_CACHE = `bachess-pc-art:${new URL('../', import.meta.url).pathname}
 function unitArtURL(key) { return new URL(`${key}.png`, artRoot); }
 function customArtURL(file) { return new URL(`../units/custom/${file}`, import.meta.url); }
 
+function expansionArtURL(path, key) {
+  return new URL(`../units/bluearchive-expansion/${path}/${key}.png`, import.meta.url);
+}
+
 function unitSheetURL(def) {
+  if (!def.sheet && def.expansionArt) return expansionArtURL('sheets', def.expansionArt);
   return def.sheet ? customArtURL(def.sheet) : def.imageKey && unitArtURL(def.imageKey);
 }
 function unitPortraitURL(def) {
+  if (!def.portrait && def.expansionArt) return expansionArtURL('icons', def.expansionArt);
   return def.portrait ? customArtURL(def.portrait) : def.imageKey && unitArtURL(`icons/${def.imageKey}`);
 }
+const weaponSprites = ['SG', 'SMG', 'AR', 'HG', 'MG', 'SR'];
 function weaponArtURL(type) { return new URL(`../units/weapons/${type.toLowerCase()}.png`, import.meta.url); }
 
-function sheetFrame(image, index) {
-  const size = UNIT_SOURCE_FRAME_SIZE;
-  const frame = mk(size, size);
+function sheetFrame(image, index, size = UNIT_SOURCE_FRAME_SIZE) {
+  const drawSize = Math.min(size, UNIT_SOURCE_FRAME_SIZE);
+  const frame = mk(drawSize, drawSize);
   const col = index % 3, row = Math.floor(index / 3);
-  frame.getContext('2d').drawImage(image, col * size, row * size, size, size, 0, 0, size, size);
+  frame.getContext('2d').drawImage(image, col * size, row * size, size, size, 0, 0, drawSize, drawSize);
   return frame;
 }
 
@@ -192,6 +201,7 @@ async function loadPcAsset(cache, url, prepare, onMiss) {
 export async function preloadPcArt({ onMiss, onProgress }) {
   if (!PC_MODE) return;
   const artFor = (field, getURL) => new Map(UNITS.flatMap((unit) => {
+    // Expansion images are loaded as units come into view.
     const key = unit[field] ?? unit.imageKey;
     return key ? [[key, getURL(unit)]] : [];
   }));
@@ -204,7 +214,7 @@ export async function preloadPcArt({ onMiss, onProgress }) {
     ...Array.from(artFor('portrait', unitPortraitURL), ([key, url]) => [url, (image) => {
       pcPortraits.set(key, bitmapCanvas(image).toDataURL('image/png'));
     }]),
-    ...Object.keys(WEAPONS).map((type) => [weaponArtURL(type), (image) => {
+    ...weaponSprites.map((type) => [weaponArtURL(type), (image) => {
       weaponImages.set(type, bitmapCanvas(image));
     }]),
   ];
@@ -251,7 +261,38 @@ export function facesAway(aim) {
   return Math.sin(aim) < 0;
 }
 
+function directionIndex(aim) {
+  const dx = Math.cos(aim), dy = Math.sin(aim);
+  const row = facesAway(aim) ? 1 : 0;
+  const col = Math.abs(dx) <= Math.abs(dy) * 0.35 ? 1 : dx < 0 ? 0 : 2;
+  return row * 3 + col;
+}
+
+function expansionFrame(def, index) {
+  const key = def.expansionArt;
+  let entry = expansionSheets.get(key);
+  if (entry) {
+    expansionSheets.delete(key);
+    expansionSheets.set(key, entry);
+    return entry.frames[index];
+  }
+  entry = { frames: [] };
+  expansionSheets.set(key, entry);
+  if (expansionSheets.size > MAX_EXPANSION_SHEETS) {
+    expansionSheets.delete(expansionSheets.keys().next().value);
+  }
+  const image = new Image();
+  image.src = unitSheetURL(def).href;
+  image.decode().then(() => {
+    if (expansionSheets.get(key) !== entry || image.naturalWidth !== 1536 || image.naturalHeight !== 1024) return;
+    entry.frames = Array.from({ length: 6 }, (_, i) => sheetFrame(image, i, 512));
+  }, () => {});
+}
+
 export function getImportedSprite(def, aim) {
+  if (!PC_MODE) return;
+  const index = directionIndex(aim);
+  if (!def.sheet && def.expansionArt) return expansionFrame(def, index);
   const key = def.sheet ?? def.imageKey;
   if (!key) return;
   let sheet = sheets.get(key);
@@ -263,11 +304,6 @@ export function getImportedSprite(def, aim) {
     image.decode().then(() => { sheet.ready = true; }, () => {});
   }
   const { image, frames } = sheet;
-  // 위 행은 정면, 아래 행은 후면. 각 행은 왼쪽 / 가운데 / 오른쪽 순서.
-  const dx = Math.cos(aim), dy = Math.sin(aim);
-  const row = facesAway(aim) ? 1 : 0;
-  const col = Math.abs(dx) <= Math.abs(dy) * 0.35 ? 1 : dx < 0 ? 0 : 2;
-  const index = row * 3 + col;
   if (!frames[index]) {
     const size = UNIT_SOURCE_FRAME_SIZE;
     if (!sheet.ready || image.naturalWidth !== size * 3 || image.naturalHeight !== size * 2) return;
@@ -282,7 +318,19 @@ export function getSprite(def) {
   if (c) return c;
   c = mk(DRAWN_FRAME_SIZE, DRAWN_FRAME_SIZE);
   const ctx = c.getContext('2d');
-  if (def.isEnemy) drawEnemy(ctx, def, def.enemyColor || '#e0b030');
+  if (def.device) {
+    const light = { turret: '#ffb26c', decoy: '#79c9ff', medic: '#6fefbb' }[def.device];
+    rr(ctx, 18, 67, 60, 11, 4, '#314761');
+    rr(ctx, 28, 35, 40, 34, 6, '#253b58');
+    rr(ctx, 34, 42, 28, 18, 4, light);
+    if (def.device === 'turret') rr(ctx, 55, 45, 25, 7, 3, '#37495e');
+    if (def.device === 'medic') {
+      ctx.fillStyle = '#245747';
+      ctx.fillRect(46, 45, 4, 12);
+      ctx.fillRect(42, 49, 12, 4);
+    }
+    if (def.device === 'decoy') ell(ctx, 48, 51, 7, 5, '#213654');
+  } else if (def.isEnemy) drawEnemy(ctx, def, def.enemyColor || '#e0b030');
   else drawStudent(ctx, def);
   spriteCache.set(def.key, c);
   return c;
@@ -299,6 +347,7 @@ export function getEnemySprite(def, color) {
 
 // ---------- 무기 (+x 방향) ----------
 export function getPixelWeapon(type) {
+  if (!weaponSprites.includes(type)) return;
   let image = weaponImages.get(type);
   if (!image) {
     image = new Image();
@@ -319,6 +368,11 @@ export function drawWeapon(ctx, type) {
     case 'HG': box(-3, -2.5, 12, 5, dk); box(-1, 2, 5, 7, md); box(9, -1.5, 4, 3, lt); break;
     case 'MG': box(-8, -3.5, 22, 8, dk); box(14, -2, 13, 4, lt); box(2, 4, 9, 7, md); box(-2, -8, 9, 4, md); break;
     case 'SR': box(-12, -2.5, 12, 6, '#6a5a40'); box(-2, -3, 28, 5, dk); box(26, -1.5, 10, 3, lt); box(4, -8, 10, 4, md); box(6, 3, 4, 7, md); break;
+    case 'GL': box(-13, -4, 34, 8, dk); box(11, -6, 13, 12, md); box(-2, 3, 10, 7, lt); break;
+    case 'RL': box(-14, -5, 39, 10, md); box(15, -7, 12, 14, dk); box(-8, -7, 7, 14, dk); break;
+    case 'RG': box(-8, -3, 36, 6, dk); box(13, -6, 20, 3, lt); box(13, 3, 20, 3, lt); break;
+    case 'MT': box(-8, -5, 28, 10, md); box(14, -7, 8, 14, dk); box(-4, 3, 6, 9, lt); break;
+    case 'FT': box(-8, -4, 30, 8, md); box(14, -3, 9, 6, lt); box(-13, 2, 16, 7, dk); break;
     default: box(-3, -2.5, 16, 5, dk);
   }
 }
@@ -326,8 +380,11 @@ export function drawWeapon(ctx, type) {
 // ---------- 초상화 / 아이콘 (data URL 캐시) ----------
 const urlCache = new Map();
 export function portraitURL(def, size = 96) {
-  const key = def.portrait ?? def.imageKey;
-  if (key) return pcPortraits.get(key) ?? unitPortraitURL(def).href;
+  if (PC_MODE) {
+    const key = def.portrait ?? def.imageKey;
+    if (key) return pcPortraits.get(key) ?? unitPortraitURL(def).href;
+    if (def.expansionArt) return unitPortraitURL(def).href;
+  }
   const k = 'p:' + def.key + size;
   if (urlCache.has(k)) return urlCache.get(k);
   const src = getSprite(def);

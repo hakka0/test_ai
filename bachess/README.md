@@ -13,6 +13,10 @@
 python -m http.server 3000 --directory public
 ```
 
+## PC 학생 144명
+
+기존 툰 이미지 20명과 추가 이미지 124명이 PC 상점과 봇 편성에 등장합니다. 학생 이름, 이미지 매핑, 총기별 능력치 환산 기준은 이미지 카탈로그에서 확인할 수 있습니다. [학생 데이터와 이미지 카탈로그](../docs/UNIT_IMAGE_CATALOG.md)
+
 ## PC 유닛 데이터
 
 기존 유닛을 수정하거나 추가하려면 별도 저장소의 PC 유닛 편집기를 실행하고 `--game`에 이 저장소의 루트 경로를 지정합니다. 저장한 설정은 `bachess/public/js/unit-edits.js`, 업로드한 이미지는 `bachess/public/units/custom/`에 기록됩니다. 샬레 오토 배틀 PC판은 새 경기에서 이 결과물을 읽습니다. [편집기 설치 및 사용법](https://github.com/hakka0/ch_gui)
@@ -30,24 +34,6 @@ python -m http.server 3000 --directory public
 
 ## 유닛 이미지
 
-구 버전의 초상화 20장과 6방향 전장 스프라이트 시트 20장을 `public/units/blue-archive/`에 복사했습니다. 아리스는 ZIP에서 `alice`, 이미지 파일에서 `aris`라는 이름을 사용합니다.
+기존 툰 20명의 시트와 아이콘은 `public/units/toon-pixel-test-20261117/`에 있습니다. 시트는 256px 프레임 여섯 칸으로 구성됩니다. 추가 124명은 `public/units/bluearchive-expansion/`의 512px 원본 프레임을 사용합니다. 별빛 전술 연습판의 128px 시트는 저장소 루트의 `public/units/blue-archive/`에서 제공됩니다. [이미지 카탈로그와 출처](../docs/UNIT_IMAGE_CATALOG.md)
 
-동일한 학생이 있는 13종은 그대로 연결했습니다. 구 버전에만 있던 7종은 ZIP에서 역할과 무기 유형이 가까운 유닛에 배정하고 화면에 표시되는 이름을 맞췄습니다.
-
-| ZIP의 표시 이름 | 새 표시 이름과 이미지 |
-| --- | --- |
-| 세리카 | 이즈나 |
-| 하나코 | 나츠 |
-| 모모이 | 마키 |
-| 무츠키 | 네루 |
-| 카요코 | 하루나 |
-| 하스미 | 와카모 |
-| 마리 | 히후미 |
-
-아야네, 하루카, 노노미, 나기사는 ZIP의 기본 일러스트를 사용합니다. 모든 유닛의 코스트, 역할, 소속, 능력치, 스킬은 ZIP의 규칙을 따릅니다.
-
-## 지정 툰 ZIP 적용 — 2026-11-23
-
-PC판의 이미지 20종은 `toon-pixel-test-20261117.zip`의 툰 버전을 사용합니다. `public/units/toon-pixel-test-20261117/`에 시트·아이콘과 출처 기록을 보관합니다. 시트의 원본 프레임은 256×256px입니다. 6방향을 원본 크기에 맞춰 잘라 부드럽게 축소합니다. 20종의 이름·능력치·역할·스킬·소속 매핑과 8인 PVP 흐름은 유지합니다.
-
-검사: `node bachess/tools/check-toon-zip.mjs`(저장소 루트에서 실행). PNG 42개의 해시·규격과 실제 유닛 20종의 초상화 경로·방향별 프레임 120개, PC 표시 크기를 검사합니다. 미니언 2종도 아카이브에 포함하며 현재 PVP의 구성은 바꾸지 않습니다.
+저장소 루트에서 `node bachess/tools/check-toon-zip.mjs`로 툰 PNG 42개의 해시·규격과 학생 20명의 방향별 프레임 120개를, `node bachess/tools/test-pc-students.mjs`로 추가 학생의 이미지와 게임 데이터 연결을 확인할 수 있습니다.

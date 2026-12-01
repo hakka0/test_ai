@@ -1,4 +1,4 @@
-import { CH, CW, SKILL_MULT } from './data.js';
+import { BOARD_H, BOARD_W, CH, CW, SKILL_MULT } from './data.js';
 import { distanceInCells, headingInCells, withinRuleArea } from './rule-area.js';
 
 const EPSILON_TIME = 1e-8;
@@ -6,6 +6,7 @@ const EPSILON_TIME = 1e-8;
 function matchesTeam(source, unit, team) {
   if (team === 'self') return unit === source;
   if (team === 'all') return true;
+  if (team === 'otherAlly') return unit !== source && unit.team === source.team;
   return (unit.team === source.team) === (team === 'ally');
 }
 
@@ -20,9 +21,10 @@ function findAnchor(battle, unit, target, subject) {
   const inRange = (candidate) => candidate && distanceInCells(unit, candidate) <= search;
   if (anchor === 'currentEnemy') return unit.target?.alive && inRange(unit.target) ? unit.target : null;
   if (anchor === 'eventUnit') return inRange(subject) ? subject : null;
-  const team = anchor === 'lowestAlly' ? unit.team : 1 - unit.team;
-  const available = battle.alive(team).filter(inRange);
-  if (anchor === 'lowestAlly') {
+  const allied = anchor === 'lowestAlly' || anchor === 'lowestOtherAlly';
+  const team = allied ? unit.team : 1 - unit.team;
+  const available = battle.alive(team).filter((candidate) => inRange(candidate) && (anchor !== 'lowestOtherAlly' || candidate !== unit));
+  if (allied) {
     const nearer = byDistance(unit);
     return available.sort((a, b) => hpRatio(a) - hpRatio(b) || nearer(a, b))[0];
   }
@@ -49,10 +51,13 @@ function targetsIn(battle, source, target, area) {
   return candidates.sort(byDistance(area)).slice(0, target.limit);
 }
 
-function meetsCondition(battle, unit, anchor, condition) {
+function meetsCondition(battle, unit, anchor, target, area, condition) {
   switch (condition.kind) {
     case 'selfHp': return hpRatio(unit) * 100 <= condition.percent;
     case 'targetHp': return hpRatio(anchor) * 100 <= condition.percent;
+    case 'areaTargets': return targetsIn(battle, unit, target, area).length >= condition.count;
+    case 'allyStudent': return battle.units.some((other) => other !== unit && other.team === unit.team
+      && other.def.studentId === condition.studentId);
     case 'elapsed': return battle.time >= condition.seconds;
     case 'mana': return unit.mana >= condition.amount;
     case 'enemyCount':
@@ -74,6 +79,11 @@ function applyEffect(battle, source, unit, effect, power) {
       if (amount > 0) battle.hurt(source, unit, amount, { skill: true, ang: source.aim });
       break;
     }
+    case 'healthDamage': {
+      const amount = battle.effAtk(source) * effect.attack * (1 + hpRatio(unit) * (effect.high - 1)) * power;
+      if (amount > 0) battle.hurt(source, unit, amount, { skill: true, ang: source.aim });
+      break;
+    }
     case 'heal': {
       const before = unit.hp;
       battle.heal(unit, (effect.amount + unit.maxHp * effect.percent / 100) * power, source);
@@ -90,6 +100,33 @@ function applyEffect(battle, source, unit, effect, power) {
       break;
     }
     case 'taunt': unit.tauntT = Math.max(unit.tauntT, effect.duration); break;
+    case 'stun': unit.stunT = Math.max(unit.stunT, effect.duration); break;
+    case 'cleanse':
+      unit.stunT = 0;
+      battle.ruleCombat?.clearMarks(unit);
+      unit.buffs = unit.buffs.filter((buff) => !(buff.adjust < 0) && !(buff.stat === 'hurt' && buff.adjust > 0));
+      break;
+    case 'deploy':
+      battle.placeDevice(source, unit, effect);
+      break;
+    case 'mark':
+      battle.ruleCombat.addMark(source, unit, effect, power);
+      break;
+    case 'adjust': {
+      unit.buffs.push({ stat: effect.stat, adjust: effect.percent / 100, t: effect.duration });
+      if (effect.percent > 0 && effect.stat !== 'hurt') battle.emit('buff', { u: unit });
+      break;
+    }
+    case 'move': {
+      const heading = headingInCells(source, unit);
+      const dx = Math.cos(heading) * effect.distance * CW;
+      const dy = Math.sin(heading) * effect.distance * CH;
+      const mover = effect.motion === 'dash' ? source : unit;
+      const sign = effect.motion === 'pull' ? -1 : 1;
+      mover.x = Math.max(12, Math.min(BOARD_W - 12, mover.x + sign * dx));
+      mover.y = Math.max(12, Math.min(BOARD_H - 12, mover.y + sign * dy));
+      break;
+    }
     case 'mana': unit.mana = Math.min(unit.manaMax, unit.mana + effect.amount); break;
   }
 }
@@ -102,6 +139,7 @@ export class RuleCombat {
       unit, { lastCast: -1, rules: unit.skill.rules.map(() => ({ count: 0, until: 0, pulse: 0 })) },
     ]));
     this.pending = [];
+    this.marks = new Map();
     this.signals = units.map((unit) => ({ unit, trigger: 'battleStart' }));
   }
 
@@ -115,6 +153,17 @@ export class RuleCombat {
     const signals = this.signals;
     this.signals = [];
     const now = this.battle.time;
+    for (const [target, marks] of this.marks) {
+      if (!target.alive) { this.marks.delete(target); continue; }
+      const active = marks.filter((mark) => mark.until > now + EPSILON_TIME);
+      if (active.length) this.marks.set(target, active);
+      else this.marks.delete(target);
+      for (const mark of marks) {
+        if (mark.until <= now + EPSILON_TIME && mark.total > 0) {
+          this.battle.hurt(mark.source, target, mark.total, { skill: true, ignoreMarks: true });
+        }
+      }
+    }
     if (this.pending.length) {
       const due = this.pending.filter((job) => job.at <= now + EPSILON_TIME);
       this.pending = this.pending.filter((job) => job.at > now + EPSILON_TIME);
@@ -123,12 +172,30 @@ export class RuleCombat {
     for (const { unit, trigger, subject } of signals) this.tryCast(unit, trigger, subject);
   }
 
+  addMark(source, unit, effect, power) {
+    const marks = this.marks.get(unit) ?? [];
+    const active = marks.filter((mark) => mark.source !== source || mark.mode !== effect.mode);
+    const damage = effect.attack * this.battle.effAtk(source) * power;
+    active.push({ source, mode: effect.mode, damage, ratio: effect.percent / 100, total: 0, until: this.battle.time + effect.duration });
+    this.marks.set(unit, active);
+  }
+
+  clearMarks(unit) { this.marks.delete(unit); }
+
+  recordHit(source, target, damage) {
+    for (const mark of this.marks.get(target) ?? []) {
+      if (source.team !== mark.source.team) continue;
+      if (mark.mode === 'stored') mark.total = Math.min(mark.damage, mark.total + damage * mark.ratio);
+      else if (target.hp > 0) this.battle.hurt(mark.source, target, mark.damage, { skill: true, ignoreMarks: true });
+    }
+  }
+
   checkTurn(unit) {
     return this.tryCast(unit);
   }
 
   tryCast(unit, signal, subject) {
-    if (!unit.alive || unit.skill.type !== 'rules') return false;
+    if (!unit.alive || unit.stunT > 0 || unit.skill.type !== 'rules') return false;
     const { battle } = this;
     const state = this.states.get(unit);
     if (state.lastCast === battle.time) return false;
@@ -149,7 +216,7 @@ export class RuleCombat {
       if (!anchor) continue;
       const area = makeArea(unit, anchor, target);
       if (area.shape === 'single' && targetsIn(battle, unit, target, area).length === 0) continue;
-      const check = (condition) => meetsCondition(battle, unit, anchor, condition);
+      const check = (condition) => meetsCondition(battle, unit, anchor, target, area, condition);
       if (rule.conditions.length && !(rule.match === 'all' ? rule.conditions.every(check) : rule.conditions.some(check))) continue;
 
       state.lastCast = battle.time;
@@ -171,12 +238,14 @@ export class RuleCombat {
     const { unit, rule, subject, index } = job;
     const step = rule.steps[index];
     if (!area) {
-      const anchor = findAnchor(this.battle, unit, step.target, subject);
+      const prior = step.target.anchor === 'previousArea' ? job.area : null;
+      const anchor = prior ? prior.unit ?? (step.target.shape === 'single' ? null : prior) : findAnchor(this.battle, unit, step.target, subject);
       if (!anchor) {
         if (index + 1 < rule.steps.length) this.startStep({ ...job, index: index + 1 });
         return;
       }
       area = makeArea(unit, anchor, step.target);
+      if (prior) area.heading = prior.heading;
     }
     const at = this.battle.time + step.delay;
     const scheduled = { ...job, area, at };
@@ -190,7 +259,7 @@ export class RuleCombat {
     const { area, unit, rule, index } = job;
     const step = rule.steps[index];
     const selected = targetsIn(this.battle, unit, step.target, area);
-    const power = SKILL_MULT[unit.star - 1] * unit.skillAmp;
+    const power = SKILL_MULT[unit.star - 1] * unit.skillAmp * this.battle.skillModifier(unit, 'skill');
     for (const effect of step.effects) {
       for (const target of selected) applyEffect(this.battle, unit, target, effect, power);
     }

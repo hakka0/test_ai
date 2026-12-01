@@ -350,7 +350,7 @@ export function startBattle() {
 
 export function combatReport(b) {
   return b.units
-    .filter((u) => u.team === 0 && !u.def.isEnemy)
+    .filter((u) => u.team === 0 && !u.def.isEnemy && !u.deviceOwner)
     .map((u) => ({
       uid: u.uid, key: u.def.key, name: u.def.name, star: u.star, role: u.def.role,
       dmgDealt: Math.round(u.damageDealt), dmgTaken: Math.round(u.damageTaken), healDone: Math.round(u.healDone),

@@ -77,7 +77,8 @@ function unitTipHTML(def, star, items, battler) {
   const w = WEAPONS[def.weapon];
   const isE = def.isEnemy;
   const skill = def.skill;
-  let h = `<h4>${escapeHTML(def.name)} <span class="stars">${isE ? '' : stars(star)}</span></h4><div class="chips">`;
+  const english = PC_MODE && def.nameEn ? ` <small>${escapeHTML(def.nameEn)}</small>` : '';
+  let h = `<h4>${escapeHTML(def.name)}${english} <span class="stars">${isE ? '' : stars(star)}</span></h4><div class="chips">`;
   if (def.school) h += schoolChip(def.school);
   h += roleChip(def.role) + `<span class="chip" style="--c:#6a7a96">${w.name} · ${st.range}칸</span></div>`;
   h += `<div class="hint" style="margin-top:3px">${ROLES[def.role].desc}</div>`;
@@ -106,7 +107,9 @@ function synTipHTML(key) {
   });
   const members = synergyMembers(key);
   const own = new Set(S.placedUnits().map((p) => p.def.key));
-  h += `<h5>소속 학생</h5><div class="mini">` + members.map((u) => `<img class="${own.has(u.key) ? 'own' : ''}" src="${portraitURL(u, 56)}" alt="${escapeHTML(u.name)}">`).join('') + `</div>`;
+  const shown = PC_MODE ? members.sort((a, b) => Number(own.has(b.key)) - Number(own.has(a.key))).slice(0, 12) : members;
+  h += `<h5>소속 학생${PC_MODE ? ` ${members.length}명` : ''}</h5><div class="mini">` + shown.map((u) => `<img class="${own.has(u.key) ? 'own' : ''}" src="${portraitURL(u, 56)}" alt="${escapeHTML(u.name)}">`).join('') + `</div>`;
+  if (shown.length < members.length) h += `<div class="hint">외 ${members.length - shown.length}명</div>`;
   h += `<div class="hint">보드에 배치한 서로 다른 학생 수로 계산됩니다.</div>`;
   return h;
 }
@@ -260,7 +263,7 @@ function setShopSynergyPreview(shopIdx) {
   if (!def) return;
   const { counts } = S.synergyNow();
   const alreadyOnBoard = S.placedUnits().some((p) => p.def.key === unitKey);
-  const traits = [def.school, def.role].filter(Boolean);
+  const traits = [def.school, def.role].filter((key) => Object.hasOwn(SYNERGIES, key));
   for (const k of traits) {
     const sy = SYNERGIES[k];
     const el = $('#synPanel')?.querySelector(`[data-syn="${k}"]`);
@@ -739,8 +742,8 @@ export function renderCtrlLabel() {
 }
 export function refreshReady() { renderLb(); renderCtrl(); if (G.mode === 'pvp' && G.phase === 'prep') renderEnemy(); }
 export function updateHud(b) {
-  $('#hudA').textContent = b.units.filter((u) => u.alive && u.team === 0).length;
-  $('#hudE').textContent = b.units.filter((u) => u.alive && u.team === 1).length;
+  $('#hudA').textContent = b.units.filter((u) => u.alive && u.team === 0 && !u.deviceOwner).length;
+  $('#hudE').textContent = b.units.filter((u) => u.alive && u.team === 1 && !u.deviceOwner).length;
   const t = Math.floor(b.time);
   $('#hudT').textContent = `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`;
   if (PC_MODE) {

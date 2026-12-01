@@ -522,7 +522,7 @@ export class BoardRenderer {
       ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = alpha;
     }
     if (pixelWeapon && !weaponBehind) drawPixelWeapon(ctx, u, pixelWeapon);
-    if (u.alive && !imported) {
+    if (u.alive && !pixelWeapon && !u.deviceOwner) {
       ctx.save();
       ctx.translate(0, -size * 0.12);
       ctx.rotate(u.aim);
@@ -535,7 +535,7 @@ export class BoardRenderer {
     }
     ctx.restore();
     // 헤일로
-    if (!u.def.isEnemy && u.alive && !imported) {
+    if (!u.def.isEnemy && u.alive && !imported && !u.deviceOwner) {
       const hy = cy + spriteTop - 1;
       ctx.save();
       ctx.translate(cx, hy);
