@@ -130,11 +130,15 @@ export const UNIT_SOURCE_FRAME_SIZE = PC_MODE ? 256 : UNIT_FRAME_SIZE;
 export const DRAWN_FRAME_SIZE = 96;
 const sheets = new Map();
 const expansionSheets = new Map();
+const EXPANSION_FRAME_SIZE = 512;
 const MAX_EXPANSION_SHEETS = 28;
+const MAX_PRELOAD_REQUESTS = 6;
 const spriteFeet = new WeakMap();
 const weaponImages = new Map();
 const pcPortraits = new Map();
 const loadedPcArt = new Set();
+const retainedExpansionArt = new Map();
+let pcArtCache;
 // 이미지가 교체되면 이전 브라우저 캐시를 사용하지 않도록 이 버전을 올린다.
 const PC_ART_VERSION = '20261117-v1';
 const PC_ART_CACHE = `bachess-pc-art:${new URL('../', import.meta.url).pathname}:${PC_ART_VERSION}`;
@@ -151,6 +155,10 @@ export function unitSheetURL(def) {
 }
 function unitPortraitURL(def) {
   return def.portrait ? customArtURL(def.portrait) : studentArtURL('icons', def);
+}
+function versionedArtURL(url) {
+  url.searchParams.set('art', PC_ART_VERSION);
+  return url.href;
 }
 const weaponSprites = ['SG', 'SMG', 'AR', 'HG', 'MG', 'SR'];
 function weaponArtURL(type) { return new URL(`../units/weapons/${type.toLowerCase()}.png`, import.meta.url); }
@@ -169,67 +177,99 @@ function bitmapCanvas(image) {
   return canvas;
 }
 
-async function prepareAsset(response, prepare) {
-  if (!response.ok) throw new Error(`Image request failed (${response.status})`);
-  const image = await createImageBitmap(await response.blob());
+async function prepareBitmap(blob, prepare) {
+  const image = await createImageBitmap(blob);
   try { prepare(image); }
   finally { image.close(); }
 }
 
-async function loadPcAsset(cache, url, prepare, onMiss) {
-  let cached;
-  try { cached = await cache?.match(url); } catch { /* Cache Storage may be unavailable. */ }
+async function cachedPcAsset(url) {
+  try { return await pcArtCache?.match(url); }
+  catch { /* Cache Storage may be unavailable. */ }
+}
+
+async function downloadPcAsset(url, cacheMode = 'default') {
+  const response = await fetch(url, { cache: cacheMode, signal: AbortSignal.timeout(30_000) });
+  if (!response.ok) throw new Error(`Image request failed (${response.status})`);
+  return response.blob();
+}
+
+async function loadPcAsset(url, prepare, keepForLater, onMiss) {
+  const cached = await cachedPcAsset(url);
   if (cached) {
-    try { await prepareAsset(cached, prepare); return; }
+    try { await prepare(await cached.blob()); return; }
     catch { /* Re-download invalid cached images. */ }
   }
   onMiss();
-  const response = await fetch(url, { cache: cached ? 'reload' : 'default', signal: AbortSignal.timeout(30_000) });
-  const copy = cache && response.ok ? response.clone() : null;
-  try { await prepareAsset(response, prepare); }
-  catch (error) {
-    if (copy?.body) void copy.body.cancel().catch(() => {});
-    throw error;
+  const blob = await downloadPcAsset(url, cached ? 'reload' : 'default');
+  await prepare(blob);
+  if (pcArtCache) {
+    try {
+      await pcArtCache.put(url, new Response(blob));
+      return;
+    } catch { /* Keep the compressed sheet for this session when storage is full. */ }
   }
-  if (copy) {
-    try { await cache.put(url, copy); } catch { /* The decoded image is still usable. */ }
-  }
+  if (keepForLater) retainedExpansionArt.set(url, blob);
+}
+
+function hasSheetSize(image, size) {
+  return image.width === size * 3 && image.height === size * 2;
 }
 
 export async function preloadPcArt({ onMiss, onProgress }) {
   if (!PC_MODE) return;
-  const artFor = (field, getURL) => new Map(UNITS.flatMap((unit) => {
-    // Expansion images are loaded as units come into view.
-    const key = unit[field] ?? unit.imageKey;
-    return key ? [[key, getURL(unit)]] : [];
-  }));
-  const jobs = [
-    ...Array.from(artFor('sheet', unitSheetURL), ([key, url]) => [url, (image) => {
-      const size = UNIT_SOURCE_FRAME_SIZE;
-      if (image.width !== size * 3 || image.height !== size * 2) throw new Error('Invalid unit sprite sheet size');
-      sheets.set(key, { frames: Array.from({ length: 6 }, (_, i) => sheetFrame(image, i)) });
-    }]),
-    ...Array.from(artFor('portrait', unitPortraitURL), ([key, url]) => [url, (image) => {
-      pcPortraits.set(key, bitmapCanvas(image).toDataURL('image/png'));
-    }]),
-    ...weaponSprites.map((type) => [weaponArtURL(type), (image) => {
-      weaponImages.set(type, bitmapCanvas(image));
-    }]),
-  ];
-  for (const [url] of jobs) url.searchParams.set('art', PC_ART_VERSION);
-  const pending = jobs.filter(([url]) => !loadedPcArt.has(url.href));
-  let completed = jobs.length - pending.length;
-  onProgress(completed, jobs.length);
+  const jobs = new Map();
+  for (const unit of UNITS) {
+    const sheet = unitSheetURL(unit);
+    const portrait = unitPortraitURL(unit);
+    if (sheet) {
+      const url = versionedArtURL(sheet);
+      const expanded = Boolean(!unit.sheet && unit.expansionArt);
+      const size = expanded ? EXPANSION_FRAME_SIZE : UNIT_SOURCE_FRAME_SIZE;
+      const key = unit.sheet ?? unit.imageKey;
+      jobs.set(url, {
+        keepForLater: expanded,
+        prepare: blob => prepareBitmap(blob, image => {
+          if (!hasSheetSize(image, size)) throw new Error('Invalid unit sprite sheet size');
+          if (!expanded) sheets.set(key, { frames: Array.from({ length: 6 }, (_, i) => sheetFrame(image, i)) });
+        }),
+      });
+    }
+    if (portrait) {
+      const url = versionedArtURL(portrait);
+      const key = unit.portrait ?? unit.expansionArt ?? unit.imageKey;
+      jobs.set(url, {
+        async prepare(blob) {
+          const image = await createImageBitmap(blob);
+          image.close();
+          pcPortraits.set(key, URL.createObjectURL(blob));
+        },
+      });
+    }
+  }
+  for (const type of weaponSprites) {
+    jobs.set(versionedArtURL(weaponArtURL(type)), {
+      prepare: blob => prepareBitmap(blob, image => { weaponImages.set(type, bitmapCanvas(image)); }),
+    });
+  }
+  const pending = [...jobs].filter(([url]) => !loadedPcArt.has(url));
+  let completed = jobs.size - pending.length;
+  onProgress(completed, jobs.size);
   if (!pending.length) return;
 
-  let cache;
-  try { cache = await globalThis.caches?.open(PC_ART_CACHE); } catch { /* Use the HTTP cache. */ }
-  const results = await Promise.allSettled(pending.map(async ([url, prepare]) => {
-    await loadPcAsset(cache, url.href, prepare, onMiss);
-    loadedPcArt.add(url.href);
-    onProgress(++completed, jobs.length);
+  try { pcArtCache = await globalThis.caches?.open(PC_ART_CACHE); } catch { /* Keep the assets for this session. */ }
+  const queue = pending.values();
+  let failed = false;
+  await Promise.all(Array.from({ length: Math.min(MAX_PRELOAD_REQUESTS, pending.length) }, async () => {
+    for (const [url, { prepare, keepForLater }] of queue) {
+      try {
+        await loadPcAsset(url, prepare, keepForLater, onMiss);
+        loadedPcArt.add(url);
+        onProgress(++completed, jobs.size);
+      } catch { failed = true; }
+    }
   }));
-  if (results.some((result) => result.status === 'rejected')) throw new Error('Some game images could not be loaded');
+  if (failed) throw new Error('Some game images could not be loaded');
 }
 
 export function spriteFootRatio(sprite) {
@@ -266,45 +306,57 @@ function directionIndex(aim) {
   return row * 3 + col;
 }
 
-function expansionFrame(def, index) {
+function loadExpansionSheet(def) {
   const key = def.expansionArt;
   let entry = expansionSheets.get(key);
   if (entry) {
     expansionSheets.delete(key);
     expansionSheets.set(key, entry);
-    return entry.frames[index];
+    return entry;
   }
   entry = { frames: [] };
   expansionSheets.set(key, entry);
   if (expansionSheets.size > MAX_EXPANSION_SHEETS) {
     expansionSheets.delete(expansionSheets.keys().next().value);
   }
-  const image = new Image();
-  image.src = unitSheetURL(def).href;
-  image.decode().then(() => {
-    if (expansionSheets.get(key) !== entry || image.naturalWidth !== 1536 || image.naturalHeight !== 1024) return;
-    entry.frames = Array.from({ length: 6 }, (_, i) => sheetFrame(image, i, 512));
-  }, () => {});
+  void prepareExpansionFrames(key, versionedArtURL(unitSheetURL(def)), entry);
+  return entry;
+}
+
+async function prepareExpansionFrames(key, url, entry) {
+  try {
+    const cached = retainedExpansionArt.get(url) ?? await (await cachedPcAsset(url))?.blob();
+    const blob = cached ?? await downloadPcAsset(url);
+    await prepareBitmap(blob, image => {
+      if (expansionSheets.get(key) === entry && hasSheetSize(image, EXPANSION_FRAME_SIZE)) {
+        entry.frames = Array.from({ length: 6 }, (_, i) => sheetFrame(image, i, EXPANSION_FRAME_SIZE));
+      }
+    });
+  } catch { /* The renderer still shows the unit's position and status. */ }
+}
+
+export function preloadExpansionSprite(def) {
+  if (PC_MODE && !def.sheet && def.expansionArt) loadExpansionSheet(def);
 }
 
 export function getImportedSprite(def, aim) {
   if (!PC_MODE) return;
   const index = directionIndex(aim);
-  if (!def.sheet && def.expansionArt) return expansionFrame(def, index);
+  if (!def.sheet && def.expansionArt) return loadExpansionSheet(def).frames[index];
   const key = def.sheet ?? def.imageKey;
   if (!key) return;
   let sheet = sheets.get(key);
   if (!sheet) {
     const image = new Image();
     image.src = unitSheetURL(def).href;
-    sheet = { image, frames: [], ready: false };
+    sheet = { frames: [] };
     sheets.set(key, sheet);
-    image.decode().then(() => { sheet.ready = true; }, () => {});
+    image.decode().then(() => { sheet.image = image; }, () => {});
   }
   const { image, frames } = sheet;
   if (!frames[index]) {
     const size = UNIT_SOURCE_FRAME_SIZE;
-    if (!sheet.ready || image.naturalWidth !== size * 3 || image.naturalHeight !== size * 2) return;
+    if (!image || image.naturalWidth !== size * 3 || image.naturalHeight !== size * 2) return;
     frames[index] = sheetFrame(image, index);
   }
   return frames[index];
@@ -379,9 +431,9 @@ export function drawWeapon(ctx, type) {
 const urlCache = new Map();
 export function portraitURL(def, size = 96) {
   if (PC_MODE) {
-    const key = def.portrait ?? def.imageKey;
+    const key = def.portrait ?? def.expansionArt ?? def.imageKey;
     if (key) return pcPortraits.get(key) ?? unitPortraitURL(def).href;
-    if (def.expansionArt) return unitPortraitURL(def).href;
+    if (!def.isEnemy && !def.device) return '';
   }
   const k = 'p:' + def.key + size;
   if (urlCache.has(k)) return urlCache.get(k);

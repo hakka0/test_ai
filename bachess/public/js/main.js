@@ -78,22 +78,25 @@ async function startNewGame() {
     const loading = $('#assetLoading');
     const retry = $('#btnAssetRetry');
     $('#assetTitle').textContent = '전장 이미지 준비 중';
-    $('#assetMessage').textContent = '캐시에 없는 이미지를 불러오고 있습니다.';
+    const message = $('#assetMessage');
+    const downloadMessage = '학생과 무기 이미지를 다운로드하고 있습니다.';
+    message.textContent = '브라우저에 저장된 이미지를 확인하고 있습니다.';
     retry.classList.add('hidden');
     if (!loading.classList.contains('hidden')) loading.focus();
     try {
       await preloadPcArt({
         onMiss() {
-          if (loading.classList.contains('hidden')) {
-            loading.classList.remove('hidden');
-            loading.focus();
-          }
+          if (message.textContent !== downloadMessage) message.textContent = downloadMessage;
         },
         onProgress(ready, total) {
           const meter = $('#assetProgress');
           meter.max = total;
           meter.value = ready;
           $('#assetCount').textContent = `${ready} / ${total}`;
+          if (ready < total && loading.classList.contains('hidden')) {
+            loading.classList.remove('hidden');
+            loading.focus();
+          }
         },
       });
     } catch {
