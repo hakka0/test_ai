@@ -55,6 +55,9 @@ function enemyURL(type) {
   c.getContext('2d').drawImage(getEnemySprite({ key: 'e_' + type, isEnemy: true }, t.color), 8, 0, 80, 80, 0, 0, 64, 64);
   const u = c.toDataURL(); enemyIconCache.set(type, u); return u;
 }
+const escapeHTML = (text) => text.replace(/[&<>"']/g, (char) => ({
+  '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+})[char]);
 const schoolChip = (k) => `<span class="chip school" style="--c:${SCHOOLS[k].color}"><i>${SCHOOLS[k].name}</i></span>`;
 const roleChip = (k) => PC_MODE
   ? `<span class="chip role" style="--c:${ROLES[k].color}"><i class="rico" aria-hidden="true">${roleIconSVG(k)}</i>${ROLES[k].name}</span>`
@@ -74,14 +77,14 @@ function unitTipHTML(def, star, items, battler) {
   const w = WEAPONS[def.weapon];
   const isE = def.isEnemy;
   const skill = def.skill;
-  let h = `<h4>${def.name} <span class="stars">${isE ? '' : stars(star)}</span></h4><div class="chips">`;
+  let h = `<h4>${escapeHTML(def.name)} <span class="stars">${isE ? '' : stars(star)}</span></h4><div class="chips">`;
   if (def.school) h += schoolChip(def.school);
   h += roleChip(def.role) + `<span class="chip" style="--c:#6a7a96">${w.name} · ${st.range}칸</span></div>`;
   h += `<div class="hint" style="margin-top:3px">${ROLES[def.role].desc}</div>`;
   h += `<h5>능력치</h5><div class="grid"><span>체력 <b>${Math.round(st.maxHp)}</b></span><span>공격력 <b>${Math.round(st.atk)}</b></span><span>공격 속도 <b>${st.as.toFixed(2)}</b></span><span>방어력 <b>${pct(st.def)}</b></span><span>치명타 <b>${pct(st.crit)}</b></span><span>시작 마나 <b>${st.mana0}/${st.manaMax}</b></span></div>`;
   if (skill && skill.type !== 'none') {
     const desc = isE ? '' : skillDesc(def, star);
-    h += `<h5>스킬</h5><div class="sk"><span class="t">${skill.name}</span>${desc ? '<br>' + desc : ''}</div>`;
+    h += `<h5>스킬</h5><div class="sk"><span class="t">${escapeHTML(skill.name)}</span>${desc ? '<br>' + desc : ''}</div>`;
   }
   if (items && items.length) {
     h += `<h5>장비</h5>` + items.map((k) => `<div>· <b>${ITEMS[k].name}</b> — ${ITEMS[k].desc}</div>`).join('');
@@ -103,7 +106,7 @@ function synTipHTML(key) {
   });
   const members = synergyMembers(key);
   const own = new Set(S.placedUnits().map((p) => p.def.key));
-  h += `<h5>소속 학생</h5><div class="mini">` + members.map((u) => `<img class="${own.has(u.key) ? 'own' : ''}" src="${portraitURL(u, 56)}" alt="${u.name}">`).join('') + `</div>`;
+  h += `<h5>소속 학생</h5><div class="mini">` + members.map((u) => `<img class="${own.has(u.key) ? 'own' : ''}" src="${portraitURL(u, 56)}" alt="${escapeHTML(u.name)}">`).join('') + `</div>`;
   h += `<div class="hint">보드에 배치한 서로 다른 학생 수로 계산됩니다.</div>`;
   return h;
 }
@@ -195,7 +198,7 @@ function tipHTMLFor(spec) {
       if (!d || !d.skill || d.skill.type === 'none') return null;
       const star = +st || 1;
       const s = computeUnitStats(d, star, [], null);
-      return `<h4>${d.skill.name} <span style="font-size:12px;color:#9fd0ff">액티브</span></h4><div class="hint" style="margin:0 0 4px">시작 마나 <b>${s.mana0}/${s.manaMax}</b></div><div class="sk">${skillDesc(d, star)}</div>`;
+      return `<h4>${escapeHTML(d.skill.name)} <span style="font-size:12px;color:#9fd0ff">${d.skill.type === 'rules' ? '규칙형' : '액티브'}</span></h4><div class="hint" style="margin:0 0 4px">시작 마나 <b>${s.mana0}/${s.manaMax}</b></div><div class="sk">${skillDesc(d, star)}</div>`;
     }
     default: return FIXED_TIPS[kind] || null;
   }
@@ -578,10 +581,10 @@ function renderShop() {
     const poor = G.gold < d.cost;
     const own = ownedCount(k, 1);
     const badge = own >= 2 ? `<span class="triple">합성!</span>` : own === 1 ? `<span class="triple" style="background:#6a8cc0">보유 1</span>` : '';
-    const kb = PC_MODE ? ` tabindex="0" role="button" aria-label="${d.name} ${d.cost}크레딧 ${ROLES[d.role].name} 구매"` : '';
+    const kb = PC_MODE ? ` tabindex="0" role="button" aria-label="${escapeHTML(d.name)} ${d.cost}크레딧 ${ROLES[d.role].name} 구매"` : '';
     return `<div class="scard ${poor ? 'poor' : ''} ${G.locked ? 'locked' : ''}" data-shop="${i}" data-cost="${d.cost}" data-tip="unit-shop|${i}"${kb} style="--cc:${COST_COLORS[d.cost - 1]}">
-      <div class="cbox">${d.cost}</div><div class="nm">${d.name}</div><img class="pt" data-synergy-unit="${d.key}" src="${portraitURL(d, 72)}" alt="">
-      <div class="meta">${schoolChip(d.school)}${roleChip(d.role)}<span class="wp">${WEAPONS[d.weapon].name} · ${WEAPONS[d.weapon].range}칸</span></div>
+      <div class="cbox">${d.cost}</div><div class="nm">${escapeHTML(d.name)}</div><img class="pt" data-synergy-unit="${d.key}" src="${portraitURL(d, 72)}" alt="">
+      <div class="meta">${schoolChip(d.school)}${roleChip(d.role)}<span class="wp">${WEAPONS[d.weapon].name} · ${d.stats?.range ?? WEAPONS[d.weapon].range}칸</span></div>
       ${badge}<div class="buy"><b><i class="coin"></i>${d.cost}</b>구매하기</div></div>`;
   }).join('');
   if (PC_MODE) {
@@ -597,7 +600,7 @@ function renderBench() {
     if (!u) return `<div class="bslot" data-bslot="${i}"></div>`;
     const d = S.defOf(u);
     const eqs = u.items.map((k) => `<i style="--c:${ITEMS[k].color}"></i>`).join('');
-    const kb = PC_MODE ? ` tabindex="0" role="button" aria-label="${d.name} ${u.star}성 대기석 ${i + 1}번"` : '';
+    const kb = PC_MODE ? ` tabindex="0" role="button" aria-label="${escapeHTML(d.name)} ${u.star}성 대기석 ${i + 1}번"` : '';
     const roleTag = PC_MODE ? `<i class="rico" aria-hidden="true">${roleIconSVG(d.role)}</i>${ROLES[d.role].name}` : ROLES[d.role].name;
     return `<div class="bslot has ${UI.sel === u.uid ? 'sel' : ''}" data-bslot="${i}" data-bench="${i}" data-tip="unit-bench|${i}"${kb}><img class="pt" data-synergy-unit="${d.key}" src="${portraitURL(d, 56)}" alt=""><span class="stars" data-star="${u.star}">${u.star > 1 ? stars(u.star) : ''}</span><span class="tag" style="--c:${ROLES[d.role].color}">${roleTag}</span><span class="eqs">${eqs}</span></div>`;
   }).join('');
@@ -680,17 +683,17 @@ function renderRight() {
   if (PC_MODE) {
     const canSell = !(loc.where === 'board' && G.phase !== 'prep');
     box.innerHTML = `<div class="ph"><span>학생 정보</span><em>${loc.where === 'board' ? '출전 중' : '벤치'}</em><button type="button" class="unit-close" id="btnUnitClose" aria-label="학생 정보 닫기" title="닫기 (Esc)">✕</button></div>
-      <div class="ucard"><img class="pt" src="${portraitURL(d, 96)}" style="--cc:${COST_COLORS[d.cost - 1]}" alt=""><div><div class="nm">${d.name}</div><div class="st">${stars(u.star)}</div><div class="chips">${schoolChip(d.school)}${roleChip(d.role)}</div><div class="wpmeta">${WEAPONS[d.weapon].name} · ${d.cost}코스트</div></div></div>
+      <div class="ucard"><img class="pt" src="${portraitURL(d, 96)}" style="--cc:${COST_COLORS[d.cost - 1]}" alt=""><div><div class="nm">${escapeHTML(d.name)}</div><div class="st">${stars(u.star)}</div><div class="chips">${schoolChip(d.school)}${roleChip(d.role)}</div><div class="wpmeta">${WEAPONS[d.weapon].name} · ${d.cost}코스트</div></div></div>
       <div class="statgrid"><span>체력<b>${Math.round(st.maxHp)}</b></span><span>공격<b>${Math.round(st.atk)}</b></span><span>공속<b>${st.as.toFixed(2)}</b></span><span>방어<b>${pct(st.def)}</b></span><span>사거리<b>${st.range}칸</b></span><span>치명<b>${pct(st.crit)}</b></span></div>
-      <div class="skline skcard" data-tip="skill|${d.key}:${u.star}" tabindex="0"><div class="skhead"><b class="t">${d.skill.name}</b><span class="skmeta">액티브 · ${st.mana0}/${st.manaMax}</span></div><div class="skdesc">${skillDesc(d, u.star).replace(/<\/?b>/g, '')}</div></div>
+      <div class="skline skcard" data-tip="skill|${d.key}:${u.star}" tabindex="0"><div class="skhead"><b class="t">${escapeHTML(d.skill.name)}</b><span class="skmeta">${d.skill.type === 'rules' ? '규칙형' : '액티브'} · ${st.mana0}/${st.manaMax}</span></div><div class="skdesc">${skillDesc(d, u.star).replace(/<\/?b>/g, '')}</div></div>
       <div class="eqblock"><div class="eqblock-head"><span>장착 장비 (${u.items.length}/3)</span><small>클릭해 해제</small></div><div class="eqrow">${eq}</div></div>
       <div class="sellrow"><button class="btn white ${canSell ? '' : 'off'}" id="btnSell" data-tip="btn-sell"><span>${canSell ? `판매 +${S.sellPrice(u)}` : '전투 중 판매 불가'}</span>${canSell ? '<kbd>E</kbd>' : ''}</button></div>`;
     return;
   }
   box.innerHTML = `<div class="ph"><span>학생 정보</span><em>${loc.where === 'board' ? '출전 중' : '벤치'}</em></div>
-    <div class="ucard"><img class="pt" src="${portraitURL(d, 64)}" style="--cc:${COST_COLORS[d.cost - 1]}" alt=""><div><div class="nm">${d.name}</div><div class="st">${stars(u.star)}</div><div class="chips">${schoolChip(d.school)}${roleChip(d.role)}</div></div></div>
+    <div class="ucard"><img class="pt" src="${portraitURL(d, 64)}" style="--cc:${COST_COLORS[d.cost - 1]}" alt=""><div><div class="nm">${escapeHTML(d.name)}</div><div class="st">${stars(u.star)}</div><div class="chips">${schoolChip(d.school)}${roleChip(d.role)}</div></div></div>
     <div class="statgrid"><span>체력<b>${Math.round(st.maxHp)}</b></span><span>공격<b>${Math.round(st.atk)}</b></span><span>공속<b>${st.as.toFixed(2)}</b></span><span>방어<b>${pct(st.def)}</b></span><span>사거리<b>${st.range}칸</b></span><span>치명<b>${pct(st.crit)}</b></span></div>
-    <div class="skline"><b class="t">${d.skill.name}</b> ${skillDesc(d, u.star).replace(/<\/?b>/g, '')}</div>
+    <div class="skline"><b class="t">${escapeHTML(d.skill.name)}</b> ${skillDesc(d, u.star).replace(/<\/?b>/g, '')}</div>
     <div class="eqrow">${eq}<button class="btn white ${loc.where === 'board' && G.phase !== 'prep' ? 'off' : ''}" id="btnSell" data-tip="btn-sell"><span>${loc.where === 'board' && G.phase !== 'prep' ? '전투 중 판매 불가' : `판매 +${S.sellPrice(u)}`}</span></button></div>`;
 }
 
@@ -811,7 +814,7 @@ function dpsListHTML(report, metricKey, cls) {
     const def = UNIT_BY_KEY[r.key];
     const val = r[metricKey];
     const w = val > 0 ? Math.max(4, Math.round((val / max) * 100)) : 0;
-    return `<li><img src="${portraitURL(def, 40)}" alt=""><div class="dps-info"><div class="dps-top"><span class="dps-nm">${r.name}${r.star > 1 ? ` <i class="st">${stars(r.star)}</i>` : ''}</span><b class="dps-val">${val.toLocaleString()}</b></div><div class="dps-bar"><i class="${cls}" style="width:${w}%"></i></div></div></li>`;
+    return `<li><img src="${portraitURL(def, 40)}" alt=""><div class="dps-info"><div class="dps-top"><span class="dps-nm">${escapeHTML(r.name)}${r.star > 1 ? ` <i class="st">${stars(r.star)}</i>` : ''}</span><b class="dps-val">${val.toLocaleString()}</b></div><div class="dps-bar"><i class="${cls}" style="width:${w}%"></i></div></div></li>`;
   }).join('');
 }
 

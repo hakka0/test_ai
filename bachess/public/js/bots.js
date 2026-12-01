@@ -34,7 +34,10 @@ function drawKey(level) {
   const odds = SHOP_ODDS[level];
   let x = Math.random() * 100, cost = 1;
   for (let i = 0; i < 5; i++) { if ((x -= odds[i]) < 0) { cost = i + 1; break; } }
-  return pick(UNITS.filter((u) => u.cost === cost)).key;
+  const candidates = UNITS.filter((u) => u.cost === cost);
+  if (candidates.length) return pick(candidates).key;
+  const cheapest = Math.min(...UNITS.map((unit) => unit.cost));
+  return pick(UNITS.filter((unit) => unit.cost === cheapest)).key;
 }
 function mergeAll(b) {
   for (let guard = 0; guard < 8; guard++) {

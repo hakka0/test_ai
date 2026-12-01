@@ -1,3 +1,6 @@
+import unitEdits from './unit-edits.js';
+import { describeRules } from './rule-schema.js';
+
 // 게임 데이터: 학생, 역할, 무기, 장비, 시너지, 적 웨이브
 export const PC_MODE = globalThis.matchMedia?.('(hover: hover) and (pointer: fine)').matches ?? true;
 export const COLS = PC_MODE ? 8 : 9;
@@ -48,7 +51,7 @@ function student(def, imageKey, name = def.name) {
   if (!PC_MODE || !imageKey) return def;
   return { ...def, imageKey, name };
 }
-export const UNITS = [
+export const DEFAULT_UNITS = [
   // ★1 코스트
   student({ key: 'serika',  name: '세리카',  school: 'abydos',     role: 'dealer',  weapon: 'SMG', cost: 1, hair: '#2b2b3a', eye: '#e8a43a', style: 'twin',  acc: 'ears',    halo: '#ffe56b', outfit: ['#f4f7fb', '#e8a43a'],
     skill: { name: '와일드 러시', type: 'buff', scope: 'self', as: 0.7, dur: 4, mana: [30, 70] } }, 'izuna', '이즈나'),
@@ -103,6 +106,12 @@ export const UNITS = [
   student({ key: 'nagisa',  name: '나기사',  school: 'trinity',    role: 'support', weapon: 'HG',  cost: 5, hair: '#f6f0d8', eye: '#6ab0e8', style: 'long',  acc: 'ribbon',  halo: '#fff2a0', outfit: ['#f6f3ea', '#8ab8e8'],
     skill: { name: '티 파티', type: 'heal', amt: 0, atkMult: 0, pct: 0.28, count: 0, shield: 0.12, mana: [50, 100] } }),
 ];
+export function pcUnitsWith(edits) {
+  const units = new Map(DEFAULT_UNITS.map((unit) => [unit.key, unit]));
+  for (const [key, patch] of Object.entries(edits)) units.set(key, { ...units.get(key), ...patch, key });
+  return Array.from(units.values());
+}
+export const UNITS = PC_MODE ? pcUnitsWith(unitEdits) : DEFAULT_UNITS;
 export const UNIT_BY_KEY = Object.fromEntries(UNITS.map((u) => [u.key, u]));
 export const POOL_SIZE = [22, 18, 15, 12, 9];
 
@@ -128,12 +137,13 @@ export function baseStats(def, star) {
   const w = WEAPONS[def.weapon];
   const cm = COST_MULT[def.cost - 1];
   const sm = STAR_MULT[star - 1];
+  const stats = def.stats ?? {};
   return {
-    hp: Math.round(r.hp * cm * sm),
-    atk: Math.round(r.atk * cm * sm * w.atk * 10) / 10,
-    as: Math.round(r.as * w.as * 100) / 100,
-    def: r.def,
-    range: w.range,
+    hp: Math.round(stats.hp === undefined ? r.hp * cm * sm : stats.hp * sm),
+    atk: Math.round((stats.atk === undefined ? r.atk * cm * sm * w.atk : stats.atk * sm) * 10) / 10,
+    as: stats.as ?? Math.round(r.as * w.as * 100) / 100,
+    def: stats.def ?? r.def,
+    range: stats.range ?? w.range,
     manaMax: def.skill.mana[1],
     mana0: def.skill.mana[0],
   };
@@ -145,6 +155,7 @@ export function skillDesc(def, star = 1) {
   const f = (v) => Math.round(v * 100) + '%';
   const n = (v) => Math.round(v);
   switch (s.type) {
+    case 'rules': return describeRules(s.rules);
     case 'burst': return `대상에게 공격력의 <b>${f(s.mult * p)}</b> 피해를 주는 강력한 일격을 가한다.`;
     case 'barrage': return `사거리 내 적에게 공격력의 <b>${f(s.mult * p)}</b> 피해의 탄환을 <b>${s.shots}발</b> 연속 사격한다.`;
     case 'blast': return `대상 주변 ${s.r}칸에 공격력의 <b>${f(s.mult * p)}</b> 폭발 피해를 준다.` + (s.selfPct ? ` 자신도 최대 체력 ${f(s.selfPct * p)}의 배리어를 얻는다.` : '') + (s.taunt ? ` ${s.taunt}초간 적의 시선을 끈다.` : '');
@@ -153,8 +164,14 @@ export function skillDesc(def, star = 1) {
       return `${who} 최대 체력의 <b>${f(s.pct * p)}</b>${s.flat ? ` + ${n(s.flat * p)}` : ''}만큼 <b>배리어</b>를 ${s.dur}초간 부여한다.` + (s.taunt ? ` ${s.taunt}초간 적의 공격을 도발한다.` : '');
     }
     case 'heal': {
-      if (s.pct) return `모든 아군의 체력을 최대 체력의 <b>${f(s.pct * p)}</b>만큼 회복하고 ${f(s.shield * p)} 배리어를 부여한다.`;
-      return `체력이 가장 낮은 아군 <b>${s.count}명</b>을 <b>${n((s.amt + 0) * p)}</b> + 공격력의 ${f(s.atkMult * p)}만큼 회복한다.`;
+      if (!PC_MODE) {
+        if (s.pct) return `모든 아군의 체력을 최대 체력의 <b>${f(s.pct * p)}</b>만큼 회복하고 ${f(s.shield * p)} 배리어를 부여한다.`;
+        return `체력이 가장 낮은 아군 <b>${s.count}명</b>을 <b>${n((s.amt + 0) * p)}</b> + 공격력의 ${f(s.atkMult * p)}만큼 회복한다.`;
+      }
+      const who = s.count ? `체력이 가장 낮은 아군 <b>${s.count}명</b>` : '모든 아군';
+      const amount = s.pct ? `대상 최대 체력의 <b>${f(s.pct * p)}</b>` : `<b>${n(s.amt * p)}</b> + 공격력의 ${f(s.atkMult * p)}`;
+      const shield = s.shield ? ` 대상 최대 체력의 ${f(s.shield * p)}만큼 배리어도 부여한다.` : '';
+      return `${who}의 체력을 ${amount}만큼 회복한다.${shield}`;
     }
     case 'buff': {
       const sc = s.scope === 'self' ? '자신의' : s.scope === 'team' ? '모든 아군의' : `주변 ${s.r}칸 아군의`;

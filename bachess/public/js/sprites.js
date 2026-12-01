@@ -138,6 +138,14 @@ const PC_ART_VERSION = '20261117-v1';
 const PC_ART_CACHE = `bachess-pc-art:${new URL('../', import.meta.url).pathname}:${PC_ART_VERSION}`;
 
 function unitArtURL(key) { return new URL(`${key}.png`, artRoot); }
+function customArtURL(file) { return new URL(`../units/custom/${file}`, import.meta.url); }
+
+function unitSheetURL(def) {
+  return def.sheet ? customArtURL(def.sheet) : def.imageKey && unitArtURL(def.imageKey);
+}
+function unitPortraitURL(def) {
+  return def.portrait ? customArtURL(def.portrait) : def.imageKey && unitArtURL(`icons/${def.imageKey}`);
+}
 function weaponArtURL(type) { return new URL(`../units/weapons/${type.toLowerCase()}.png`, import.meta.url); }
 
 function sheetFrame(image, index) {
@@ -183,14 +191,17 @@ async function loadPcAsset(cache, url, prepare, onMiss) {
 
 export async function preloadPcArt({ onMiss, onProgress }) {
   if (!PC_MODE) return;
-  const keys = [...new Set(UNITS.map((unit) => unit.imageKey).filter(Boolean))];
+  const artFor = (field, getURL) => new Map(UNITS.flatMap((unit) => {
+    const key = unit[field] ?? unit.imageKey;
+    return key ? [[key, getURL(unit)]] : [];
+  }));
   const jobs = [
-    ...keys.map((key) => [unitArtURL(key), (image) => {
+    ...Array.from(artFor('sheet', unitSheetURL), ([key, url]) => [url, (image) => {
       const size = UNIT_SOURCE_FRAME_SIZE;
       if (image.width !== size * 3 || image.height !== size * 2) throw new Error('Invalid unit sprite sheet size');
       sheets.set(key, { frames: Array.from({ length: 6 }, (_, i) => sheetFrame(image, i)) });
     }]),
-    ...keys.map((key) => [unitArtURL(`icons/${key}`), (image) => {
+    ...Array.from(artFor('portrait', unitPortraitURL), ([key, url]) => [url, (image) => {
       pcPortraits.set(key, bitmapCanvas(image).toDataURL('image/png'));
     }]),
     ...Object.keys(WEAPONS).map((type) => [weaponArtURL(type), (image) => {
@@ -241,13 +252,14 @@ export function facesAway(aim) {
 }
 
 export function getImportedSprite(def, aim) {
-  if (!def.imageKey) return;
-  let sheet = sheets.get(def.imageKey);
+  const key = def.sheet ?? def.imageKey;
+  if (!key) return;
+  let sheet = sheets.get(key);
   if (!sheet) {
     const image = new Image();
-    image.src = unitArtURL(def.imageKey).href;
+    image.src = unitSheetURL(def).href;
     sheet = { image, frames: [], ready: false };
-    sheets.set(def.imageKey, sheet);
+    sheets.set(key, sheet);
     image.decode().then(() => { sheet.ready = true; }, () => {});
   }
   const { image, frames } = sheet;
@@ -314,7 +326,8 @@ export function drawWeapon(ctx, type) {
 // ---------- 초상화 / 아이콘 (data URL 캐시) ----------
 const urlCache = new Map();
 export function portraitURL(def, size = 96) {
-  if (def.imageKey) return pcPortraits.get(def.imageKey) ?? unitArtURL(`icons/${def.imageKey}`).href;
+  const key = def.portrait ?? def.imageKey;
+  if (key) return pcPortraits.get(key) ?? unitPortraitURL(def).href;
   const k = 'p:' + def.key + size;
   if (urlCache.has(k)) return urlCache.get(k);
   const src = getSprite(def);
