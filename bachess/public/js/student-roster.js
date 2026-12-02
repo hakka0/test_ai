@@ -21,24 +21,17 @@ function effectFromPlan([kind, value, second, third, fourth]) {
     case 'damage': return { kind, amount: 0, attack: value, ...second };
     case 'healthDamage': return { kind, attack: value, high: second };
     case 'heal': return { kind, amount: value, percent: second ?? 0, edgeBonus: third };
-    case 'shield': return { kind, amount: value, percent: second, duration: third, refund: fourth };
-    case 'mana': return { kind, amount: value };
-    case 'cleanse':
-    case 'reload': return { kind };
+    case 'shield': return { kind, ...value };
+    case 'cleanse': return { kind };
     case 'stun':
     case 'taunt': return { kind, duration: value };
     case 'focus': return { kind, duration: value };
     case 'adjust': return { kind, stat: value, percent: second, duration: third, ...fourth };
-    case 'deploy':
     case 'periodic':
     case 'aura':
-    case 'control':
-    case 'manaDiscount':
-    case 'attackForm':
-    case 'charge': return { kind, ...value };
+    case 'control': return { kind, ...value };
     case 'healOnHit': return { kind, amount: value, duration: second };
     case 'strain': return { kind, percent: value, basis: second };
-    case 'move': return { kind, motion: value, distance: second };
     case 'mark': return { kind, mode: value, percent: second, attack: third, duration: fourth };
     default: throw new Error(`Unknown student ability effect: ${kind}`);
   }
@@ -79,10 +72,8 @@ function buildStep(student, plan, index, weapon) {
 
 function skillFor(student, weapon) {
   const { ability } = student;
-  const rules = [...(ability.variants ?? []), ability, ...(ability.passives ?? [])].map((plan) => {
-    const rule = { ...newRule(), trigger: plan.trigger ?? 'manaFull', cooldown: plan.cooldown ?? 1.5,
-      conditions: [...(plan.conditions ?? [])], display: plan.display ?? 'cast', fullManaCost: plan.manaCost ?? 0 };
-    if (plan.interval) rule.interval = plan.interval;
+  const rules = [...(ability.variants ?? []), ability].map((plan) => {
+    const rule = { ...newRule(), cooldown: 1.5, conditions: [...(plan.conditions ?? [])] };
     rule.steps = plan.steps.map((step, index) => buildStep(student, step, index, weapon));
     if (rule.steps[0].target.team === 'enemy' && !rule.conditions.some((condition) => condition.kind === 'areaTargets')) {
       rule.conditions.push({ kind: 'areaTargets', count: 1 });
@@ -108,7 +99,7 @@ export function createPcStudentRoster(schools, weapons, appearance) {
     weapon, [median(stats.map(([hp]) => hp)), median(stats.map(([, attack]) => attack))],
   ]));
 
-  return PC_STUDENTS.map(({ key, slug, art, studentId, name, nameEn, armor, damageType, school, role, weapon, cost, sourceStats, ability, visual }) => {
+  return PC_STUDENTS.map(({ key, slug, art, studentId, name, nameEn, school, role, weapon, cost, sourceStats, ability, visual }) => {
     const [hp, attack, defense] = sourceStats;
     const [hpBase, attackBase] = baselines.get(weapon);
     const profile = weapons[weapon];
@@ -117,7 +108,7 @@ export function createPcStudentRoster(schools, weapons, appearance) {
       hair: fallback?.hair ?? '#48557a', eye: fallback?.eye ?? '#58a8d8',
       style: fallback?.style ?? 'long', acc: fallback?.acc ?? 'none',
       halo: fallback?.halo ?? '#9ad0ff', outfit: fallback?.outfit ?? ['#f4f7fb', schools[school].color],
-      key, studentId, name, nameEn, armor, damageType, weapon, school, role, cost,
+      key, studentId, name, nameEn, weapon, school, role, cost,
       ...(art === 'toon' ? { imageKey: slug } : { expansionArt: slug }),
       stats: {
         hp: Math.round(600 * hp / hpBase),
@@ -126,7 +117,7 @@ export function createPcStudentRoster(schools, weapons, appearance) {
         range: profile.range,
         as: profile.as,
       },
-      skill: skillFor({ slug, ability, visual }, profile),
+      skill: skillFor({ ability, visual }, profile),
     };
   });
 }

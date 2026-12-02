@@ -1,7 +1,7 @@
 // PVP 봇: 상점/경제/배치/장비 AI, 매치메이킹, 순위 계산 (DOM 의존 없음)
 import {
   UNITS, UNIT_BY_KEY, SHOP_ODDS, XP_NEED, MAX_LEVEL, COLS, CENTER_COLS, FRONT_ROWS, BACK_ROWS,
-  COMP_KEYS, COST_MULT, STAR_MULT, ITEMS, combine, dropsFor, BENCH_SIZE,
+  REWARD_KEYS, COST_MULT, STAR_MULT, ITEMS, combine, dropsFor, BENCH_SIZE,
 } from './data.js';
 import { simulateMatch } from './sim.js';
 
@@ -37,7 +37,7 @@ function drawKey(level) {
   const candidates = UNITS.filter((u) => u.cost === cost);
   if (candidates.length) return pick(candidates).key;
   const cheapest = Math.min(...UNITS.map((unit) => unit.cost));
-  return pick(UNITS.filter((unit) => unit.cost === cheapest)).key;
+  return pick(UNITS.filter((unit) => unit.cost === cheapest))?.key;
 }
 function mergeAll(b) {
   for (let guard = 0; guard < 8; guard++) {
@@ -90,7 +90,8 @@ export function botPrep(b, round) {
   while (b.level < targetLv && b.gold - 4 >= reserve) { b.gold -= 4; addXp(b, 4); }
   const maxRolls = round < 3 ? 1 : Math.floor(2 + b.skill * 5);
   for (let roll = 0; roll <= maxRolls; roll++) {
-    const shop = [0, 1, 2, 3, 4].map(() => drawKey(b.level)).sort((x, y) => desire(b, UNIT_BY_KEY[y]) - desire(b, UNIT_BY_KEY[x]));
+    const shop = [0, 1, 2, 3, 4].map(() => drawKey(b.level)).filter(Boolean)
+      .sort((x, y) => desire(b, UNIT_BY_KEY[y]) - desire(b, UNIT_BY_KEY[x]));
     for (const key of shop) {
       const def = UNIT_BY_KEY[key];
       const owned = b.units.some((u) => u.key === key);
@@ -115,12 +116,13 @@ function equipBot(b) {
   for (const it of b.inv.slice()) {
     const info = ITEMS[it];
     const role = info.tier === 1 ? pref[it] : 'dealer';
-    let cands = board.filter((u) => UNIT_BY_KEY[u.key].role === role && (u.items.length < 3 || u.items.some((k) => ITEMS[k].tier === 1)));
-    if (!cands.length) cands = board.filter((u) => u.items.length < 3 || u.items.some((k) => ITEMS[k].tier === 1));
-    if (!cands.length) break;
+    const canEquip = (u) => u.items.length < 3 || u.items.some((k) => combine(it, k));
+    let cands = board.filter((u) => UNIT_BY_KEY[u.key].role === role && canEquip(u));
+    if (!cands.length) cands = board.filter(canEquip);
+    if (!cands.length) continue;
     const u = cands.sort((x, y) => y.items.length - x.items.length || power(y) - power(x))[0];
-    const j = info.tier === 1 ? u.items.findIndex((k) => ITEMS[k].tier === 1) : -1;
-    if (j >= 0 && combine(it, u.items[j])) u.items[j] = combine(it, u.items[j]).key;
+    const j = info.tier === 1 ? u.items.findIndex((k) => combine(it, k)) : -1;
+    if (j >= 0) u.items[j] = combine(it, u.items[j]).key;
     else if (u.items.length < 3) u.items.push(it);
     else continue;
     b.inv.splice(b.inv.indexOf(it), 1);
@@ -162,8 +164,8 @@ export function applyResult(p, win, dmg, round) {
     const sk = Math.abs(p.streak);
     p.gold += 5 + Math.min(5, Math.floor(p.gold / 10)) + (sk >= 6 ? 3 : sk >= 4 ? 2 : sk >= 2 ? 1 : 0) + (win ? 1 : 0);
     addXp(p, 2);
-    const n = dropsFor(round);
-    for (let i = 0; i < n && p.inv.length < 10; i++) p.inv.push(pick(COMP_KEYS));
+    const n = REWARD_KEYS.length ? dropsFor(round) : 0;
+    for (let i = 0; i < n && p.inv.length < 10; i++) p.inv.push(pick(REWARD_KEYS));
   }
   if (p.hp <= 0 && p.alive) { p.alive = false; p.elimRound = round; }
 }

@@ -1,6 +1,9 @@
+import loadoutEdits from './loadout-edits.js';
+import { buildLoadout } from './loadout.js';
 import unitEdits from './unit-edits.js';
-import { describeRules } from './rule-schema.js';
+import { describeRules, normalizeLegacyRuleEffect } from './rule-schema.js';
 import { createPcStudentRoster } from './student-roster.js';
+export { synergyMatches } from './loadout.js';
 
 // 게임 데이터: 학생, 역할, 무기, 장비, 시너지, 적 웨이브
 export const PC_MODE = globalThis.matchMedia?.('(hover: hover) and (pointer: fine)').matches ?? true;
@@ -130,19 +133,27 @@ const LEGACY_UNITS = [
 export const DEFAULT_UNITS = PC_MODE
   ? createPcStudentRoster(SCHOOLS, WEAPONS, new Map(LEGACY_UNITS.map((unit) => [unit.key, unit])))
   : LEGACY_UNITS;
+export const PC_CATALOG_DELETION = true;
 
 export function pcUnitsWith(edits) {
+  const { $deleted = [], ...patches } = edits;
   const units = new Map(DEFAULT_UNITS.map((unit) => [unit.key, unit]));
-  for (const [key, patch] of Object.entries(edits)) {
+  for (const [key, patch] of Object.entries(patches)) {
     // Old PC catalog entries sometimes displayed a different student's name and artwork.
     const legacy = LEGACY_UNITS.find((unit) => unit.key === key);
     const oldDisplayKey = legacy?.imageKey;
     const matchesOldDisplay = oldDisplayKey && oldDisplayKey !== key && units.get(key)?.name !== legacy.name
       && patch.name === legacy.name && patch.school === legacy.school && patch.weapon === legacy.weapon && units.has(oldDisplayKey);
-    if (matchesOldDisplay && Object.hasOwn(edits, oldDisplayKey)) continue;
+    if (matchesOldDisplay && Object.hasOwn(patches, oldDisplayKey)) continue;
     const destination = matchesOldDisplay ? oldDisplayKey : key;
-    units.set(destination, { ...units.get(destination), ...patch, key: destination });
+    const saved = patch.skill?.type === 'rules' && Array.isArray(patch.skill.rules)
+      ? { ...patch, skill: { ...patch.skill, rules: patch.skill.rules.map((rule) => ({
+        ...rule, steps: rule.steps.map((step) => ({ ...step, effects: step.effects.map(normalizeLegacyRuleEffect) })),
+      })) } }
+      : patch;
+    units.set(destination, { ...units.get(destination), ...saved, key: destination });
   }
+  for (const key of $deleted) units.delete(key);
   return Array.from(units.values());
 }
 export const UNITS = PC_MODE ? pcUnitsWith(unitEdits) : DEFAULT_UNITS;
@@ -189,7 +200,7 @@ export function skillDesc(def, star = 1) {
   const f = (v) => Math.round(v * 100) + '%';
   const n = (v) => Math.round(v);
   switch (s.type) {
-    case 'rules': return describeRules(s.rules);
+    case 'rules': return describeRules(s.rules, p);
     case 'burst': return `대상에게 공격력의 <b>${f(s.mult * p)}</b> 피해를 주는 강력한 일격을 가한다.`;
     case 'barrage': return `사거리 내 적에게 공격력의 <b>${f(s.mult * p)}</b> 피해의 탄환을 <b>${s.shots}발</b> 연속 사격한다.`;
     case 'blast': return `대상 주변 ${s.r}칸에 공격력의 <b>${f(s.mult * p)}</b> 폭발 피해를 준다.` + (s.selfPct ? ` 자신도 최대 체력 ${f(s.selfPct * p)}의 배리어를 얻는다.` : '') + (s.taunt ? ` ${s.taunt}초간 적의 시선을 끈다.` : '');
@@ -220,19 +231,12 @@ export function skillDesc(def, star = 1) {
 }
 
 // ---------- 장비 ----------
-export const COMPONENTS = {
+const DEFAULT_COMPONENTS = {
   mag:    { name: '확장 탄창',     desc: '공격 속도 +20%', stats: { asPct: 0.2 },  color: '#f2b233', glyph: 'mag' },
   barrel: { name: '강화 총열',     desc: '공격력 +18%',    stats: { atkPct: 0.18 }, color: '#e2505c', glyph: 'barrel' },
   vest:   { name: '방탄 조끼',     desc: '체력 +220',      stats: { hp: 220 },     color: '#4fbf6a', glyph: 'vest' },
   plate:  { name: '방어 플레이트', desc: '방어력 +10%',    stats: { def: 0.10 },   color: '#3d8df0', glyph: 'plate' },
   cell:   { name: '에너지 셀',     desc: '시작 마나 +20',  stats: { mana0: 20 },   color: '#a45ce6', glyph: 'cell' },
-};
-export const COMP_KEYS = Object.keys(COMPONENTS);
-
-const mergeStats = (a, b) => {
-  const o = { ...a };
-  for (const k in b) o[k] = (o[k] || 0) + b[k];
-  return o;
 };
 const RECIPES_RAW = [
   ['mag', 'mag',       '속사 개조총',     '공격 속도 +50%',                                    { asPct: 0.5 }],
@@ -251,21 +255,16 @@ const RECIPES_RAW = [
   ['vest', 'cell',     '재생 모듈',       '체력 +220, 시작 마나 +20, 초당 체력 2% 회복',       { hp: 220, mana0: 20, regen: 0.02 }],
   ['plate', 'cell',    '에너지 배리어',   '방어력 +10%, 시작 마나 +20, 피격 시 마나 +100%',    { def: 0.1, mana0: 20, hitMana: 1.0 }],
 ];
-export const RECIPES = {};          // "a+b" -> item
-export const ITEMS = {};            // key -> item
-for (const k of COMP_KEYS) ITEMS[k] = { key: k, tier: 1, ...COMPONENTS[k] };
+const DEFAULT_ITEMS = Object.fromEntries(Object.entries(DEFAULT_COMPONENTS).map(([key, item]) =>
+  [key, { key, tier: 1, type: 'component', ...item }]));
 for (const [a, b, name, desc, stats] of RECIPES_RAW) {
   const key = a === b ? a + '2' : a + '_' + b;
-  const color = COMPONENTS[a].color;
-  const it = { key, tier: 2, name, desc, stats, parts: [a, b], color, color2: COMPONENTS[b].color };
-  ITEMS[key] = it;
-  RECIPES[a + '+' + b] = it; RECIPES[b + '+' + a] = it;
+  DEFAULT_ITEMS[key] = { key, tier: 2, type: 'recipe', name, desc, stats, parts: [a, b] };
 }
-export function combine(a, b) { return RECIPES[a + '+' + b] || null; }
 
 // ---------- 시너지 ----------
 // scope: 'school' | 'role' | 'team'
-export const SYNERGIES = {
+const DEFAULT_SYNERGIES = {
   abydos: { name: '아비도스', kind: 'school', color: SCHOOLS.abydos.color, tiers: [2, 4], desc: '사막의 끈기',
     effects: [ { text: '아비도스 학생 체력 +20%', stats: { hpPct: 0.2 } }, { text: '아비도스 학생 체력 +40%, 방어력 +10%', stats: { hpPct: 0.4, def: 0.1 } } ] },
   gehenna: { name: '게헨나', kind: 'school', color: SCHOOLS.gehenna.color, tiers: [2, 4], desc: '무법의 화력',
@@ -281,7 +280,42 @@ export const SYNERGIES = {
   support: { name: '서포터', kind: 'role', color: ROLES.support.color, tiers: [2, 3], desc: '전술 지원', teamWide: true,
     effects: [ { text: '모든 아군 시작 마나 +10', stats: { mana0: 10 } }, { text: '모든 아군 시작 마나 +25, 초당 체력 1.5% 회복', stats: { mana0: 25, regen: 0.015 } } ] },
 };
-export const SYNERGY_ORDER = ['abydos', 'gehenna', 'trinity', 'millennium', 'tank', 'dealer', 'support'];
+const schoolBonuses = {
+  hyakkiyako: [[2, { asPct: 0.10 }], [4, { asPct: 0.23, crit: 0.08 }]],
+  redwinter: [[2, { hpPct: 0.12 }], [4, { hpPct: 0.24, regen: 0.008 }]],
+  arius: [[2, { atkPct: 0.10 }], [4, { atkPct: 0.20, pen: 0.12 }]],
+  shanhaijing: [[2, { regen: 0.008 }], [4, { regen: 0.016, hpPct: 0.12 }]],
+  valkyrie: [[2, { def: 0.07 }], [4, { def: 0.14, hpPct: 0.12 }]],
+  wildhunt: [[2, { skillAmp: 0.12 }], [4, { skillAmp: 0.24, critDmg: 0.2 }]],
+  srt: [[2, { atkPct: 0.10 }], [4, { atkPct: 0.20, range: 1 }]],
+  highlander: [[2, { asPct: 0.12 }], [3, { asPct: 0.24, atkPct: 0.10 }]],
+  tokiwadai: [[2, { skillAmp: 0.16, crit: 0.08 }]],
+  sakugawa: [[1, { crit: 0.06 }]],
+  other: [[1, { hpPct: 0.06 }]],
+};
+
+for (const [key, synergy] of Object.entries(DEFAULT_SYNERGIES)) {
+  Object.assign(synergy, { key, group: key, teamWide: synergy.teamWide ?? false });
+}
+
+const noLoadoutEdits = { items: {}, synergies: {} };
+const baseLoadout = { items: DEFAULT_ITEMS, synergies: DEFAULT_SYNERGIES };
+const pcSynergies = Object.fromEntries(Object.entries(schoolBonuses).map(([key, tiers]) => [key, {
+  name: SCHOOLS[key]?.name, color: SCHOOLS[key]?.color, kind: 'school', group: key, teamWide: false,
+  tiers: tiers.map(([count, stats]) => ({ count, stats })),
+}]));
+
+export function pcLoadoutWith(edits, units = UNITS) {
+  return buildLoadout(baseLoadout, {
+    items: edits.items, synergies: { ...pcSynergies, ...edits.synergies },
+  }, SCHOOLS, ROLES, units, MAX_LEVEL);
+}
+
+const loadout = PC_MODE ? pcLoadoutWith(loadoutEdits) : buildLoadout(baseLoadout, noLoadoutEdits, SCHOOLS, ROLES, UNITS, MAX_LEVEL);
+export const { items: ITEMS, components: COMPONENTS, recipes: RECIPES, synergies: SYNERGIES, rewards: REWARD_KEYS } = loadout;
+export const COMP_KEYS = Object.keys(COMPONENTS);
+export const SYNERGY_ORDER = Object.keys(SYNERGIES);
+export function combine(a, b) { return RECIPES[a + '+' + b] || null; }
 
 // ---------- 적 ----------
 export const ENEMY_TYPES = {

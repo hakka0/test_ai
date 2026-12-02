@@ -1,7 +1,7 @@
 // 게임 상태, 경제, 상점, 합성, 장비 로직
 import {
   UNITS, UNIT_BY_KEY, POOL_SIZE, SHOP_ODDS, XP_NEED, MAX_LEVEL, BENCH_SIZE, COLS, SIDE_ROWS, CENTER_COLS, FRONT_ROWS, BACK_ROWS,
-  MAX_ROUND, ITEMS, COMP_KEYS, combine, dropsFor, SYNERGIES, SYNERGY_ORDER, PC_MODE,
+  MAX_ROUND, ITEMS, COMP_KEYS, REWARD_KEYS, combine, dropsFor, SYNERGIES, SYNERGY_ORDER, PC_MODE,
 } from './data.js';
 import { buildPlayerBattlers, buildEnemyBattlers, buildTeamBattlers, Battle, calcSynergies } from './sim.js';
 import {
@@ -43,7 +43,7 @@ export function newGame(mode = 'pvp') {
   });
   for (const u of UNITS) G.pool[u.key] = POOL_SIZE[u.cost - 1];
   // 시작 장비 1개
-  G.inv.push(COMP_KEYS[(Math.random() * COMP_KEYS.length) | 0]);
+  if (COMP_KEYS.length) G.inv.push(COMP_KEYS[(Math.random() * COMP_KEYS.length) | 0]);
   rollShop(true);
   if (mode === 'pvp') {
     G.players = [makePlayer(0, '나', false, 1), ...makeBots()];
@@ -275,7 +275,7 @@ export function equip(invIdx, loc) {
   const it = ITEMS[key];
   // 조합: 이미 가진 기본 장비와 합치기
   if (it.tier === 1) {
-    const j = u.items.findIndex((k) => ITEMS[k].tier === 1);
+    const j = u.items.findIndex((k) => combine(key, k));
     if (j >= 0) {
       const res = combine(key, u.items[j]);
       if (res) {
@@ -310,8 +310,8 @@ export function combineInv(i, j) {
   return true;
 }
 function giveItem() {
-  if (G.inv.length >= 10) return null;
-  const k = COMP_KEYS[(Math.random() * COMP_KEYS.length) | 0];
+  if (G.inv.length >= 10 || !REWARD_KEYS.length) return null;
+  const k = REWARD_KEYS[(Math.random() * REWARD_KEYS.length) | 0];
   G.inv.push(k); return k;
 }
 

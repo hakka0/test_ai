@@ -1,6 +1,6 @@
 // DOM UI: 상점, 벤치, 시너지, 툴팁, 모달, 드래그 앤 드롭
 import {
-  UNITS, UNIT_BY_KEY, SCHOOLS, ROLES, WEAPONS, ITEMS, COMP_KEYS, COMPONENTS, combine, COST_COLORS, SYNERGIES, SYNERGY_ORDER,
+  UNITS, UNIT_BY_KEY, SCHOOLS, ROLES, WEAPONS, ITEMS, COMP_KEYS, COMPONENTS, combine, COST_COLORS, SYNERGIES, SYNERGY_ORDER, synergyMatches,
   skillDesc, MAX_ROUND, describeWave, ENEMY_TYPES, BENCH_SIZE, COLS, ROWS, SIDE_ROWS, CW, CH, BOARD_W, BOARD_H, XP_NEED, MAX_LEVEL, PC_MODE, SHOP_ODDS,
 } from './data.js';
 import { computeUnitStats, buildTeamBattlers, FEVER_AT } from './sim.js';
@@ -88,22 +88,27 @@ function unitTipHTML(def, star, items, battler) {
     h += `<h5>스킬</h5><div class="sk"><span class="t">${escapeHTML(skill.name)}</span>${desc ? '<br>' + desc : ''}</div>`;
   }
   if (items && items.length) {
-    h += `<h5>장비</h5>` + items.map((k) => `<div>· <b>${ITEMS[k].name}</b> — ${ITEMS[k].desc}</div>`).join('');
+    h += `<h5>장비</h5>` + items.map((k) => `<div>· <b>${escapeHTML(ITEMS[k].name)}</b> — ${escapeHTML(ITEMS[k].desc)}</div>`).join('');
   }
   return h;
 }
 function synergyMembers(key) {
-  const field = SYNERGIES[key].kind === 'school' ? 'school' : 'role';
-  return UNITS.filter((unit) => unit[field] === key);
+  return UNITS.filter((unit) => synergyMatches(SYNERGIES[key], unit));
+}
+
+function synergyIcon(synergy) {
+  if (synergy.kind === 'school') return SCHOOLS[synergy.group].letter;
+  if (synergy.kind === 'role') return roleIconSVG(synergy.group);
+  return escapeHTML(Array.from(synergy.name)[0]);
 }
 
 function synTipHTML(key) {
   const sy = SYNERGIES[key];
   const { counts, active } = S.synergyNow();
   const status = PC_MODE && active[key] < 0 ? '배치 · 미발동' : '활성';
-  let h = `<h4>${sy.name}  <span style="font-size:13px;color:#fff">${counts[key]}명 ${status}</span></h4><div class="hint" style="margin:0 0 4px">${sy.desc}</div>`;
+  let h = `<h4>${escapeHTML(sy.name)}  <span style="font-size:13px;color:#fff">${counts[key]}명 ${status}</span></h4><div class="hint" style="margin:0 0 4px">${escapeHTML(sy.desc)}</div>`;
   sy.tiers.forEach((t, i) => {
-    h += `<div class="tier ${active[key] >= i ? 'on' : ''}"><b>${t}명</b> — ${sy.effects[i].text}</div>`;
+    h += `<div class="tier ${active[key] >= i ? 'on' : ''}"><b>${t}명</b> — ${escapeHTML(sy.effects[i].text)}</div>`;
   });
   const members = synergyMembers(key);
   const own = new Set(S.placedUnits().map((p) => p.def.key));
@@ -115,12 +120,19 @@ function synTipHTML(key) {
 }
 function itemTipHTML(key) {
   const it = ITEMS[key];
-  let h = `<h4>${it.name}</h4><div>${it.desc}</div>`;
-  if (it.tier === 2) {
-    h += `<h5>조합법</h5><div class="parts"><img src="${itemURL(it.parts[0], 34)}"> + <img src="${itemURL(it.parts[1], 34)}"></div><div class="hint">${COMPONENTS[it.parts[0]].name} + ${COMPONENTS[it.parts[1]].name}</div>`;
+  let h = `<h4>${escapeHTML(it.name)}</h4><div>${escapeHTML(it.desc)}</div>`;
+  if (it.parts) {
+    h += `<h5>조합법</h5><div class="parts"><img src="${itemURL(it.parts[0], 34)}"> + <img src="${itemURL(it.parts[1], 34)}"></div><div class="hint">${escapeHTML(COMPONENTS[it.parts[0]].name)} + ${escapeHTML(COMPONENTS[it.parts[1]].name)}</div>`;
+  } else if (it.tier === 1) {
+    const recipes = COMP_KEYS.flatMap((k) => {
+      const result = combine(key, k);
+      return result ? [`<div>· ${escapeHTML(COMPONENTS[k].name)} → <b>${escapeHTML(result.name)}</b></div>`] : [];
+    });
+    h += recipes.length
+      ? `<h5>조합 가능한 장비</h5>${recipes.join('')}<div class="hint">조합할 수 있는 기본 장비 위에 놓으면 합쳐집니다.</div>`
+      : '<div class="hint">등록된 조합이 없습니다.</div>';
   } else {
-    h += `<h5>조합 가능한 장비</h5>` + COMP_KEYS.map((k) => { const r = combine(key, k); return `<div>· ${COMPONENTS[k].name} → <b>${r.name}</b></div>`; }).join('');
-    h += `<div class="hint">다른 기본 장비 위로 드래그하거나, 이미 기본 장비를 가진 학생에게 장착하면 자동 조합됩니다.</div>`;
+    h += '<div class="hint">라운드 보상으로 획득합니다.</div>';
   }
   return h;
 }
@@ -194,7 +206,7 @@ function tipHTMLFor(spec) {
     case 'inv': { const k = G.inv[+arg]; return k ? itemTipHTML(k) : null; }
     case 'eq': { const [uid, idx] = arg.split(':'); const loc = S.locOfUid(+uid); if (!loc) return null; const k = S.getUnit(loc).items[+idx]; return k ? itemTipHTML(k) + '<div class="hint">클릭하면 보관함으로 되돌립니다.</div>' : null; }
     case 'enemy': return `<h4>${ENEMY_TYPES[arg].name}</h4>${ENEMY_TYPES[arg].boss ? '<b>보스</b> — 체력이 매우 높고 강력한 스킬을 사용합니다.' : '헬멧단 소속 적. 역할: ' + ROLES[ENEMY_TYPES[arg].role].name + ' · ' + WEAPONS[ENEMY_TYPES[arg].weapon].name}`;
-    case 'recipe': { const [a, b] = arg.split('+'); const r = combine(a, b); return itemTipHTML(r.key); }
+    case 'recipe': { const [a, b] = arg.split('+'); const r = combine(a, b); return r ? itemTipHTML(r.key) : ''; }
     case 'skill': {
       const [key, st] = arg.split(':');
       const d = UNIT_BY_KEY[key];
@@ -263,7 +275,7 @@ function setShopSynergyPreview(shopIdx) {
   if (!def) return;
   const { counts } = S.synergyNow();
   const alreadyOnBoard = S.placedUnits().some((p) => p.def.key === unitKey);
-  const traits = [def.school, def.role].filter((key) => Object.hasOwn(SYNERGIES, key));
+  const traits = SYNERGY_ORDER.filter((key) => synergyMatches(SYNERGIES[key], def));
   for (const k of traits) {
     const sy = SYNERGIES[k];
     const el = $('#synPanel')?.querySelector(`[data-syn="${k}"]`);
@@ -540,9 +552,9 @@ function renderSyn() {
       const next = sy.tiers.find((t) => counts[k] < t);
       const near = Boolean(next && next - counts[k] === 1);
       const pips = sy.tiers.map((t) => `<i class="${counts[k] >= t ? 'on' : ''}"></i>`).join('');
-      const icon = sy.kind === 'school' ? SCHOOLS[k].letter : roleIconSVG(k);
+      const icon = synergyIcon(sy);
       const tier = Math.min(4, active[k] + 1);
-      return `<li class="act${near ? ' near' : ''}" data-tier="${tier}" data-syn="${k}" data-tip="syn|${k}" tabindex="0" aria-label="${sy.name} ${counts[k]}명 ${tier}단계 활성"><span class="sicon" data-n="${counts[k]}" style="--c:${sy.color}">${icon}</span><span class="snm">${sy.name}</span><span class="pips">${pips}</span><span class="cnt">${counts[k]}${next ? `<small>/${next}</small>` : ''}</span>${near ? '<span class="syn-need">1명 더</span>' : ''}</li>`;
+      return `<li class="act${near ? ' near' : ''}" data-tier="${tier}" data-syn="${k}" data-tip="syn|${k}" tabindex="0" aria-label="${escapeHTML(sy.name)} ${counts[k]}명 ${tier}단계 활성"><span class="sicon" data-n="${counts[k]}" style="--c:${sy.color}">${icon}</span><span class="snm">${escapeHTML(sy.name)}</span><span class="pips">${pips}</span><span class="cnt">${counts[k]}${next ? `<small>/${next}</small>` : ''}</span>${near ? '<span class="syn-need">1명 더</span>' : ''}</li>`;
     }).join('');
     const inact = $('#synInactive');
     if (inact) {
@@ -551,8 +563,8 @@ function renderSyn() {
         const sy = SYNERGIES[k];
         const next = sy.tiers[0];
         const near = next - counts[k] === 1;
-        const icon = sy.kind === 'school' ? SCHOOLS[k].letter : roleIconSVG(k);
-        return `<div class="syn-chip${near ? ' near' : ''}" data-syn="${k}" data-tip="syn|${k}" tabindex="0" aria-label="${sy.name} ${counts[k]}/${next} 미발동"><span class="sicon" data-n="${counts[k]}" style="--c:${sy.color}">${icon}</span><span class="snm">${sy.name}</span><span class="cnt">${counts[k]}<small>/${next}</small></span></div>`;
+        const icon = synergyIcon(sy);
+        return `<div class="syn-chip${near ? ' near' : ''}" data-syn="${k}" data-tip="syn|${k}" tabindex="0" aria-label="${escapeHTML(sy.name)} ${counts[k]}/${next} 미발동"><span class="sicon" data-n="${counts[k]}" style="--c:${sy.color}">${icon}</span><span class="snm">${escapeHTML(sy.name)}</span><span class="cnt">${counts[k]}<small>/${next}</small></span></div>`;
       }).join('');
     }
     return;
@@ -563,8 +575,8 @@ function renderSyn() {
     const dim = counts[k] === 0;
     const next = sy.tiers.find((t) => counts[k] < t);
     const pips = sy.tiers.map((t) => `<i class="${counts[k] >= t ? 'on' : ''}"></i>`).join('');
-    const icon = sy.kind === 'school' ? SCHOOLS[k].letter : roleIconSVG(k);
-    return `<li class="${act ? 'act' : dim ? 'dim' : ''}" data-tip="syn|${k}"><span class="sicon" data-n="${counts[k]}" style="--c:${sy.color}">${icon}</span><span class="snm">${sy.name}</span><span class="pips">${pips}</span><span class="cnt">${counts[k]}${next ? `<small style="opacity:.6;font-weight:600">/${next}</small>` : ''}</span></li>`;
+    const icon = synergyIcon(sy);
+    return `<li class="${act ? 'act' : dim ? 'dim' : ''}" data-tip="syn|${k}"><span class="sicon" data-n="${counts[k]}" style="--c:${sy.color}">${icon}</span><span class="snm">${escapeHTML(sy.name)}</span><span class="pips">${pips}</span><span class="cnt">${counts[k]}${next ? `<small style="opacity:.6;font-weight:600">/${next}</small>` : ''}</span></li>`;
   }).join('');
 }
 
@@ -615,8 +627,8 @@ function renderInv() {
   for (let i = 0; i < 10; i++) {
     const k = G.inv[i];
     if (k) {
-      const label = PC_MODE ? `<span class="iname">${ITEMS[k].name}</span>` : '';
-      const kb = PC_MODE ? ` tabindex="0" aria-label="${ITEMS[k].name}"` : '';
+      const label = PC_MODE ? `<span class="iname">${escapeHTML(ITEMS[k].name)}</span>` : '';
+      const kb = PC_MODE ? ` tabindex="0" aria-label="${escapeHTML(ITEMS[k].name)}"` : '';
       slots.push(`<div class="islot has" data-inv="${i}" data-tip="inv|${i}"${kb}><img src="${itemURL(k, 40)}" alt="">${label}</div>`);
     } else {
       slots.push(`<div class="islot"></div>`);
@@ -798,7 +810,7 @@ export function updateMatch() {
   const first = !ovState.startsWith('vs');
   ovState = key;
   const syn = (p) => S.synergyOf(p.placed) || '시너지 없음';
-  const side = (p, foe) => `<div class="side ${foe ? 'foe' : ''}"><div class="pn">${p.id === 0 ? '나' : p.name}${foe && G.oppGhost ? ' (잔상)' : ''}</div><div class="ps">체력 ${p.hp}/${p.maxHp} · Lv.${p.level} · ${syn(p)}</div><div class="pu">${p.placed.slice(0, 9).map((u) => `<img src="${portraitURL(u.def, 40)}" alt="">`).join('')}</div></div>`;
+  const side = (p, foe) => `<div class="side ${foe ? 'foe' : ''}"><div class="pn">${p.id === 0 ? '나' : p.name}${foe && G.oppGhost ? ' (잔상)' : ''}</div><div class="ps">체력 ${p.hp}/${p.maxHp} · Lv.${p.level} · ${escapeHTML(syn(p))}</div><div class="pu">${p.placed.slice(0, 9).map((u) => `<img src="${portraitURL(u.def, 40)}" alt="">`).join('')}</div></div>`;
   S.syncMe();
   const order = S.ranking();
   const rank = (p) => order.findIndex((x) => x.id === p.id) + 1;
@@ -886,17 +898,18 @@ export function modalOpen() { return !$('#modal').classList.contains('hidden'); 
 
 export function openRecipe() {
   if (modalOpen()) { closeModal(); return; }
-  let t = `<table class="rtable"><tr><th></th>${COMP_KEYS.map((k) => `<th data-tip="item|${k}"><img src="${itemURL(k, 40)}"><small>${COMPONENTS[k].name}</small></th>`).join('')}</tr>`;
+  let t = `${PC_MODE ? '<div class="recipe-scroll">' : ''}<table class="rtable"><tr><th></th>${COMP_KEYS.map((k) => `<th data-tip="item|${k}"><img src="${itemURL(k, 40)}"><small>${escapeHTML(COMPONENTS[k].name)}</small></th>`).join('')}</tr>`;
   COMP_KEYS.forEach((a, i) => {
-    t += `<tr><th data-tip="item|${a}"><img src="${itemURL(a, 40)}"><small>${COMPONENTS[a].name}</small></th>`;
+    t += `<tr><th data-tip="item|${a}"><img src="${itemURL(a, 40)}"><small>${escapeHTML(COMPONENTS[a].name)}</small></th>`;
     COMP_KEYS.forEach((b, j) => {
       if (j < i) { t += `<td class="skip"></td>`; return; }
       const r = combine(a, b);
-      t += `<td class="${i === j ? 'diag' : ''}" data-tip="recipe|${a}+${b}"><img src="${itemURL(r.key, 48)}"><small style="display:block;font-size:${PC_MODE ? '12px' : '10px'};font-weight:800;color:var(--ink2)">${r.name.length > 6 ? r.name.slice(0, 6) + '…' : r.name}</small></td>`;
+      if (!r) { t += '<td class="skip" aria-label="조합 없음">—</td>'; return; }
+      t += `<td class="${i === j ? 'diag' : ''}" data-tip="recipe|${a}+${b}"><img src="${itemURL(r.key, 48)}"><small style="display:block;font-size:${PC_MODE ? '12px' : '10px'};font-weight:800;color:var(--ink2)">${escapeHTML(r.name.length > 6 ? r.name.slice(0, 6) + '…' : r.name)}</small></td>`;
     });
     t += `</tr>`;
   });
-  t += `</table><p style="text-align:center;margin-top:8px;font-size:12px;color:var(--ink2);font-weight:700">칸에 마우스를 올리면 효과가 표시됩니다 · 기본 장비 2개를 겹치면 조합 장비가 됩니다 (슬롯 3개)</p>`;
+  t += `</table>${PC_MODE ? '</div>' : ''}<p style="text-align:center;margin-top:8px;font-size:12px;color:var(--ink2);font-weight:700">칸에 마우스를 올리면 효과가 표시됩니다 · 기본 장비 2개를 겹치면 조합 장비가 됩니다 (슬롯 3개)</p>`;
   openModal('장비 조합표', t);
 }
 
@@ -918,7 +931,7 @@ export function openHistory() {
     const m = DPS_METRICS.find((x) => x.key === curMetric) || DPS_METRICS[0];
     $('#histDetail').innerHTML = `
       <div class="hd-head"><b class="hres ${h.win ? 'hwin' : 'hlose'}">${h.win ? 'VICTORY' : 'DEFEAT'}</b><span>ROUND ${h.round} · vs ${h.oppName}${h.ghost ? ' (잔상)' : ''}</span>${h.rank ? `<em>${h.rank}위 / 생존 ${h.alive}명</em>` : ''}</div>
-      <div class="hd-syn"><span>출전 시너지</span><b>${h.synergies || '없음'}</b></div>
+      <div class="hd-syn"><span>출전 시너지</span><b>${escapeHTML(h.synergies || '없음')}</b></div>
       <div class="dps-head"><span>유닛 기여도</span><div class="dps-tabs">${DPS_METRICS.map((t) => `<button type="button" class="dps-tab${t.key === m.key ? ' active' : ''}" data-hmetric="${t.key}">${t.label}</button>`).join('')}</div></div>
       <ul class="dps-list">${h.report?.length ? dpsListHTML(h.report, m.key, m.cls) : '<li class="hist-empty">기록된 유닛 없음</li>'}</ul>`;
     $('#histDetail').querySelectorAll('[data-hmetric]').forEach((btn) => {

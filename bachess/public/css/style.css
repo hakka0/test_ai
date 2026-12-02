@@ -864,3 +864,6 @@ kbd { font: 700 10px/1 'Noto Sans KR', sans-serif; background: rgba(20, 40, 80, 
   .tbtn:active::before { transform: skewX(-12deg); }
   .xpbar i, #lbList .hpb i, #synPanel { transition: none; }
 }
+
+.recipe-scroll { max-width: 100%; overflow-x: auto; }
+.recipe-scroll .rtable th, .recipe-scroll .rtable td { min-width: 68px; }

@@ -88,7 +88,6 @@ function meetsCondition(battle, unit, anchor, target, area, condition, roll) {
 
 function applyEffect(battle, source, unit, effect, power, area, index, targetCount) {
   if (!unit.alive) return;
-  if (effect.armor && effect.armor !== 'any' && effect.armor !== unit.def.armor) return;
   if (effect.size && effect.size !== 'any' && effect.size !== (unit.def.size ?? (unit.isBoss ? 'large' : 'medium'))) return;
   if (effect.chance < 100 && Math.random() * 100 >= effect.chance) return;
   switch (effect.kind) {
@@ -119,7 +118,9 @@ function applyEffect(battle, source, unit, effect, power, area, index, targetCou
       break;
     }
     case 'shield':
-      battle.addShield(unit, (effect.amount + unit.maxHp * effect.percent / 100) * power, effect.duration, source, effect.refund);
+      battle.addShield(unit, (effect.amount + unit.maxHp * effect.percent / 100) * power, effect.duration, source, effect.refund, {
+        recharge: (effect.recharge ?? 0) * power, defense: effect.defense ?? 0,
+      });
       break;
     case 'buff': {
       const speedScale = Math.min(SKILL_MULT[source.star - 1], 1.6);
@@ -236,9 +237,7 @@ export class RuleCombat {
       for (const job of this.periodic) {
         while (job.next <= now + EPSILON_TIME && job.next <= job.until + EPSILON_TIME) {
           this.pulse(job);
-          const rate = job.effect.element === 'chill' && job.targetUnit
-            ? this.battle.skillModifier(job.targetUnit, 'chillRate') : 1;
-          job.next += job.effect.interval / rate;
+          job.next += job.effect.interval;
         }
       }
       this.periodic = this.periodic.filter((job) => job.next <= job.until + EPSILON_TIME
@@ -279,8 +278,7 @@ export class RuleCombat {
       if (!unit.alive) continue;
       if (effect.mode === 'damage') {
         const overlaps = current.shape === 'cluster' ? ruleAreaHits(current, unit) : 1;
-        const poison = effect.element === 'poison' ? this.battle.skillModifier(unit, 'poisonTaken') : 1;
-        this.battle.hurt(source, unit, (effect.amount + this.battle.effAtk(source) * effect.attack) * power * overlaps * poison, { skill: true });
+        this.battle.hurt(source, unit, (effect.amount + this.battle.effAtk(source) * effect.attack) * power * overlaps, { skill: true });
       } else {
         const basis = effect.mode === 'missingHeal' ? unit.maxHp - unit.hp : unit.maxHp;
         applyEffect(this.battle, source, unit, { kind: 'heal', amount: effect.amount + basis * effect.percent / 100, percent: 0 }, power, current, 0);
