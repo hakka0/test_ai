@@ -102,12 +102,14 @@ export function buildLoadout({ items, synergies }, edits, schools, roles, units,
   items = { ...items };
   synergies = { ...synergies };
   for (const [key, input] of Object.entries(edits.items)) {
-    requireValue(validKey(key) && record(input), '장비 ID 또는 설정이 올바르지 않습니다.');
-    items[key] = checkedItem(key, input, items[key]);
+    requireValue(validKey(key) && (input === null || record(input)), '장비 ID 또는 설정이 올바르지 않습니다.');
+    if (input === null) delete items[key];
+    else items[key] = checkedItem(key, input, items[key]);
   }
   for (const [key, input] of Object.entries(edits.synergies)) {
-    requireValue(validKey(key) && record(input), '시너지 ID 또는 설정이 올바르지 않습니다.');
-    synergies[key] = checkedSynergy(key, input, schools, roles, units, maxLevel);
+    requireValue(validKey(key) && (input === null || record(input)), '시너지 ID 또는 설정이 올바르지 않습니다.');
+    if (input === null) delete synergies[key];
+    else synergies[key] = checkedSynergy(key, input, schools, roles, units, maxLevel);
   }
   const components = Object.fromEntries(Object.entries(items).filter(([, item]) => item.type === 'component'));
   const recipes = Object.create(null);

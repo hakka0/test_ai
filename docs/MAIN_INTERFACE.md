@@ -9,6 +9,7 @@
 
 - PC판은 15개 학교·소속의 시너지를 집계합니다. 사쿠가와와 기타는 현재 학생이 각각 한 명이므로 1명부터 발동합니다. 같은 학생을 여러 명 배치하면 한 명으로 셉니다.
 - 별도 편집기의 장비·시너지 탭에서 조합법, 보상 장비, 발동 인원, 적용 대상과 여러 능력치 효과를 편집합니다. 게임은 `bachess/public/js/loadout-edits.js`를 읽어 새 경기에 반영합니다. [편집기](https://github.com/hakka0/ch_gui)
+- 새 PC 경기에는 삭제한 유닛·장비·시너지가 등장하지 않습니다. 재료 장비 삭제는 그 재료를 쓰는 조합 장비에도 적용됩니다. 삭제 정보는 `bachess/public/js/unit-edits.js`와 `bachess/public/js/loadout-edits.js`에서 읽습니다. [편집기 삭제 방법](https://github.com/hakka0/ch_gui/tree/feat/equipment-synergy-editor#항목-삭제)
 
 # 추가 학생 이미지 카탈로그 — 2026-12-01
 

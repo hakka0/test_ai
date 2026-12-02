@@ -133,16 +133,18 @@ const LEGACY_UNITS = [
 export const DEFAULT_UNITS = PC_MODE
   ? createPcStudentRoster(SCHOOLS, WEAPONS, new Map(LEGACY_UNITS.map((unit) => [unit.key, unit])))
   : LEGACY_UNITS;
+export const PC_CATALOG_DELETION = true;
 
 export function pcUnitsWith(edits) {
+  const { $deleted = [], ...patches } = edits;
   const units = new Map(DEFAULT_UNITS.map((unit) => [unit.key, unit]));
-  for (const [key, patch] of Object.entries(edits)) {
+  for (const [key, patch] of Object.entries(patches)) {
     // Old PC catalog entries sometimes displayed a different student's name and artwork.
     const legacy = LEGACY_UNITS.find((unit) => unit.key === key);
     const oldDisplayKey = legacy?.imageKey;
     const matchesOldDisplay = oldDisplayKey && oldDisplayKey !== key && units.get(key)?.name !== legacy.name
       && patch.name === legacy.name && patch.school === legacy.school && patch.weapon === legacy.weapon && units.has(oldDisplayKey);
-    if (matchesOldDisplay && Object.hasOwn(edits, oldDisplayKey)) continue;
+    if (matchesOldDisplay && Object.hasOwn(patches, oldDisplayKey)) continue;
     const destination = matchesOldDisplay ? oldDisplayKey : key;
     const saved = patch.skill?.type === 'rules' && Array.isArray(patch.skill.rules)
       ? { ...patch, skill: { ...patch.skill, rules: patch.skill.rules.map((rule) => ({
@@ -151,6 +153,7 @@ export function pcUnitsWith(edits) {
       : patch;
     units.set(destination, { ...units.get(destination), ...saved, key: destination });
   }
+  for (const key of $deleted) units.delete(key);
   return Array.from(units.values());
 }
 export const UNITS = PC_MODE ? pcUnitsWith(unitEdits) : DEFAULT_UNITS;

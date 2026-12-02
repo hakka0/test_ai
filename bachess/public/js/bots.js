@@ -37,7 +37,7 @@ function drawKey(level) {
   const candidates = UNITS.filter((u) => u.cost === cost);
   if (candidates.length) return pick(candidates).key;
   const cheapest = Math.min(...UNITS.map((unit) => unit.cost));
-  return pick(UNITS.filter((unit) => unit.cost === cheapest)).key;
+  return pick(UNITS.filter((unit) => unit.cost === cheapest))?.key;
 }
 function mergeAll(b) {
   for (let guard = 0; guard < 8; guard++) {
@@ -90,7 +90,8 @@ export function botPrep(b, round) {
   while (b.level < targetLv && b.gold - 4 >= reserve) { b.gold -= 4; addXp(b, 4); }
   const maxRolls = round < 3 ? 1 : Math.floor(2 + b.skill * 5);
   for (let roll = 0; roll <= maxRolls; roll++) {
-    const shop = [0, 1, 2, 3, 4].map(() => drawKey(b.level)).sort((x, y) => desire(b, UNIT_BY_KEY[y]) - desire(b, UNIT_BY_KEY[x]));
+    const shop = [0, 1, 2, 3, 4].map(() => drawKey(b.level)).filter(Boolean)
+      .sort((x, y) => desire(b, UNIT_BY_KEY[y]) - desire(b, UNIT_BY_KEY[x]));
     for (const key of shop) {
       const def = UNIT_BY_KEY[key];
       const owned = b.units.some((u) => u.key === key);
@@ -163,7 +164,7 @@ export function applyResult(p, win, dmg, round) {
     const sk = Math.abs(p.streak);
     p.gold += 5 + Math.min(5, Math.floor(p.gold / 10)) + (sk >= 6 ? 3 : sk >= 4 ? 2 : sk >= 2 ? 1 : 0) + (win ? 1 : 0);
     addXp(p, 2);
-    const n = dropsFor(round);
+    const n = REWARD_KEYS.length ? dropsFor(round) : 0;
     for (let i = 0; i < n && p.inv.length < 10; i++) p.inv.push(pick(REWARD_KEYS));
   }
   if (p.hp <= 0 && p.alive) { p.alive = false; p.elimRound = round; }
