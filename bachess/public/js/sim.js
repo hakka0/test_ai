@@ -447,9 +447,6 @@ export class Battle {
     const pen = src ? src.pen + this.skillModifier(src, 'pierce') - 1 : 0;
     const defense = tgt.defense * this.skillModifier(tgt, 'defense') * (1 - (o.pierce ?? 0));
     let dmg = amount * (1 - clamp(defense - pen, 0, 0.8)) * this.skillModifier(tgt, 'hurt');
-    if (src?.def.damageType === 'mystic' || src?.def.damageType === 'sonic') {
-      dmg *= this.skillModifier(src, src.def.damageType + 'Damage');
-    }
     if (this.fever) dmg *= FEVER_DAMAGE;
     const hx = o.x ?? tgt.x, hy = o.y ?? (tgt.y - 10);
     let shielded = false;

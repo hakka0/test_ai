@@ -1,5 +1,5 @@
 import unitEdits from './unit-edits.js';
-import { describeRules } from './rule-schema.js';
+import { describeRules, normalizeLegacyRuleEffect } from './rule-schema.js';
 import { createPcStudentRoster } from './student-roster.js';
 
 // 게임 데이터: 학생, 역할, 무기, 장비, 시너지, 적 웨이브
@@ -141,7 +141,12 @@ export function pcUnitsWith(edits) {
       && patch.name === legacy.name && patch.school === legacy.school && patch.weapon === legacy.weapon && units.has(oldDisplayKey);
     if (matchesOldDisplay && Object.hasOwn(edits, oldDisplayKey)) continue;
     const destination = matchesOldDisplay ? oldDisplayKey : key;
-    units.set(destination, { ...units.get(destination), ...patch, key: destination });
+    const saved = patch.skill?.type === 'rules' && Array.isArray(patch.skill.rules)
+      ? { ...patch, skill: { ...patch.skill, rules: patch.skill.rules.map((rule) => ({
+        ...rule, steps: rule.steps.map((step) => ({ ...step, effects: step.effects.map(normalizeLegacyRuleEffect) })),
+      })) } }
+      : patch;
+    units.set(destination, { ...units.get(destination), ...saved, key: destination });
   }
   return Array.from(units.values());
 }

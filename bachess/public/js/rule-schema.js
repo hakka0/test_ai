@@ -70,18 +70,26 @@ export const STEP_FIELDS = { delay: number('효과 적용까지 대기 (초)', 0
 const amount = number('고정량', 50, 0, 100000);
 const attack = number('공격력 배율', 1, 0, 100);
 const percent = number('대상 최대 체력 비율 (%)', 20, 0, 100, 1);
-const armor = optional(choice('대상 방어 타입', 'any', {
-  any: '전체', light: '경장갑', heavy: '중장갑', special: '특수장갑', elastic: '탄력장갑',
-}));
 const chance = optional(number('적용 확률 (%)', 100, 0, 100));
 const stat = choice('대상 능력치', 'attack', {
   attack: '공격력', speed: '공격 속도', defense: '방어력', range: '공격 사거리', pierce: '방어 관통',
   walk: '이동 속도', crit: '치명타 확률', critDamage: '치명타 피해', skill: '스킬 위력', hurt: '받는 피해',
   dodge: '회피', accuracy: '명중', healTaken: '받는 회복', manaRate: '마나 획득',
-  mysticDamage: '신비 피해', sonicDamage: '진동 피해', poisonTaken: '받는 중독 피해', chillRate: '받는 오한 주기 속도',
 });
 const adjustment = number('증감 (%)', 20, -80, 200, 1);
 const pulses = number('발동 간격 (초)', 1, 0.1, 10);
+
+const legacyStatusStats = {
+  mysticDamage: ['attack', 1], sonicDamage: ['attack', 1], poisonTaken: ['defense', -1], chillRate: ['speed', -1],
+};
+
+export function normalizeLegacyRuleEffect(effect) {
+  if ((effect?.kind !== 'adjust' && effect?.kind !== 'aura') || !Object.hasOwn(legacyStatusStats, effect.stat)) return effect;
+  const [nextStat, direction] = legacyStatusStats[effect.stat];
+  const percent = Math.min(adjustment.max, Math.max(adjustment.min, effect.percent * direction));
+  return { ...effect, stat: nextStat, percent };
+}
+
 export const EFFECTS = {
   damage: { label: '피해', fields: {
     amount, attack, chance,
@@ -106,14 +114,13 @@ export const EFFECTS = {
   stun: { label: '행동 방해', fields: { duration } },
   control: { label: '상태 이상', fields: {
     mode: choice('상태 이상', 'stun', { stun: '기절', provoke: '도발', fear: '공포', confusion: '혼란' }),
-    duration, armor, chance,
+    duration, chance,
   } },
   focus: { label: '아군 집중 공격 지시', fields: { duration } },
   cleanse: { label: '해로운 효과 제거', fields: {} },
   periodic: { label: '지속 피해·회복', fields: {
     mode: choice('주기 효과', 'damage', { damage: '피해', heal: '회복', missingHeal: '잃은 체력 비례 회복' }),
     scope: choice('주기 판정', 'unit', { unit: '처음 맞힌 대상', area: '고정된 범위', follow: '이동하는 시전자 중심 범위' }),
-    element: optional(choice('지속 피해 종류', 'none', { none: '기본', poison: '중독', burn: '화상', chill: '오한' })),
     amount, attack, percent, interval: pulses, duration,
   } },
   aura: { label: '범위 안에서만 능력치 증감', fields: { stat, percent: adjustment, duration } },
@@ -142,7 +149,7 @@ export const EFFECTS = {
     duration,
   } },
   adjust: { label: '능력치 증감', fields: {
-    stat, percent: adjustment, duration: { ...duration, max: 75 }, armor,
+    stat, percent: adjustment, duration: { ...duration, max: 75 },
     charged: optional(choice('충전 조건', 'no', { no: '지속 시간 기준', yes: '충전이 남아 있을 동안' })),
     size: optional(choice('대상 크기', 'any', { any: '전체', large: '대형', medium: '중형', small: '소형' })),
   } },
@@ -251,6 +258,7 @@ function validateList(list, min, max, path, validate) {
 function validateKind(value, types, path) {
   const kind = value?.kind;
   if (typeof kind !== 'string' || !Object.hasOwn(types, kind)) throw new Error(`${path}의 종류를 선택하세요.`);
+  if (types === EFFECTS) value = normalizeLegacyRuleEffect(value);
   return { kind, ...validateFields(value, types[kind].fields, path) };
 }
 
@@ -327,8 +335,7 @@ export function describeRules(rules) {
         }
         if (effect.kind === 'periodic') return `${effect.duration}초간 ${effect.interval}초마다 ${EFFECTS.periodic.fields.mode.options[effect.mode]}`;
         if (effect.kind === 'control') {
-          const armorLabel = effect.armor && effect.armor !== 'any' ? `${armor.options[effect.armor]}만 ` : '';
-          return `${armorLabel}${EFFECTS.control.fields.mode.options[effect.mode]} (${effect.duration}초)`;
+          return `${EFFECTS.control.fields.mode.options[effect.mode]} (${effect.duration}초)`;
         }
         if (effect.kind === 'damage' && effect.critical === 'always') return '확정 치명 피해';
         return EFFECTS[effect.kind].label;

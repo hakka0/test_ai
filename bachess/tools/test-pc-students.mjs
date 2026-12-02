@@ -61,6 +61,28 @@ test('the unedited PC roster uses the referenced Korean EX titles', () => {
   for (const [key, title] of Object.entries(examples)) assert.equal(UNIT_BY_KEY[key].skill.name, title);
 });
 
+test('all built-in EX rules use board conditions and native stats or status effects', () => {
+  const stats = new Set(['attack', 'defense', 'crit', 'critDamage', 'range', 'speed']);
+  const conditions = new Set(['areaTargets', 'selfHp', 'targetHp', 'roll']);
+  const effects = new Set(['damage', 'healthDamage', 'heal', 'periodic', 'healOnHit', 'strain',
+    'adjust', 'aura', 'control', 'taunt', 'stun', 'cleanse', 'focus', 'mark']);
+  for (const unit of DEFAULT_UNITS) {
+    assert.ok(!Object.hasOwn(unit, 'armor') && !Object.hasOwn(unit, 'damageType'), unit.key);
+    for (const rule of unit.skill.rules) {
+      assert.equal(rule.trigger, 'manaFull', unit.key);
+      assert.equal(rule.fullManaCost, 0, unit.key);
+      assert.ok(rule.conditions.every((condition) => conditions.has(condition.kind)), unit.key);
+      for (const effect of rule.steps.flatMap((step) => step.effects)) {
+        assert.ok(effects.has(effect.kind), `${unit.key}: ${effect.kind}`);
+        if ('stat' in effect) assert.ok(stats.has(effect.stat), `${unit.key}: ${effect.stat}`);
+        for (const field of ['armor', 'size', 'element', 'pierce', 'charged']) {
+          assert.ok(!Object.hasOwn(effect, field), `${unit.key}: ${field}`);
+        }
+      }
+    }
+  }
+});
+
 test('weapon-group ratios are retained within stat rounding and the roster enters the shop', () => {
   const groups = new Map();
   for (const row of PC_STUDENTS) {
@@ -89,6 +111,19 @@ test('recognizable historical patches stay with the student that the editor disp
   const mapped = pcUnitsWith(edits);
   assert.equal(mapped.find((unit) => unit.key === 'izuna').stats.hp, 999);
   assert.equal(mapped.find((unit) => unit.key === 'serika').name, '세리카');
+});
+
+test('saved editor rules load with their original-attribute bonuses converted', () => {
+  const skill = structuredClone(UNIT_BY_KEY.kei.skill);
+  skill.rules[0].steps[0].effects = [
+    { kind: 'aura', stat: 'mysticDamage', percent: 44, duration: 10.5 },
+    { kind: 'adjust', stat: 'poisonTaken', percent: 33, duration: 6.3 },
+  ];
+  const [saved] = pcUnitsWith({ kei: { skill } }).filter((unit) => unit.key === 'kei');
+  const effects = saved.skill.rules[0].steps[0].effects;
+  assert.deepEqual(effects.map(({ stat, percent }) => [stat, percent]), [['attack', 44], ['defense', -33]]);
+  assert.equal(skill.rules[0].steps[0].effects[0].stat, 'mysticDamage');
+  validateSkillRules(skill.rules, skill.mana[1]);
 });
 
 function fighter(key, team, x, y) {
@@ -136,16 +171,24 @@ test('adapted attacks preserve primary splash, ally healing, and damage accumula
   assert.ok(ally.hp > injured && foe.hp < foe.maxHp);
 });
 
-test('armor-gated stun and guaranteed critical hits apply to the real battle targets', () => {
-  for (const [key, armor] of [['yuuka', 'heavy'], ['serika', 'light']]) {
+test('stun and defense reduction apply to any enemy and forced critical hits remain', () => {
+  for (const key of ['yuuka', 'serika']) {
     const caster = fighter('chihiro', 0, 1, 4);
     const target = fighter(key, 1, 3, 4);
     const battle = new Battle([caster, target]);
-    assert.equal(target.def.armor, armor);
     caster.mana = caster.manaMax;
     advance(battle, 0.4);
     assert.ok(target.hp < target.maxHp);
-    assert.equal(target.stunT > 0, armor === 'heavy');
+    assert.ok(target.stunT > 0);
+  }
+  const nagisa = fighter('nagisa', 0, 1, 4);
+  const enemies = [fighter('yuuka', 1, 3, 4), fighter('serika', 1, 3, 5)];
+  const shelling = new Battle([nagisa, ...enemies]);
+  nagisa.mana = nagisa.manaMax;
+  advance(shelling, 0.55);
+  for (const enemy of enemies) {
+    assert.ok(enemy.hp < enemy.maxHp);
+    assert.equal(shelling.skillModifier(enemy, 'defense'), 0.69);
   }
   const saori = fighter('saori', 0, 1, 4);
   const foe = fighter('yuuka', 1, 3, 4);
@@ -155,18 +198,18 @@ test('armor-gated stun and guaranteed critical hits apply to the real battle tar
   assert.ok(duel.events.some((event) => event.type === 'hit' && event.u === foe && event.crit && event.skill));
 });
 
-test('aura buffs end on leaving the area and a ground effect damages late entrants', () => {
+test('attack buffs apply to any ally inside the area and ground damage affects late entrants', () => {
   const kei = fighter('kei', 0, 1, 4);
   const ally = fighter('alice', 0, 2, 4);
+  const secondAlly = fighter('aru', 0, 2, 5);
   const foe = fighter('yuuka', 1, 4, 4);
-  const battle = new Battle([kei, ally, foe]);
-  const attack = battle.effAtk(ally);
+  const battle = new Battle([kei, ally, secondAlly, foe]);
   kei.mana = kei.manaMax;
   advance(battle, 0.6);
-  assert.ok(battle.effAtk(ally) > attack);
-  assert.ok(battle.skillModifier(ally, 'mysticDamage') > 1);
+  assert.equal(battle.skillModifier(ally, 'attack'), 1.27);
+  assert.equal(battle.skillModifier(secondAlly, 'attack'), 1.27);
   ally.x = 7 * CW;
-  assert.equal(battle.effAtk(ally), attack);
+  assert.equal(battle.skillModifier(ally, 'attack'), 1);
 
   const chise = fighter('chise', 0, 1, 4);
   const first = fighter('yuuka', 1, 4, 4);
@@ -192,24 +235,18 @@ test('cross and overlapping circle geometry match the generated warning outlines
   assert.equal(ruleAreaHits(cluster, { x: 3 * CW, y: 3.7 * CH }), 2);
 });
 
-test('Toki has a lower-cost transformation and returns to the default form after three EX shots', () => {
+test('Toki fires all three beam pulses for one full-mana cast and gains temporary attack', () => {
   const toki = fighter('toki', 0, 2, 4);
   const foe = fighter('yuuka', 1, 4, 4);
   foe.hp = foe.maxHp = 10_000;
   const battle = new Battle([toki, foe]);
   const attack = battle.effAtk(toki);
-  toki.mana = 46;
-  advance(battle, 0.5);
-  assert.equal(toki.exCharges, 3);
+  toki.mana = toki.manaMax;
+  advance(battle, 1);
+  assert.equal(battle.events.filter((event) => event.type === 'cast').length, 1);
+  assert.equal(battle.events.filter((event) => event.type === 'hit' && event.u === foe && event.skill).length, 3);
   assert.ok(battle.effAtk(toki) > attack);
-  toki.mana = 46;
-  advance(battle, 2);
-  assert.equal(toki.exCharges, 3);
-  for (const remaining of [2, 1, 0]) {
-    toki.mana = toki.manaMax;
-    advance(battle, 2);
-    assert.equal(toki.exCharges, remaining);
-  }
+  advance(battle, 7);
   assert.equal(battle.effAtk(toki), attack);
 });
 
@@ -233,18 +270,30 @@ test('all default students have a working EX cast in a representative formation'
   }
 });
 
-test('a temporary decoy attracts enemy fire without counting in the roster or round tally', () => {
+test('Hifumi directly taunts nearby enemies and gains defense with no deployed decoy', () => {
   const owner = fighter('hifumi', 0, 1, 4);
   const enemy = fighter('serika', 1, 3, 4);
-  const battle = new Battle([owner, enemy]);
+  const other = fighter('aru', 0, 3, 4.8);
+  const battle = new Battle([owner, enemy, other]);
+  assert.equal(battle.pickTarget(enemy), other);
   owner.mana = owner.manaMax;
   advance(battle, 1);
-  const device = battle.units.find((unit) => unit.deviceOwner === owner);
-  assert.equal(device?.def.device, 'decoy');
-  assert.equal(battle.pickTarget(enemy), device);
-  assert.equal(combatReport(battle).length, 1);
-  battle.kill(owner, enemy);
-  advance(battle, 0.1);
-  assert.equal(battle.over, true);
-  assert.equal(battle.survivors.player, 0);
+  assert.equal(battle.units.length, 3);
+  assert.equal(battle.pickTarget(enemy), owner);
+  assert.equal(battle.skillModifier(owner, 'defense'), 1.24);
+  assert.equal(combatReport(battle).length, 2);
+});
+
+test('shield-only and cost-only EX skills now affect standard defense or attack speed', () => {
+  const tank = fighter('yuuka', 0, 2, 4);
+  const sei = fighter('seia', 0, 1, 4);
+  const enemy = fighter('aru', 1, 4, 4);
+  const battle = new Battle([tank, sei, enemy]);
+  tank.mana = tank.manaMax;
+  sei.mana = sei.manaMax;
+  advance(battle, 0.5);
+  assert.equal(battle.skillModifier(tank, 'defense'), 1.55);
+  assert.ok(battle.skillModifier(tank, 'speed') > 1);
+  assert.equal(tank.shield, 0);
+  assert.equal(tank.manaDiscount, undefined);
 });
