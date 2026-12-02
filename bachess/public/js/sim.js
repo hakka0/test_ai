@@ -9,6 +9,10 @@ const rand = Math.random;
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
 
+function updateShieldAmount(unit) {
+  unit.shield = unit.shields.reduce((largest, shield) => Math.max(largest, shield.amount), 0);
+}
+
 // ---------- 시너지 ----------
 export function calcSynergies(defs) {
   const seen = new Set();
@@ -78,6 +82,7 @@ function makeBattler(o) {
     mana: Math.min(s.mana0, s.manaMax - 1), manaGain: s.manaGain, crit: s.crit, critDmg: s.critDmg,
     steal: s.steal, pen: s.pen, skillAmp: s.skillAmp, regen: s.regen, hitMana: s.hitMana,
     shield: s.shield0 || 0, shieldT: s.shield0 ? 99 : 0, tauntT: 0, stunT: 0, atkCd: 0.2 + rand() * 0.4, castT: 0,
+    ...(PC_MODE ? { shields: s.shield0 ? [{ amount: s.shield0, until: 99, defense: 0 }] : [] } : {}),
     target: null, retargetT: 0, buffs: [], alive: true, deadT: 0, aim: o.team === 0 ? -Math.PI / 2 : Math.PI / 2,
     moving: false, volley: null, speed: o.boss ? 62 : (o.def.role === 'tank' ? 84 : 96),
     recoil: 0, hitFlash: 0, castFlash: 0, uid: o.uid, damageDealt: 0, damageTaken: 0, healDone: 0, items: o.items || [],
@@ -208,6 +213,9 @@ export class Battle {
     for (const buff of unit.buffs) {
       if (buff.stat === stat && (!buff.requiresCharge || unit.exCharges > 0)) multiplier += buff.adjust;
     }
+    if (PC_MODE && stat === 'defense') {
+      multiplier += unit.shields.reduce((highest, shield) => Math.max(highest, shield.defense), 0) / 100;
+    }
     multiplier += this.ruleCombat?.auraModifier(unit, stat) ?? 0;
     return clamp(multiplier, 0.15, 4);
   }
@@ -220,8 +228,20 @@ export class Battle {
     this.time += dt;
     const us = this.units;
     if (!wasFever && this.fever) {
-      for (const u of us) u.shield *= FEVER_SUPPORT;
+      for (const u of us) {
+        u.shield *= FEVER_SUPPORT;
+        if (PC_MODE) {
+          for (const shield of u.shields) {
+            shield.amount *= FEVER_SUPPORT;
+            if (shield.recharge) {
+              shield.max *= FEVER_SUPPORT;
+              shield.recharge *= FEVER_SUPPORT;
+            }
+          }
+        }
+      }
     }
+    if (PC_MODE) for (const u of us) this.expireShields(u);
     this.ruleCombat?.advance();
     for (const u of us) {
       if (!u.alive) { u.deadT += dt; continue; }
@@ -234,7 +254,7 @@ export class Battle {
       u.hitFlash = Math.max(0, u.hitFlash - dt * 6);
       u.castFlash = Math.max(0, u.castFlash - dt * 3);
       if (u.tauntT > 0) u.tauntT -= dt;
-      if (u.shieldT > 0) {
+      if (!PC_MODE && u.shieldT > 0) {
         u.shieldT -= dt;
         if (u.shieldT <= 0) {
           if (u.shieldRefund) {
@@ -454,6 +474,11 @@ export class Battle {
     if (tgt.shield > 0) {
       absorbed = Math.min(tgt.shield, dmg);
       tgt.shield -= absorbed; dmg -= absorbed; shielded = true;
+      if (PC_MODE) {
+        // 겹친 보호막은 합산하지 않는다. 같은 피해만큼 각각 남은 양을 줄인다.
+        for (const shield of tgt.shields) shield.amount -= absorbed;
+        tgt.shields = tgt.shields.filter((shield) => shield.amount > 0);
+      }
       tgt.damageTaken += absorbed;
       this.emit('barrierHit', { u: tgt, x: hx, y: hy, ang: o.ang ?? 0, broke: tgt.shield <= 0 });
       if (tgt.shield <= 0) { tgt.shieldT = 0; tgt.shieldRefund = 0; }
@@ -490,6 +515,7 @@ export class Battle {
   kill(u, src) {
     if (!u.alive) return;
     u.alive = false; u.hp = 0; u.deadT = 0; u.shield = 0;
+    if (PC_MODE) u.shields.length = 0;
     if (u.team === 1 && !u.deviceOwner) this.kills++;
     this.emit('death', { u, src });
     if (!u.deviceOwner && src?.team !== u.team) this.ruleCombat?.enqueue(src?.deviceOwner ?? src, 'onKill', u);
@@ -590,13 +616,44 @@ export class Battle {
     return scaled;
   }
 
-  addShield(u, amt, dur, src = u, refund = 0) {
+  expireShields(unit) {
+    if (!unit.shields.length || unit.shields.every((shield) => shield.until > this.time + 1e-8)) return;
+    const remaining = [];
+    for (const shield of unit.shields) {
+      if (shield.until > this.time + 1e-8) {
+        remaining.push(shield);
+      } else if (shield.refund) {
+        const before = unit.hp;
+        this.heal(unit, shield.amount * shield.refund / 100, shield.source);
+        if (unit.hp > before) this.emit('heal', { u: unit, amt: Math.round(unit.hp - before), from: shield.source });
+      }
+    }
+    unit.shields = remaining;
+    updateShieldAmount(unit);
+  }
+
+  addShield(u, amt, dur, src = u, refund = 0, { recharge = 0, defense = 0 } = {}) {
     if (this.fever) amt *= FEVER_SUPPORT;
     const prev = u.shield;
-    u.shield = (prev > 0 ? Math.max(prev, amt) : amt);
-    if (refund || amt >= prev) u.shieldRefund = refund;
+    if (PC_MODE) {
+      if (!u.alive || amt <= 0) return;
+      const tactical = u.shields.find((shield) => shield.recharge);
+      if (tactical && !recharge) {
+        tactical.amount = Math.min(tactical.max, tactical.amount + tactical.recharge);
+      } else {
+        if (tactical && tactical.source === src) u.shields = u.shields.filter((shield) => shield !== tactical);
+        u.shields.push({
+          amount: amt, max: amt, until: this.time + dur, source: src, refund, defense,
+          recharge: recharge * (this.fever ? FEVER_SUPPORT : 1),
+        });
+      }
+      updateShieldAmount(u);
+    } else {
+      u.shield = (prev > 0 ? Math.max(prev, amt) : amt);
+      if (refund || amt >= prev) u.shieldRefund = refund;
+      u.shieldT = Math.max(u.shieldT, dur);
+    }
     if (src && u.shield > prev) src.healDone += (u.shield - prev);
-    u.shieldT = Math.max(u.shieldT, dur);
     this.emit('shieldOn', { u });
   }
 

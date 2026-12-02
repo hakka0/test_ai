@@ -21,6 +21,7 @@ function effectFromPlan([kind, value, second, third, fourth]) {
     case 'damage': return { kind, amount: 0, attack: value, ...second };
     case 'healthDamage': return { kind, attack: value, high: second };
     case 'heal': return { kind, amount: value, percent: second ?? 0, edgeBonus: third };
+    case 'shield': return { kind, ...value };
     case 'cleanse': return { kind };
     case 'stun':
     case 'taunt': return { kind, duration: value };
@@ -47,6 +48,7 @@ function buildStep(student, plan, index, weapon) {
   const kind = plan.visual ?? (shape === 'line' ? 'beam'
     : shape === 'cluster' ? 'salvo'
     : plan.actions.some(([action]) => action === 'mark' || action === 'focus') ? 'mark'
+    : plan.actions.some(([action]) => action === 'shield') ? 'shield'
     : plan.actions.some(([action, value]) => action === 'heal' || action === 'periodic' && value.mode !== 'damage') ? 'heal'
     : hostile ? (ground ? 'salvo' : 'sparks') : 'flash');
   const color = plan.color ?? motifColors[kind] ?? (hostile ? damageColors[student.visual] ?? '#ffc966' : '#5ee3ae');

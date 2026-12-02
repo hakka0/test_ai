@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { openSync, readSync, closeSync, readFileSync, readdirSync } from 'node:fs';
-import { CH, CW, DEFAULT_UNITS, ROLES, SCHOOLS, UNITS, UNIT_BY_KEY, WEAPONS, baseStats, pcUnitsWith } from '../public/js/data.js';
+import { CH, CW, DEFAULT_UNITS, ROLES, SCHOOLS, UNITS, UNIT_BY_KEY, WEAPONS, baseStats, pcUnitsWith, skillDesc } from '../public/js/data.js';
 import { PC_STUDENTS } from '../public/js/pc-students.js';
 import { Battle, buildTeamBattlers } from '../public/js/sim.js';
 import { G, newGame, combatReport } from '../public/js/state.js';
@@ -65,7 +65,7 @@ test('all built-in EX rules use board conditions and native stats or status effe
   const stats = new Set(['attack', 'defense', 'crit', 'critDamage', 'range', 'speed']);
   const conditions = new Set(['areaTargets', 'selfHp', 'targetHp', 'roll']);
   const effects = new Set(['damage', 'healthDamage', 'heal', 'periodic', 'healOnHit', 'strain',
-    'adjust', 'aura', 'control', 'taunt', 'stun', 'cleanse', 'focus', 'mark']);
+    'adjust', 'aura', 'control', 'taunt', 'stun', 'cleanse', 'focus', 'mark', 'shield']);
   for (const unit of DEFAULT_UNITS) {
     assert.ok(!Object.hasOwn(unit, 'armor') && !Object.hasOwn(unit, 'damageType'), unit.key);
     for (const rule of unit.skill.rules) {
@@ -284,7 +284,7 @@ test('Hifumi directly taunts nearby enemies and gains defense with no deployed d
   assert.equal(combatReport(battle).length, 2);
 });
 
-test('shield-only and cost-only EX skills now affect standard defense or attack speed', () => {
+test('Yuuka absorbs damage with a self-only shield and Seia still grants attack speed', () => {
   const tank = fighter('yuuka', 0, 2, 4);
   const sei = fighter('seia', 0, 1, 4);
   const enemy = fighter('aru', 1, 4, 4);
@@ -292,8 +292,102 @@ test('shield-only and cost-only EX skills now affect standard defense or attack 
   tank.mana = tank.manaMax;
   sei.mana = sei.manaMax;
   advance(battle, 0.5);
-  assert.equal(battle.skillModifier(tank, 'defense'), 1.55);
+  assert.equal(battle.skillModifier(tank, 'defense'), 1);
   assert.ok(battle.skillModifier(tank, 'speed') > 1);
-  assert.equal(tank.shield, 0);
+  assert.equal(tank.shield, 141);
+  assert.equal(sei.shield, 0);
   assert.equal(tank.manaDiscount, undefined);
+  assert.match(skillDesc(tank.def), /보호막 141 \(6\.3초\)/);
+  tank.defense = 0;
+  const before = tank.hp;
+  battle.hurt(enemy, tank, 100);
+  assert.equal(tank.shield, 41);
+  assert.equal(tank.hp, before);
+  battle.hurt(enemy, tank, 70);
+  assert.equal(tank.shield, 0);
+  assert.equal(tank.hp, before - 29);
+});
+
+test('overlapping PC shields absorb once and expire on their own timers', () => {
+  const unit = fighter('yuuka', 0, 2, 4);
+  const foe = fighter('aru', 1, 4, 4);
+  const fight = new Battle([unit, foe]);
+  unit.defense = 0;
+  fight.addShield(unit, 60, 3);
+  fight.addShield(unit, 120, 1);
+  assert.equal(unit.shield, 120);
+  fight.hurt(foe, unit, 30);
+  assert.equal(unit.shield, 90);
+  advance(fight, 1.1);
+  assert.equal(unit.shield, 30);
+  advance(fight, 2);
+  assert.equal(unit.shield, 0);
+  assert.equal(unit.hp, unit.maxHp);
+});
+
+test('fever reduces each existing shield without extending its timer', () => {
+  const unit = fighter('yuuka', 0, 2, 4);
+  const foe = fighter('aru', 1, 4, 4);
+  const battle = new Battle([unit, foe]);
+  advance(battle, 19.5);
+  battle.addShield(unit, 60, 3);
+  battle.addShield(unit, 120, 1);
+  advance(battle, 0.6);
+  assert.equal(unit.shield, 60);
+  advance(battle, 0.5);
+  assert.equal(unit.shield, 30);
+});
+
+test('Kaede shields the whole area, Kotori caps it at four allies, and Mari cleanses one ally', () => {
+  for (const [key, max, amount] of [['kaede', 5, 130], ['kotori', 4, 129], ['mari', 1, 155]]) {
+    const caster = fighter(key, 0, 1, 4);
+    const allies = ['yuuka', 'aru', 'noa', 'hina'].map((name, i) =>
+      fighter(name, 0, 1.8 + (i % 2) * 0.6, 3.6 + Math.floor(i / 2) * 0.7));
+    const [injured] = allies;
+    injured.hp /= 2;
+    injured.stunT = 5;
+    const distant = fighter('serika', 0, 6, 6);
+    const enemy = fighter('maki', 1, 3.1, 4.6);
+    const battle = new Battle([caster, ...allies, distant, enemy]);
+    caster.mana = caster.manaMax;
+    advance(battle, 0.8);
+    assert.equal([caster, ...allies].filter((ally) => ally.shield === amount).length, max, key);
+    assert.equal(injured.shield, amount);
+    assert.equal(distant.shield, 0);
+    assert.equal(enemy.shield, 0);
+    assert.equal(injured.stunT === 0, key === 'mari');
+  }
+});
+
+test('Kurumi replenishes her tactical shield and heals based on the amount left at expiration', () => {
+  const defender = fighter('kurumi', 0, 2, 4);
+  const supporter = fighter('mari', 0, 1, 4);
+  const foe = fighter('aru', 1, 4, 4);
+  const battle = new Battle([defender, supporter, foe]);
+  defender.defense = 0;
+  defender.hp -= 150;
+  const before = defender.hp;
+  defender.mana = defender.manaMax;
+  advance(battle, 0.4);
+  assert.equal(defender.shield, 140);
+  assert.equal(battle.skillModifier(defender, 'defense'), 1.26);
+  battle.hurt(foe, defender, 100);
+  assert.equal(defender.shield, 40);
+  supporter.mana = supporter.manaMax;
+  advance(battle, 0.4);
+  assert.equal(defender.shield, 102);
+  advance(battle, 4);
+  assert.equal(defender.shield, 0);
+  assert.equal(battle.skillModifier(defender, 'defense'), 1);
+  assert.equal(defender.hp, before + 51);
+
+  defender.mana = defender.manaMax;
+  advance(battle, 0.4);
+  assert.equal(defender.shield, 140);
+  battle.hurt(foe, defender, 160);
+  const broken = defender.hp;
+  assert.equal(defender.shield, 0);
+  assert.equal(battle.skillModifier(defender, 'defense'), 1);
+  advance(battle, 4.5);
+  assert.equal(defender.hp, broken);
 });

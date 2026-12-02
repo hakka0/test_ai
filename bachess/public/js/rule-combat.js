@@ -118,7 +118,9 @@ function applyEffect(battle, source, unit, effect, power, area, index, targetCou
       break;
     }
     case 'shield':
-      battle.addShield(unit, (effect.amount + unit.maxHp * effect.percent / 100) * power, effect.duration, source, effect.refund);
+      battle.addShield(unit, (effect.amount + unit.maxHp * effect.percent / 100) * power, effect.duration, source, effect.refund, {
+        recharge: (effect.recharge ?? 0) * power, defense: effect.defense ?? 0,
+      });
       break;
     case 'buff': {
       const speedScale = Math.min(SKILL_MULT[source.star - 1], 1.6);

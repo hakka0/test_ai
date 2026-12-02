@@ -103,8 +103,10 @@ export const EFFECTS = {
     attack, high: number('대상 체력이 가득할 때 위력 배율', 2, 1, 5),
   } },
   heal: { label: '회복', fields: { amount, percent, edgeBonus: optional(number('연쇄의 첫·마지막 대상 추가 회복', 0, 0, 10000, 1)) } },
-  shield: { label: '배리어', fields: {
-    amount, percent, duration, refund: optional(number('종료 시 남은 배리어 회복 (%)', 0, 0, 100, 1)),
+  shield: { label: '보호막', fields: {
+    amount, percent, duration, refund: optional(number('만료 시 남은 보호막의 체력 전환율 (%)', 0, 0, 100, 1)),
+    recharge: optional(number('다른 보호막으로 보충되는 양 (0 = 보충 없음)', 0, 0, 10000, 1)),
+    defense: optional(number('보호막 유지 중 방어력 증가 (%)', 0, 0, 200, 1)),
   } },
   buff: { label: '공격력·공격 속도 강화', fields: {
     attack: number('공격력 증가 (%)', 20, 0, 500, 1),
@@ -318,7 +320,7 @@ function describeCondition(condition) {
   }
 }
 
-export function describeRules(rules) {
+export function describeRules(rules, scale = 1) {
   if (!rules?.length) return '발동 규칙을 추가하세요.';
   const descriptions = rules.slice(0, 3).map((rule) => {
     const trigger = rule.trigger === 'interval' ? `${rule.interval}초마다` : RULE_EVENTS[rule.trigger];
@@ -336,6 +338,15 @@ export function describeRules(rules) {
         if (effect.kind === 'periodic') return `${effect.duration}초간 ${effect.interval}초마다 ${EFFECTS.periodic.fields.mode.options[effect.mode]}`;
         if (effect.kind === 'control') {
           return `${EFFECTS.control.fields.mode.options[effect.mode]} (${effect.duration}초)`;
+        }
+        if (effect.kind === 'shield') {
+          const value = [effect.amount ? Math.round(effect.amount * scale) : '',
+            effect.percent ? `최대 체력의 ${Math.round(effect.percent * scale * 10) / 10}%` : ''].filter(Boolean).join(' + ');
+          const details = [
+            effect.defense ? `유지 중 방어력 +${effect.defense}%` : '',
+            effect.refund ? `만료 시 남은 양의 ${effect.refund}% 회복` : '',
+          ].filter(Boolean).join(' · ');
+          return `보호막 ${value || '0'} (${effect.duration}초)${details ? ' · ' + details : ''}`;
         }
         if (effect.kind === 'damage' && effect.critical === 'always') return '확정 치명 피해';
         return EFFECTS[effect.kind].label;
