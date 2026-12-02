@@ -6,6 +6,7 @@ on:
     paths:
       - 'bachess/public/**'
       - '.github/workflows/pages.yml'
+      - 'bachess/tools/version-pages.mjs'
   workflow_dispatch:
 
 permissions:
@@ -34,7 +35,7 @@ jobs:
         run: |
           mkdir -p dist-pages
           cp -a bachess/public/. dist-pages/
-          node -e 'require("node:fs").writeFileSync("dist-pages/source-version.json", JSON.stringify({commit: process.env.GITHUB_SHA, mode: "pages", app: "bachess"}) + "\n")'
+          node bachess/tools/version-pages.mjs dist-pages
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist-pages
