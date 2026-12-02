@@ -28,6 +28,7 @@
 # 공개 GitHub Pages
 
 - `main`의 `bachess/public/index.html`을 [공개 게임 주소](https://hakka0.github.io/test_ai/)의 첫 화면으로 사용합니다. Pages의 PVP 경기는 사용자 1명과 봇 7명이 참가합니다.
+- 웹 편집기에서 저장한 데이터 커밋은 게임 Pages 배포를 시작합니다. 배포 후 편집기의 **게임 열기**로 열면 새 버전에서 학생·장비·시너지 설정을 읽습니다. 진행 중인 경기는 열린 탭에 로드된 버전으로 진행합니다. [웹 편집기](https://hakka0.github.io/ch_gui/)
 - 저장소 루트의 별빛 전술 프로젝트는 로컬 6인 UI 연습과 실제 서버 2인 경기를 지원합니다.
 
 # 별빛 전술 연습판 GitHub Pages 이미지 적용 당시 기록
