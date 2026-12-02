@@ -1,7 +1,7 @@
 // 순수 전투 시뮬레이션 (DOM 의존 없음)
 import {
   CW, CH, BOARD_W, BOARD_H, WEAPONS, ROLES, SKILL_MULT, STAR_MULT, ITEMS, SYNERGIES, SYNERGY_ORDER,
-  baseStats, ENEMY_TYPES, waveFor, SIDE_ROWS, COLS, PC_MODE,
+  baseStats, ENEMY_TYPES, waveFor, SIDE_ROWS, COLS, PC_MODE, synergyMatches,
 } from './data.js';
 import { RuleCombat } from './rule-combat.js';
 
@@ -21,8 +21,9 @@ export function calcSynergies(defs) {
   for (const d of defs) {
     if (seen.has(d.key)) continue;
     seen.add(d.key);
-    if (Object.hasOwn(counts, d.school)) counts[d.school]++;
-    counts[d.role]++;
+    for (const key of SYNERGY_ORDER) {
+      if (synergyMatches(SYNERGIES[key], d)) counts[key]++;
+    }
   }
   const active = {};
   for (const k of SYNERGY_ORDER) {
@@ -41,7 +42,7 @@ export function synergyStatsFor(def, active) {
     const idx = active[k];
     if (idx < 0) continue;
     const s = SYNERGIES[k];
-    const applies = s.teamWide || (s.kind === 'school' ? def.school === k : def.role === k);
+    const applies = s.teamWide || synergyMatches(s, def);
     if (applies) add(s.effects[idx].stats);
   }
   return t;

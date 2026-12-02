@@ -504,11 +504,14 @@ export function itemURL(key, size = 56) {
   g.addColorStop(0, '#ffffff'); g.addColorStop(1, '#cfdcec');
   ctx.fillStyle = g; ctx.beginPath(); ctx.roundRect(2, 2, S - 4, S - 4, 12); ctx.fill();
   ctx.strokeStyle = it.tier === 2 ? '#f0b020' : '#aebcd2'; ctx.lineWidth = it.tier === 2 ? 3.5 : 2.5; ctx.stroke();
-  if (it.tier === 1) glyph(ctx, it.glyph, 32, 33, 1.25, it.color);
-  else {
+  if (it.parts) {
     const [a, b] = it.parts;
-    glyph(ctx, COMPONENT_GLYPH[a], 24, 25, 0.82, ITEMS[a].color);
-    glyph(ctx, COMPONENT_GLYPH[b], 41, 41, 0.82, ITEMS[b].color);
+    glyph(ctx, ITEMS[a].glyph, 24, 25, 0.82, ITEMS[a].color);
+    glyph(ctx, ITEMS[b].glyph, 41, 41, 0.82, ITEMS[b].color);
+  } else {
+    glyph(ctx, it.glyph, 32, 33, 1.25, it.color);
+  }
+  if (it.tier === 2) {
     ctx.fillStyle = '#f0b020'; ctx.beginPath(); ctx.arc(52, 12, 7, 0, 7); ctx.fill(); ctx.strokeStyle = '#8a5a00'; ctx.lineWidth = 1.5; ctx.stroke();
     ctx.fillStyle = '#fff'; ctx.font = '700 10px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('★', 52, 16);
   }
@@ -516,7 +519,6 @@ export function itemURL(key, size = 56) {
   urlCache.set(k, u);
   return u;
 }
-const COMPONENT_GLYPH = { mag: 'mag', barrel: 'barrel', vest: 'vest', plate: 'plate', cell: 'cell' };
 
 // 학원 / 역할 / 무기 배지 (작은 아이콘)
 export function schoolBadge(school) {
