@@ -124,6 +124,23 @@ function drawEnemy(ctx, d, color) {
 }
 
 const studentArtRoot = new URL('../units/students/', import.meta.url);
+const equipmentArtURL = new URL('../equipment/icons.png', import.meta.url).href;
+const equipmentArtKeys = ['mag', 'barrel', 'vest', 'plate', 'cell',
+  'mag2', 'barrel2', 'vest2', 'plate2', 'cell2',
+  'mag_barrel', 'mag_vest', 'mag_plate', 'mag_cell', 'barrel_vest',
+  'barrel_plate', 'barrel_cell', 'vest_plate', 'vest_cell', 'plate_cell'];
+let equipmentArt;
+let equipmentReady;
+
+export function preloadEquipmentArt() {
+  equipmentReady ??= fetch(equipmentArtURL).then(async (response) => {
+    if (!response.ok) throw new Error('Equipment image unavailable');
+    const image = await createImageBitmap(await response.blob());
+    equipmentArt = bitmapCanvas(image);
+    image.close();
+  }).catch((error) => { equipmentReady = null; throw error; });
+  return equipmentReady;
+}
 // 프레임 크기는 이미지를 자를 때 사용한다. 화면 표시 배율은 전장 렌더러가 정한다.
 export const UNIT_FRAME_SIZE = 128;
 export const UNIT_SOURCE_FRAME_SIZE = PC_MODE ? 256 : UNIT_FRAME_SIZE;
@@ -219,6 +236,9 @@ function hasSheetSize(image, size) {
 export async function preloadPcArt({ onMiss, onProgress }) {
   if (!PC_MODE) return;
   const jobs = new Map();
+  jobs.set(equipmentArtURL, {
+    prepare: blob => prepareBitmap(blob, image => { equipmentArt = bitmapCanvas(image); }),
+  });
   for (const unit of UNITS) {
     const sheet = unitSheetURL(unit);
     const portrait = unitPortraitURL(unit);
@@ -496,6 +516,16 @@ function glyph(ctx, key, cx, cy, s, color) {
 export function itemURL(key, size = 56) {
   const k = 'i:' + key + size;
   if (urlCache.has(k)) return urlCache.get(k);
+  const index = equipmentArtKeys.indexOf(key);
+  if (equipmentArt && index >= 0) {
+    const canvas = mk(size, size);
+    const width = equipmentArt.width / 5, height = equipmentArt.height / 4;
+    canvas.getContext('2d').drawImage(equipmentArt,
+      (index % 5) * width, Math.floor(index / 5) * height, width, height, 0, 0, size, size);
+    const url = canvas.toDataURL('image/png');
+    urlCache.set(k, url);
+    return url;
+  }
   const it = ITEMS[key];
   const S = 64;
   const c = mk(S, S);
@@ -516,7 +546,7 @@ export function itemURL(key, size = 56) {
     ctx.fillStyle = '#fff'; ctx.font = '700 10px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('★', 52, 16);
   }
   const u = c.toDataURL('image/png');
-  urlCache.set(k, u);
+  if (index < 0) urlCache.set(k, u);
   return u;
 }
 

@@ -4,7 +4,7 @@ import * as S from './state.js';
 import * as U from './ui.js';
 import { initAudio, startMusic, setMusicMode, sfx } from './audio.js';
 import { PC_MODE } from './data.js';
-import { preloadPcArt } from './sprites.js';
+import { preloadPcArt, preloadEquipmentArt } from './sprites.js';
 
 const $ = (s) => document.querySelector(s);
 const G = S.G;
@@ -72,6 +72,12 @@ function afterResult(res) {
 
 async function startNewGame() {
   if (starting) return;
+  if (!PC_MODE) {
+    starting = true;
+    try { await preloadEquipmentArt(); }
+    catch { U.toast('장비 이미지를 불러오지 못했습니다. 다시 시도하세요.', 'warn'); return; }
+    finally { starting = false; }
+  }
   initAudio();
   if (PC_MODE) {
     starting = true;
