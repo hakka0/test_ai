@@ -1,6 +1,6 @@
 // DOM UI: 상점, 벤치, 시너지, 툴팁, 모달, 드래그 앤 드롭
 import {
-  UNITS, UNIT_BY_KEY, SCHOOLS, ROLES, WEAPONS, ITEMS, COMP_KEYS, COMPONENTS, combine, COST_COLORS, SYNERGIES, SYNERGY_ORDER, synergyMatches,
+  EQUIPMENT_SLOTS, UNITS, UNIT_BY_KEY, SCHOOLS, ROLES, WEAPONS, ITEMS, COMP_KEYS, COMPONENTS, combine, COST_COLORS, SYNERGIES, SYNERGY_ORDER, synergyMatches,
   skillDesc, MAX_ROUND, describeWave, ENEMY_TYPES, BENCH_SIZE, COLS, ROWS, SIDE_ROWS, CW, CH, BOARD_W, BOARD_H, XP_NEED, MAX_LEVEL, PC_MODE, SHOP_ODDS,
 } from './data.js';
 import { computeUnitStats, buildTeamBattlers, FEVER_AT } from './sim.js';
@@ -106,7 +106,7 @@ function synTipHTML(key) {
   const sy = SYNERGIES[key];
   const { counts, active } = S.synergyNow();
   const status = PC_MODE && active[key] < 0 ? '배치 · 미발동' : '활성';
-  let h = `<h4>${escapeHTML(sy.name)}  <span style="font-size:13px;color:#fff">${counts[key]}명 ${status}</span></h4><div class="hint" style="margin:0 0 4px">${escapeHTML(sy.desc)}</div>`;
+  let h = `<h4>${escapeHTML(sy.name)}  <span style="font-size:13px;color:#fff">${counts[key]}명 ${status}</span></h4>`;
   sy.tiers.forEach((t, i) => {
     h += `<div class="tier ${active[key] >= i ? 'on' : ''}"><b>${t}명</b> — ${escapeHTML(sy.effects[i].text)}</div>`;
   });
@@ -118,18 +118,21 @@ function synTipHTML(key) {
   h += `<div class="hint">보드에 배치한 서로 다른 학생 수로 계산됩니다.</div>`;
   return h;
 }
+function equipmentImage(key, size = 40) {
+  return `<img src="${itemURL(key, size)}" alt="${escapeHTML(ITEMS[key].name)}" width="${size}" height="${size}">`;
+}
 function itemTipHTML(key) {
   const it = ITEMS[key];
   let h = `<h4>${escapeHTML(it.name)}</h4><div>${escapeHTML(it.desc)}</div>`;
   if (it.parts) {
-    h += `<h5>조합법</h5><div class="parts"><img src="${itemURL(it.parts[0], 34)}"> + <img src="${itemURL(it.parts[1], 34)}"></div><div class="hint">${escapeHTML(COMPONENTS[it.parts[0]].name)} + ${escapeHTML(COMPONENTS[it.parts[1]].name)}</div>`;
+    h += `<h5>조합법</h5><div class="equipment-recipe">${equipmentImage(it.parts[0])}<span>+</span>${equipmentImage(it.parts[1])}<span>→</span>${equipmentImage(key)}</div>`;
   } else if (it.tier === 1) {
     const recipes = COMP_KEYS.flatMap((k) => {
       const result = combine(key, k);
-      return result ? [`<div>· ${escapeHTML(COMPONENTS[k].name)} → <b>${escapeHTML(result.name)}</b></div>`] : [];
+      return result ? [`<button type="button" class="equipment-recipe" data-tip="item|${result.key}" aria-label="${escapeHTML(it.name + ' + ' + COMPONENTS[k].name + ' → ' + result.name)}">${equipmentImage(key)}<span>+</span>${equipmentImage(k)}<span>→</span>${equipmentImage(result.key)}</button>`] : [];
     });
     h += recipes.length
-      ? `<h5>조합 가능한 장비</h5>${recipes.join('')}<div class="hint">조합할 수 있는 기본 장비 위에 놓으면 합쳐집니다.</div>`
+      ? `<h5>조합 가능한 장비</h5><div class="equipment-recipes">${recipes.join('')}</div>`
       : '<div class="hint">등록된 조합이 없습니다.</div>';
   } else {
     h += '<div class="hint">라운드 보상으로 획득합니다.</div>';
@@ -141,7 +144,6 @@ const FIXED_TIPS = {
   round: `<h4>라운드</h4>총 ${MAX_ROUND}라운드. 5, 10, 15라운드에는 <b>보스</b>가 등장합니다. 패배하면 남은 적 수만큼 체력이 감소합니다.`,
   hp: `<h4>체력</h4>0이 되면 게임 오버입니다. 전투에서 패배하면 <b>2 + 생존한 적 수</b> 이상의 피해를 받습니다.`,
   gold: `<h4>크레딧</h4>보유 크레딧 10당 이자 +1 (최대 +5). 연승/연패 보너스와 승리 보너스가 추가로 지급됩니다.`,
-  kills: `<h4>청휘석 (처치 점수)</h4>쓰러뜨린 적의 누적 수입니다. 최종 점수에 반영됩니다.`,
   'btn-syn': PC_MODE ? `<h4>좌측 패널 접기/펼치기</h4>시너지·장비 보관함 창을 접거나 펼칩니다. 단축키 <b>S</b>` : `<h4>시너지 패널 접기/펼치기</h4>단축키 <b>S</b>`,
   'tab-syn': `<h4>시너지 화면</h4>출전 중인 학원·역할 시너지를 확인합니다. 단축키 <b>I</b>로 전환`,
   'tab-inv': `<h4>장비 보관함 화면</h4>보유 중인 장비를 확인하고 학생에게 드래그해 장착합니다. 단축키 <b>I</b>로 전환`,
@@ -204,7 +206,7 @@ function tipHTMLFor(spec) {
     case 'pl': return playerTipHTML(+arg);
     case 'item': return itemTipHTML(arg);
     case 'inv': { const k = G.inv[+arg]; return k ? itemTipHTML(k) : null; }
-    case 'eq': { const [uid, idx] = arg.split(':'); const loc = S.locOfUid(+uid); if (!loc) return null; const k = S.getUnit(loc).items[+idx]; return k ? itemTipHTML(k) + '<div class="hint">클릭하면 보관함으로 되돌립니다.</div>' : null; }
+    case 'eq': { const [uid, idx] = arg.split(':'); const loc = S.locOfUid(+uid); if (!loc) return null; const k = S.getUnit(loc).items[+idx]; return k ? itemTipHTML(k) : null; }
     case 'enemy': return `<h4>${ENEMY_TYPES[arg].name}</h4>${ENEMY_TYPES[arg].boss ? '<b>보스</b> — 체력이 매우 높고 강력한 스킬을 사용합니다.' : '헬멧단 소속 적. 역할: ' + ROLES[ENEMY_TYPES[arg].role].name + ' · ' + WEAPONS[ENEMY_TYPES[arg].weapon].name}`;
     case 'recipe': { const [a, b] = arg.split('+'); const r = combine(a, b); return r ? itemTipHTML(r.key) : ''; }
     case 'skill': {
@@ -327,7 +329,11 @@ function openTipKey(key, x, y) {
   showTip(html, x, y);
 }
 
+const isEquipmentTip = (key) => /^(item|inv|eq|recipe)\|/.test(key ?? '');
+let suppressEquipmentClick = false;
+
 function scheduleTip(key, x, y, immediate = false) {
+  if (isEquipmentTip(key)) return;
   clearTimeout(tipTimer); tipTimer = null;
   if (immediate || !PC_MODE || !UI.tipDelay) { openTipKey(key, x, y); return; }
   tipTimer = setTimeout(() => { tipTimer = null; openTipKey(key, x, y); }, UI.tipDelay);
@@ -420,7 +426,6 @@ function renderTop() {
   } else {
     $('#intnum').textContent = it > 0 ? `+${it}` : '';
   }
-  $('#killnum').textContent = G.stats.kills;
 }
 
 let lastTimerTxt = '';
@@ -628,7 +633,7 @@ function renderInv() {
     const k = G.inv[i];
     if (k) {
       const label = PC_MODE ? `<span class="iname">${escapeHTML(ITEMS[k].name)}</span>` : '';
-      const kb = PC_MODE ? ` tabindex="0" aria-label="${escapeHTML(ITEMS[k].name)}"` : '';
+      const kb = PC_MODE ? ` tabindex="0" role="button" aria-label="${escapeHTML(ITEMS[k].name)}"` : '';
       slots.push(`<div class="islot has" data-inv="${i}" data-tip="inv|${i}"${kb}><img src="${itemURL(k, 40)}" alt="">${label}</div>`);
     } else {
       slots.push(`<div class="islot"></div>`);
@@ -695,14 +700,14 @@ function renderRight() {
   let battler = null;
   if (loc.where === 'board' && UI.renderer) battler = UI.renderer.units.find((x) => x.uid === u.uid && x.team === 0);
   const st = statsFor(d, u.star, u.items, battler);
-  const eq = [0, 1, 2].map((i) => u.items[i] ? `<div class="eqslot has" data-eq="${u.uid}:${i}" data-tip="eq|${u.uid}:${i}"><img src="${itemURL(u.items[i], PC_MODE ? 46 : 36)}" alt=""></div>` : `<div class="eqslot" data-eqdrop="${u.uid}"></div>`).join('');
+  const eq = Array.from({ length: EQUIPMENT_SLOTS }, (_, i) => u.items[i] ? `<div class="eqslot has" tabindex="0" role="button" aria-label="장착 장비 상세" data-eq="${u.uid}:${i}" data-tip="eq|${u.uid}:${i}"><img src="${itemURL(u.items[i], PC_MODE ? 46 : 36)}" alt=""></div>` : `<div class="eqslot" data-eqdrop="${u.uid}"></div>`).join('');
   if (PC_MODE) {
     const canSell = !(loc.where === 'board' && G.phase !== 'prep');
     box.innerHTML = `<div class="ph"><span>학생 정보</span><em>${loc.where === 'board' ? '출전 중' : '벤치'}</em><button type="button" class="unit-close" id="btnUnitClose" aria-label="학생 정보 닫기" title="닫기 (Esc)">✕</button></div>
       <div class="ucard"><img class="pt" src="${portraitURL(d, 96)}" style="--cc:${COST_COLORS[d.cost - 1]}" alt=""><div><div class="nm">${escapeHTML(d.name)}</div><div class="st">${stars(u.star)}</div><div class="chips">${schoolChip(d.school)}${roleChip(d.role)}</div><div class="wpmeta">${WEAPONS[d.weapon].name} · ${d.cost}코스트</div></div></div>
       <div class="statgrid"><span>체력<b>${Math.round(st.maxHp)}</b></span><span>공격<b>${Math.round(st.atk)}</b></span><span>공속<b>${st.as.toFixed(2)}</b></span><span>방어<b>${pct(st.def)}</b></span><span>사거리<b>${st.range}칸</b></span><span>치명<b>${pct(st.crit)}</b></span></div>
       <div class="skline skcard" data-tip="skill|${d.key}:${u.star}" tabindex="0"><div class="skhead"><b class="t">${escapeHTML(d.skill.name)}</b><span class="skmeta">${d.skill.type === 'rules' ? '규칙형' : '액티브'} · ${st.mana0}/${st.manaMax}</span></div><div class="skdesc">${skillDesc(d, u.star).replace(/<\/?b>/g, '')}</div></div>
-      <div class="eqblock"><div class="eqblock-head"><span>장착 장비 (${u.items.length}/3)</span><small>클릭해 해제</small></div><div class="eqrow">${eq}</div></div>
+      <div class="eqblock"><div class="eqblock-head"><span>장착 장비 (${u.items.length}/${EQUIPMENT_SLOTS})</span><small>클릭해 상세 보기</small></div><div class="eqrow">${eq}</div></div>
       <div class="sellrow"><button class="btn white ${canSell ? '' : 'off'}" id="btnSell" data-tip="btn-sell"><span>${canSell ? `판매 +${S.sellPrice(u)}` : '전투 중 판매 불가'}</span>${canSell ? '<kbd>E</kbd>' : ''}</button></div>`;
     return;
   }
@@ -896,20 +901,32 @@ export function openModal(title, bodyHTML, cls = '') {
 export function closeModal() { $('#modal').classList.add('hidden'); }
 export function modalOpen() { return !$('#modal').classList.contains('hidden'); }
 
+function openEquipment(spec) {
+  const html = tipHTMLFor(spec);
+  if (!html) return;
+  openModal('장비 정보', html + (spec.startsWith('eq|') ? '<button type="button" class="btn white" id="btnUnequip"><span>장비 해제</span></button>' : ''), 'equipment-detail');
+  const release = $('#btnUnequip');
+  if (release) release.onclick = () => {
+    const [uid, index] = spec.slice(3).split(':').map(Number);
+    const loc = S.locOfUid(uid);
+    if (loc && S.unequip(loc, index)) { closeModal(); renderAll(); }
+  };
+}
+
 export function openRecipe() {
   if (modalOpen()) { closeModal(); return; }
-  let t = `${PC_MODE ? '<div class="recipe-scroll">' : ''}<table class="rtable"><tr><th></th>${COMP_KEYS.map((k) => `<th data-tip="item|${k}"><img src="${itemURL(k, 40)}"><small>${escapeHTML(COMPONENTS[k].name)}</small></th>`).join('')}</tr>`;
+  let t = `${PC_MODE ? '<div class="recipe-scroll">' : ''}<table class="rtable"><tr><th></th>${COMP_KEYS.map((k) => `<th tabindex="0" role="button" aria-label="${escapeHTML(COMPONENTS[k].name)}" data-tip="item|${k}"><img src="${itemURL(k, 40)}"></th>`).join('')}</tr>`;
   COMP_KEYS.forEach((a, i) => {
-    t += `<tr><th data-tip="item|${a}"><img src="${itemURL(a, 40)}"><small>${escapeHTML(COMPONENTS[a].name)}</small></th>`;
+    t += `<tr><th tabindex="0" role="button" aria-label="${escapeHTML(COMPONENTS[a].name)}" data-tip="item|${a}"><img src="${itemURL(a, 40)}"></th>`;
     COMP_KEYS.forEach((b, j) => {
       if (j < i) { t += `<td class="skip"></td>`; return; }
       const r = combine(a, b);
       if (!r) { t += '<td class="skip" aria-label="조합 없음">—</td>'; return; }
-      t += `<td class="${i === j ? 'diag' : ''}" data-tip="recipe|${a}+${b}"><img src="${itemURL(r.key, 48)}"><small style="display:block;font-size:${PC_MODE ? '12px' : '10px'};font-weight:800;color:var(--ink2)">${escapeHTML(r.name.length > 6 ? r.name.slice(0, 6) + '…' : r.name)}</small></td>`;
+      t += `<td class="${i === j ? 'diag' : ''}" tabindex="0" role="button" aria-label="${escapeHTML(COMPONENTS[a].name + ' + ' + COMPONENTS[b].name + ' → ' + r.name)}" data-tip="recipe|${a}+${b}">${equipmentImage(r.key, 48)}</td>`;
     });
     t += `</tr>`;
   });
-  t += `</table>${PC_MODE ? '</div>' : ''}<p style="text-align:center;margin-top:8px;font-size:12px;color:var(--ink2);font-weight:700">칸에 마우스를 올리면 효과가 표시됩니다 · 기본 장비 2개를 겹치면 조합 장비가 됩니다 (슬롯 3개)</p>`;
+  t += `</table>${PC_MODE ? '</div>' : ''}<p style="text-align:center;margin-top:8px;font-size:12px;color:var(--ink2);font-weight:700">장비를 클릭하면 효과와 조합을 확인할 수 있습니다.</p>`;
   openModal('장비 조합표', t);
 }
 
@@ -959,9 +976,9 @@ export function openHelp() {
     ${PC_MODE ? '<li><b>피버타임</b>은 전투 시간이 20초를 넘으면 시작됩니다. 양쪽의 기본 공격과 스킬 피해는 1.5배, 회복과 배리어는 0.5배가 됩니다.</li>' : ''}
     <li>같은 학생 <b>3명 = ★ 합성</b> (최대 ★3). 크레딧 10당 이자 +1 (최대 5).</li></ul>
     <h3>역할</h3><ul><li><b>탱커</b>: 샷건(사거리 1칸)·기관단총 등 전열. 높은 체력/방어로 피해를 받아냅니다.</li><li><b>딜러</b>: 돌격소총·기관총·저격총으로 화력 담당.</li><li><b>서포터</b>: 회복, 배리어, 버프. 뒷줄에 배치하세요.</li></ul>
-    <h3>장비 · 시너지</h3><p>${PC_MODE ? '좌측 패널의 전환 버튼(단축키 <b>I</b>)으로 <b>시너지</b>와 <b>장비 보관함</b>을 오갈 수 있습니다. ' : ''}보관함의 장비를 학생에게 드래그하세요. 기본 장비 2개는 자동 조합됩니다(조합표 <b>R</b>). 학원·역할 시너지는 서로 다른 학생 수로 단계가 오릅니다(<b>S</b>로 패널 접기).${PC_MODE ? ' 상점 카드는 클릭 또는 대기석으로 드래그해 구매할 수 있습니다.' : ''}</p>
+    <h3>장비 · 시너지</h3><p>${PC_MODE ? '좌측 패널의 전환 버튼(단축키 <b>I</b>)으로 <b>시너지</b>와 <b>장비 보관함</b>을 오갈 수 있습니다. ' : ''}학원·역할 시너지는 서로 다른 학생 수로 단계가 오릅니다(<b>S</b>로 패널 접기).${PC_MODE ? ' 상점 카드는 클릭 또는 대기석으로 드래그해 구매할 수 있습니다.' : ''}</p>
     <h3>단축키</h3><div class="keys"><span><kbd>Space</kbd>준비 완료/확인</span><span><kbd>D</kbd>리롤</span><span><kbd>F</kbd>경험치</span><span><kbd>L</kbd>상점 잠금</span><span><kbd>1-5</kbd>상점 구매</span><span><kbd>E</kbd>선택 판매</span>${PC_MODE ? '<span><kbd>I</kbd>시너지·장비 전환</span><span><kbd>B</kbd>전투 기록</span><span><kbd>Tab</kbd>카드·대기석 이동</span>' : '<span><kbd>A</kbd>자동 배치</span><span><kbd>Q</kbd>배속</span><span><kbd>P</kbd>일시정지</span>'}<span><kbd>S</kbd>${PC_MODE ? '좌측 패널 접기' : '시너지 토글'}</span><span><kbd>R</kbd>조합표</span><span><kbd>H</kbd>도움말</span><span><kbd>M</kbd>음소거</span><span><kbd>Esc</kbd>닫기/정찰 종료</span></div>
-    <p class="hint" style="margin-top:8px;color:var(--ink2);font-size:12px">학생·장비·적 위에 마우스를 올리면 스킬과 능력치가 툴팁으로 표시됩니다.</p>`);
+    <p class="hint" style="margin-top:8px;color:var(--ink2);font-size:12px">학생·적의 능력치는 마우스를 올려 확인하고, 장비의 효과와 조합은 클릭해 확인할 수 있습니다.</p>`);
 }
 
 export function openOptions() {
@@ -1159,6 +1176,10 @@ function endDrag(e) {
     if (el && el.closest('#benchRow') && S.canShop()) { S.buy(d.src.idx); renderAll(); }
     return;
   }
+  if (d.moved && d.kind === 'item') {
+    suppressEquipmentClick = true;
+    setTimeout(() => { suppressEquipmentClick = false; }, 0);
+  }
   if (!d.moved) {
     // 클릭
     if (d.kind === 'unit') { const u = S.getUnit(d.src); if (u) select(u.uid); }
@@ -1197,7 +1218,7 @@ export function initUI(renderer, hooks) {
   stage.addEventListener('mouseover', (e) => {
     if (drag && drag.moved) return;
     const t = e.target.closest('[data-tip]');
-    if (!t) return;
+    if (!t || isEquipmentTip(t.dataset.tip)) return;
     const key = t.dataset.tip;
     const p = stagePt(e);
     scheduleTip(key, p.x, p.y, false);
@@ -1208,13 +1229,13 @@ export function initUI(renderer, hooks) {
   });
   stage.addEventListener('mouseout', (e) => {
     const t = e.target.closest('[data-tip]');
-    if (t && !t.contains(e.relatedTarget)) hideTip();
+    if (t && !isEquipmentTip(t.dataset.tip) && !t.contains(e.relatedTarget)) hideTip();
   });
   if (PC_MODE) {
     stage.addEventListener('focusin', (e) => {
       if (drag && drag.moved) return;
       const t = e.target.closest('[data-tip]');
-      if (!t || !t.matches(':focus-visible')) return;
+      if (!t || isEquipmentTip(t.dataset.tip) || !t.matches(':focus-visible')) return;
       const r = t.getBoundingClientRect();
       const sr = stage.getBoundingClientRect();
       const x = ((r.left + r.width / 2) - sr.left) / UI.scale;
@@ -1223,12 +1244,18 @@ export function initUI(renderer, hooks) {
     });
     stage.addEventListener('focusout', (e) => {
       const t = e.target.closest('[data-tip]');
-      if (t && !t.contains(e.relatedTarget)) hideTip();
+      if (t && !isEquipmentTip(t.dataset.tip) && !t.contains(e.relatedTarget)) hideTip();
     });
     stage.addEventListener('keydown', (e) => {
       if (e.key !== 'Enter' && e.key !== ' ') return;
       const t = e.target;
       if (!t || t === document.body) return;
+      const equipment = t.closest('[data-tip]');
+      if (equipment && isEquipmentTip(equipment.dataset.tip)) {
+        e.preventDefault(); e.stopPropagation();
+        openEquipment(equipment.dataset.tip);
+        return;
+      }
       const shop = t.closest('[data-shop]');
       if (shop && !shop.classList.contains('sold')) {
         e.preventDefault(); e.stopPropagation();
@@ -1294,7 +1321,7 @@ export function initUI(renderer, hooks) {
       return;
     }
     const eq = t.closest('[data-eq]');
-    if (eq) { const [uid, idx] = eq.dataset.eq.split(':'); const l = S.locOfUid(+uid); if (l) { S.unequip(l, +idx); renderAll(); hideTip(); } return; }
+    if (eq) return;
     const prep = G.phase === 'prep';
     const live = S.isLive();
     if (!prep && !live) {
@@ -1374,7 +1401,7 @@ export function initUI(renderer, hooks) {
     const invView = $('#invView');
     if (invGrid && invView) {
       invView.appendChild(invGrid);
-      invView.insertAdjacentHTML('beforeend', `<div class="inv-foot"><p class="inv-hint">학생에게 드래그해 장착 · 기본 2개 자동 조합</p><button type="button" class="btn white inv-recipe-btn" id="btnInvRecipe"><span>장비 조합표</span><kbd>R</kbd></button></div>`);
+      invView.insertAdjacentHTML('beforeend', `<div class="inv-foot"><button type="button" class="btn white inv-recipe-btn" id="btnInvRecipe"><span>장비 조합표</span><kbd>R</kbd></button></div>`);
       $('#btnInvRecipe').onclick = openRecipe;
     }
     document.querySelector('.invbox')?.remove();
@@ -1401,6 +1428,11 @@ export function initUI(renderer, hooks) {
   }
   $('#btnStart').onclick = () => hooks.primary();
   stage.addEventListener('click', (e) => {
+    const equipment = e.target.closest('[data-tip]');
+    if (equipment && isEquipmentTip(equipment.dataset.tip)) {
+      if (!suppressEquipmentClick) openEquipment(equipment.dataset.tip);
+      return;
+    }
     if (e.target.closest('#btnSell')) { sellSelected(); hideTip(); }
     else if (PC_MODE && e.target.closest('#btnUnitClose')) { select(null); sfx('click'); hideTip(); }
   });

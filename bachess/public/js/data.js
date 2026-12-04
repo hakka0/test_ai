@@ -21,6 +21,7 @@ export const FRONT_ROWS = Array.from({ length: SIDE_ROWS }, (_, row) => row);
 export const BACK_ROWS = FRONT_ROWS.slice().reverse();
 export const MAX_ROUND = 15;
 export const BENCH_SIZE = 9;
+export const EQUIPMENT_SLOTS = 2;
 export const STAR_MULT = [1, 1.8, 3.2];
 export const SKILL_MULT = [1, 1.6, 2.6];
 export const COST_MULT = [1, 1.25, 1.6, 2.05, 2.7];
@@ -232,27 +233,27 @@ export function skillDesc(def, star = 1) {
 
 // ---------- 장비 ----------
 const DEFAULT_COMPONENTS = {
-  mag:    { name: '확장 탄창',     desc: '공격 속도 +20%', stats: { asPct: 0.2 },  color: '#f2b233', glyph: 'mag' },
-  barrel: { name: '강화 총열',     desc: '공격력 +18%',    stats: { atkPct: 0.18 }, color: '#e2505c', glyph: 'barrel' },
+  mag:    { name: '속공 파우치',     desc: '공격 속도 +20%', stats: { asPct: 0.2 },  color: '#f2b233', glyph: 'mag' },
+  barrel: { name: '전술 라이트',     desc: '공격력 +18%',    stats: { atkPct: 0.18 }, color: '#e2505c', glyph: 'barrel' },
   vest:   { name: '방탄 조끼',     desc: '체력 +220',      stats: { hp: 220 },     color: '#4fbf6a', glyph: 'vest' },
   plate:  { name: '방어 플레이트', desc: '방어력 +10%',    stats: { def: 0.10 },   color: '#3d8df0', glyph: 'plate' },
   cell:   { name: '에너지 셀',     desc: '시작 마나 +20',  stats: { mana0: 20 },   color: '#a45ce6', glyph: 'cell' },
 };
 const RECIPES_RAW = [
-  ['mag', 'mag',       '속사 개조총',     '공격 속도 +50%',                                    { asPct: 0.5 }],
-  ['barrel', 'barrel', '대구경 탄환',     '공격력 +48%',                                       { atkPct: 0.48 }],
+  ['mag', 'mag',       '속공 장갑',     '공격 속도 +50%',                                    { asPct: 0.5 }],
+  ['barrel', 'barrel', '강습 장갑',     '공격력 +48%',                                       { atkPct: 0.48 }],
   ['vest', 'vest',     '강화 외골격',     '체력 +620, 초당 체력 1% 회복',                      { hp: 620, regen: 0.01 }],
-  ['plate', 'plate',   '중장갑',          '방어력 +28%',                                       { def: 0.28 }],
-  ['cell', 'cell',     '마나 역류기',     '시작 마나 +40, 마나 획득 +50%',                     { mana0: 40, manaGain: 0.5 }],
-  ['mag', 'barrel',    '전술 조준경',     '공속 +20%, 공격력 +18%, 치명타 +20%',               { asPct: 0.2, atkPct: 0.18, crit: 0.2 }],
-  ['mag', 'vest',      '서바이벌 키트',   '공속 +20%, 체력 +220, 생명력 흡수 12%',             { asPct: 0.2, hp: 220, steal: 0.12 }],
-  ['mag', 'plate',     '반동 흡수 개머리판', '공속 +20%, 방어력 +10%, 사거리 +1칸',             { asPct: 0.2, def: 0.1, range: 1 }],
-  ['mag', 'cell',      '속사 모드',       '공속 +20%, 시작 마나 +20, 마나 획득 +30%',          { asPct: 0.2, mana0: 20, manaGain: 0.3 }],
-  ['barrel', 'vest',   '돌격 장비',       '공격력 +18%, 체력 +220, 전투 시작 시 배리어 150',   { atkPct: 0.18, hp: 220, shield0: 150 }],
-  ['barrel', 'plate',  '철갑탄',          '공격력 +18%, 방어력 +10%, 적 방어력 30% 무시',      { atkPct: 0.18, def: 0.1, pen: 0.3 }],
-  ['barrel', 'cell',   '에너지 탄',       '공격력 +18%, 시작 마나 +20, 스킬 피해 +30%',        { atkPct: 0.18, mana0: 20, skillAmp: 0.3 }],
+  ['plate', 'plate',   '방호 코트',          '방어력 +28%',                                       { def: 0.28 }],
+  ['cell', 'cell',     '마나 충전기',     '시작 마나 +40, 마나 획득 +50%',                     { mana0: 40, manaGain: 0.5 }],
+  ['mag', 'barrel',    '정찰 쌍안경',     '공속 +20%, 공격력 +18%, 치명타 +20%',               { asPct: 0.2, atkPct: 0.18, crit: 0.2 }],
+  ['mag', 'vest',      '응급 구급가방',   '공속 +20%, 체력 +220, 생명력 흡수 12%',             { asPct: 0.2, hp: 220, steal: 0.12 }],
+  ['mag', 'plate',     '반동 흡수 견갑', '공속 +20%, 방어력 +10%, 사거리 +1칸',             { asPct: 0.2, def: 0.1, range: 1 }],
+  ['mag', 'cell',      '전술 손목시계',       '공속 +20%, 시작 마나 +20, 마나 획득 +30%',          { asPct: 0.2, mana0: 20, manaGain: 0.3 }],
+  ['barrel', 'vest',   '돌격 배낭',       '공격력 +18%, 체력 +220, 전투 시작 시 배리어 150',   { atkPct: 0.18, hp: 220, shield0: 150 }],
+  ['barrel', 'plate',  '강화 보온병',          '공격력 +18%, 방어력 +10%, 적 방어력 30% 무시',      { atkPct: 0.18, def: 0.1, pen: 0.3 }],
+  ['barrel', 'cell',   '에너지 카트리지',       '공격력 +18%, 시작 마나 +20, 스킬 피해 +30%',        { atkPct: 0.18, mana0: 20, skillAmp: 0.3 }],
   ['vest', 'plate',    '전술 방패',       '체력 +220, 방어력 +10%, 전투 시작 시 배리어 260',   { hp: 220, def: 0.1, shield0: 260 }],
-  ['vest', 'cell',     '재생 모듈',       '체력 +220, 시작 마나 +20, 초당 체력 2% 회복',       { hp: 220, mana0: 20, regen: 0.02 }],
+  ['vest', 'cell',     '재생 팔찌',       '체력 +220, 시작 마나 +20, 초당 체력 2% 회복',       { hp: 220, mana0: 20, regen: 0.02 }],
   ['plate', 'cell',    '에너지 배리어',   '방어력 +10%, 시작 마나 +20, 피격 시 마나 +100%',    { def: 0.1, mana0: 20, hitMana: 1.0 }],
 ];
 const DEFAULT_ITEMS = Object.fromEntries(Object.entries(DEFAULT_COMPONENTS).map(([key, item]) =>

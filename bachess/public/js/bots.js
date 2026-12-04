@@ -1,6 +1,6 @@
 // PVP 봇: 상점/경제/배치/장비 AI, 매치메이킹, 순위 계산 (DOM 의존 없음)
 import {
-  UNITS, UNIT_BY_KEY, SHOP_ODDS, XP_NEED, MAX_LEVEL, COLS, CENTER_COLS, FRONT_ROWS, BACK_ROWS,
+  EQUIPMENT_SLOTS, UNITS, UNIT_BY_KEY, SHOP_ODDS, XP_NEED, MAX_LEVEL, COLS, CENTER_COLS, FRONT_ROWS, BACK_ROWS,
   REWARD_KEYS, COST_MULT, STAR_MULT, ITEMS, combine, dropsFor, BENCH_SIZE,
 } from './data.js';
 import { simulateMatch } from './sim.js';
@@ -51,7 +51,7 @@ function mergeAll(b) {
           const keep = three[0];
           keep.star = star + 1;
           for (const e of three.slice(1)) { keep.items.push(...e.items); b.units.splice(b.units.indexOf(e), 1); }
-          while (keep.items.length > 3) b.inv.push(keep.items.pop());
+          while (keep.items.length > EQUIPMENT_SLOTS) b.inv.push(keep.items.pop());
           did = true; break;
         }
       }
@@ -116,14 +116,14 @@ function equipBot(b) {
   for (const it of b.inv.slice()) {
     const info = ITEMS[it];
     const role = info.tier === 1 ? pref[it] : 'dealer';
-    const canEquip = (u) => u.items.length < 3 || u.items.some((k) => combine(it, k));
+    const canEquip = (u) => u.items.length < EQUIPMENT_SLOTS || u.items.some((k) => combine(it, k));
     let cands = board.filter((u) => UNIT_BY_KEY[u.key].role === role && canEquip(u));
     if (!cands.length) cands = board.filter(canEquip);
     if (!cands.length) continue;
     const u = cands.sort((x, y) => y.items.length - x.items.length || power(y) - power(x))[0];
     const j = info.tier === 1 ? u.items.findIndex((k) => combine(it, k)) : -1;
     if (j >= 0) u.items[j] = combine(it, u.items[j]).key;
-    else if (u.items.length < 3) u.items.push(it);
+    else if (u.items.length < EQUIPMENT_SLOTS) u.items.push(it);
     else continue;
     b.inv.splice(b.inv.indexOf(it), 1);
   }

@@ -1,6 +1,6 @@
 // 게임 상태, 경제, 상점, 합성, 장비 로직
 import {
-  UNITS, UNIT_BY_KEY, POOL_SIZE, SHOP_ODDS, XP_NEED, MAX_LEVEL, BENCH_SIZE, COLS, SIDE_ROWS, CENTER_COLS, FRONT_ROWS, BACK_ROWS,
+  EQUIPMENT_SLOTS, UNITS, UNIT_BY_KEY, POOL_SIZE, SHOP_ODDS, XP_NEED, MAX_LEVEL, BENCH_SIZE, COLS, SIDE_ROWS, CENTER_COLS, FRONT_ROWS, BACK_ROWS,
   MAX_ROUND, ITEMS, COMP_KEYS, REWARD_KEYS, combine, dropsFor, SYNERGIES, SYNERGY_ORDER, PC_MODE,
 } from './data.js';
 import { buildPlayerBattlers, buildEnemyBattlers, buildTeamBattlers, Battle, calcSynergies } from './sim.js';
@@ -191,8 +191,8 @@ function runMerges(benchOnly = false) {
           for (const e of eat) { items.push(...e.u.items); setUnit(e, null); }
           // 벤치 임시 슬롯 처리 (bench.push 로 늘어난 경우)
           keep.u.star = star + 1;
-          keep.u.items = items.slice(0, 3);
-          for (const extra of items.slice(3)) G.inv.push(extra);
+          keep.u.items = items.slice(0, EQUIPMENT_SLOTS);
+          for (const extra of items.slice(EQUIPMENT_SLOTS)) G.inv.push(extra);
           G.stats.merges++;
           emit('merge', { uid: keep.u.uid, star: keep.u.star, name: def.name });
           emit('sfx', 'merge');
@@ -284,7 +284,7 @@ export function equip(invIdx, loc) {
       }
     }
   }
-  if (u.items.length >= 3) { toast('장비 슬롯이 가득 찼습니다.', 'warn'); emit('sfx', 'deny'); return false; }
+  if (u.items.length >= EQUIPMENT_SLOTS) { toast('장비 슬롯이 가득 찼습니다.', 'warn'); emit('sfx', 'deny'); return false; }
   u.items.push(key); G.inv.splice(invIdx, 1);
   emit('sfx', 'buy'); emit('change');
   return true;

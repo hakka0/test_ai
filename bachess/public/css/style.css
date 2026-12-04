@@ -510,7 +510,6 @@ kbd { font: 700 10px/1 'Noto Sans KR', sans-serif; background: rgba(20, 40, 80, 
   .pill.streak.streak-lose b { color: #1a66be; }
   .pill.streak.streak-lose span { color: #2b548a; }
   .pill.streak.streak-lose #streakIco { fill: #45a8ff; stroke: #1a63b8; }
-  .pill.gem { min-width: 78px; }
 
   /* 순위표: 1024×768(0.8배)에서도 44px 이상 터치/클릭 높이를 유지하고 내부 스크롤 지원 */
   #lbPanel { display: flex; flex-direction: column; padding: 0 4px 6px 0; }
@@ -867,3 +866,13 @@ kbd { font: 700 10px/1 'Noto Sans KR', sans-serif; background: rgba(20, 40, 80, 
 
 .recipe-scroll { max-width: 100%; overflow-x: auto; }
 .recipe-scroll .rtable th, .recipe-scroll .rtable td { min-width: 68px; }
+
+.equipment-detail .equipment-recipes { display: grid; gap: 8px; }
+.equipment-recipe { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 8px; }
+button.equipment-recipe { width: 100%; border: 1px solid #cbd8e9; border-radius: 8px; background: #eef4fc; cursor: pointer; color: #233e65; font: inherit; }
+button.equipment-recipe:hover, button.equipment-recipe:focus-visible { border-color: #288ecb; background: #e1efff; }
+.equipment-recipe img { width: 48px; height: 48px; object-fit: contain; }
+.equipment-detail h4 { margin: 0 0 8px; }
+.equipment-detail h5 { margin: 16px 0 8px; }
+.equipment-detail #btnUnequip { margin-top: 16px; }
+.rtable [role="button"] { cursor: pointer; }
