@@ -19,7 +19,7 @@ let uidSeq = 1;
 export function makePlayer(id, name, isBot, skill = 1) {
   return {
     id, name, bot: isBot, skill, style: (Math.random() * 4) | 0, hp: PVP_HP, maxHp: PVP_HP, alive: true, elimRound: 0,
-    gold: 10, level: 3, xp: 0, streak: 0, wins: 0, losses: 0, units: [], inv: [], placed: [], readyAt: 0, ready: false, lastOpp: -1, oppHist: [],
+    gold: 10, level: 1, xp: 0, streak: 0, wins: 0, losses: 0, units: [], inv: [], placed: [], readyAt: 0, ready: false, lastOpp: -1, oppHist: [],
   };
 }
 export function makeBots(n = PVP_PLAYERS - 1) {
@@ -86,7 +86,7 @@ function sellWeakest(b) {
 // 라운드 시작 시 봇의 구매/배치/장비
 export function botPrep(b, round) {
   const reserve = round < 3 ? 0 : [0, 10, 20, 30][b.style];
-  const targetLv = Math.min(MAX_LEVEL, Math.max(3, Math.round(3 + (round - 1) / 2.2 + (b.skill - 0.75) * 1.6)));
+  const targetLv = Math.min(MAX_LEVEL, Math.max(1, Math.round(1 + (round - 1) / 2.2 + (b.skill - 0.75) * 1.6)));
   while (b.level < targetLv && b.gold - 4 >= reserve) { b.gold -= 4; addXp(b, 4); }
   const maxRolls = round < 3 ? 1 : Math.floor(2 + b.skill * 5);
   for (let roll = 0; roll <= maxRolls; roll++) {

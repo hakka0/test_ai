@@ -16,7 +16,7 @@ const emit = (type, data) => { for (const l of listeners) l(type, data); };
 export const toast = (msg, kind = 'info') => emit('toast', { msg, kind });
 
 export const G = {
-  phase: 'title', round: 1, hp: 20, maxHp: 20, gold: 10, level: 3, xp: 0, streak: 0,
+  phase: 'title', round: 1, hp: 20, maxHp: 20, gold: 10, level: 1, xp: 0, streak: 0,
   shop: [], locked: false, bench: [], board: [], inv: [], pool: {}, uidSeq: 1,
   stats: { kills: 0, wins: 0, losses: 0, merges: 0, maxGold: 0 }, lastResult: null, battle: null,
   mode: 'pvp', players: [], prepT: 0, prepMax: 0, ready: false, matchT: 0, opp: null, oppGhost: false, revealOpp: false, matches: [], pending: [], results: [], history: [],
@@ -36,7 +36,7 @@ export function newGame(mode = 'pvp') {
   const hp0 = mode === 'pvp' ? PVP_HP : 20;
   Object.assign(G, {
     mode, players: [], prepT: 0, prepMax: 0, ready: false, matchT: 0, opp: null, oppGhost: false, revealOpp: false, matches: [], pending: [], results: [], history: [],
-    phase: 'prep', round: 1, hp: hp0, maxHp: hp0, gold: 10, level: 3, xp: 0, streak: 0, locked: false,
+    phase: 'prep', round: 1, hp: hp0, maxHp: hp0, gold: 10, level: 1, xp: 0, streak: 0, locked: false,
     shop: [null, null, null, null, null], bench: Array(BENCH_SIZE).fill(null), board: Array(BOARD_SLOTS).fill(null),
     inv: [], pool: {}, uidSeq: 1, lastResult: null, battle: null,
     stats: { kills: 0, wins: 0, losses: 0, merges: 0, maxGold: 10 },
