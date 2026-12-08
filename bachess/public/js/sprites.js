@@ -1,5 +1,6 @@
 // 학생 이미지와 코드로 그리는 기본 스프라이트 / 아이템 아이콘
 import { SCHOOLS, ITEMS, COST_COLORS, PC_MODE, UNITS } from './data.js';
+import { EQUIPMENT_ART_ITEMS, EQUIPMENT_ART_VERSION } from './equipment-art.js';
 
 const OUT = 'rgba(32,44,78,0.62)';
 const SKIN = '#ffe7d6';
@@ -124,11 +125,10 @@ function drawEnemy(ctx, d, color) {
 }
 
 const studentArtRoot = new URL('../units/students/', import.meta.url);
-const equipmentArtURL = new URL('../equipment/icons.png', import.meta.url).href;
-const equipmentArtKeys = ['mag', 'barrel', 'vest', 'plate', 'cell',
-  'mag2', 'barrel2', 'vest2', 'plate2', 'cell2',
-  'mag_barrel', 'mag_vest', 'mag_plate', 'mag_cell', 'barrel_vest',
-  'barrel_plate', 'barrel_cell', 'vest_plate', 'vest_cell', 'plate_cell'];
+const equipmentArtURL = new URL(PC_MODE
+  ? `../equipment/schaledb-icons.png?art=${EQUIPMENT_ART_VERSION}`
+  : '../equipment/icons.png', import.meta.url).href;
+const equipmentArtKeys = EQUIPMENT_ART_ITEMS.map(({ key }) => key);
 let equipmentArt;
 let equipmentReady;
 
