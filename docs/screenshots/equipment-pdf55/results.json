@@ -1,0 +1,30 @@
+[
+  {
+    "width": 1400,
+    "height": 1000,
+    "heading": "장비 일러스트 도감",
+    "basic": 10,
+    "advanced": 55,
+    "total": 65,
+    "partCapMatches": 10,
+    "searchAndDetails": true,
+    "downloadMatchesPNG": true,
+    "pageOverflow": false,
+    "errors": [],
+    "failures": []
+  },
+  {
+    "width": 1024,
+    "height": 768,
+    "heading": "장비 일러스트 도감",
+    "basic": 10,
+    "advanced": 55,
+    "total": 65,
+    "partCapMatches": 10,
+    "searchAndDetails": true,
+    "downloadMatchesPNG": true,
+    "pageOverflow": false,
+    "errors": [],
+    "failures": []
+  }
+]

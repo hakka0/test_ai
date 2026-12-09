@@ -1,0 +1,11 @@
+﻿key,name,category,wear_position,schaledb_id,image
+cap,무지 캡모자,Hat,머리,1000,basic/cap.png
+hairpin,날개 헤어핀,Hairpin,머리 장식,6003,basic/hairpin.png
+necklace,블루투스 목걸이,Necklace,목,9000,basic/necklace.png
+badge,서벌 금속 배지,Badge,가슴,5000,basic/badge.png
+bag,방수 스포츠백,Bag,어깨·손,4000,basic/bag.png
+gloves,스포츠용 장갑,Gloves,손,2000,basic/gloves.png
+watch,방수 디지털 시계,Watch,손목,8000,basic/watch.png
+shoes,핑크 스니커즈,Shoes,발,3000,basic/shoes.png
+charm,교통안전 부적,Charm,허리·주머니,7000,basic/charm.png
+sleeves,팔 토시,Gloves,팔,2006,basic/sleeves.png
