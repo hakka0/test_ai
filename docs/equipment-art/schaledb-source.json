@@ -1,0 +1,196 @@
+{
+  "referenceSite": "https://schaledb.com/equipment",
+  "sourceRepository": "https://github.com/SchaleDB/SchaleDB",
+  "sourceRevision": "70a2c4b8982ca860687898e61848847a60ffe3b8",
+  "sourceData": "https://raw.githubusercontent.com/SchaleDB/SchaleDB/70a2c4b8982ca860687898e61848847a60ffe3b8/data/kr/equipment.json",
+  "asset": "bachess/public/equipment/schaledb-icons.png",
+  "artVersion": "20261209-schaledb-v1",
+  "generation": "AI-generated toon redraws using SchaleDB images as object references and existing Shiroko/Hifumi portraits as style references. Original artwork is not used as runtime equipment assets. Small logos and lettering are simplified.",
+  "width": 1402,
+  "height": 1122,
+  "columns": 5,
+  "rows": 4,
+  "sha256": "1b21ada2aee7e18521d21eeefa00f84199c26a0b0271980f78ca4b1eeb27ecca",
+  "items": [
+    {
+      "key": "mag",
+      "id": 2000,
+      "name": "스포츠용 장갑",
+      "category": "Gloves",
+      "tier": 1,
+      "icon": "equipment_icon_gloves_tier1",
+      "sourceImage": "https://raw.githubusercontent.com/SchaleDB/SchaleDB/70a2c4b8982ca860687898e61848847a60ffe3b8/images/equipment/full/equipment_icon_gloves_tier1.webp"
+    },
+    {
+      "key": "barrel",
+      "id": 1000,
+      "name": "무지 캡모자",
+      "category": "Hat",
+      "tier": 1,
+      "icon": "equipment_icon_hat_tier1",
+      "sourceImage": "https://raw.githubusercontent.com/SchaleDB/SchaleDB/70a2c4b8982ca860687898e61848847a60ffe3b8/images/equipment/full/equipment_icon_hat_tier1.webp"
+    },
+    {
+      "key": "vest",
+      "id": 6000,
+      "name": "테니스 헤어밴드",
+      "category": "Hairpin",
+      "tier": 1,
+      "icon": "equipment_icon_hairpin_tier1",
+      "sourceImage": "https://raw.githubusercontent.com/SchaleDB/SchaleDB/70a2c4b8982ca860687898e61848847a60ffe3b8/images/equipment/full/equipment_icon_hairpin_tier1.webp"
+    },
+    {
+      "key": "plate",
+      "id": 4000,
+      "name": "방수 스포츠백",
+      "category": "Bag",
+      "tier": 1,
+      "icon": "equipment_icon_bag_tier1",
+      "sourceImage": "https://raw.githubusercontent.com/SchaleDB/SchaleDB/70a2c4b8982ca860687898e61848847a60ffe3b8/images/equipment/full/equipment_icon_bag_tier1.webp"
+    },
+    {
+      "key": "cell",
+      "id": 9000,
+      "name": "블루투스 목걸이",
+      "category": "Necklace",
+      "tier": 1,
+      "icon": "equipment_icon_necklace_tier1",
+      "sourceImage": "https://raw.githubusercontent.com/SchaleDB/SchaleDB/70a2c4b8982ca860687898e61848847a60ffe3b8/images/equipment/full/equipment_icon_necklace_tier1.webp"
+    },
+    {
+      "key": "mag2",
+      "id": 2001,
+      "name": "니트 벙어리 장갑",
+      "category": "Gloves",
+      "tier": 2,
+      "icon": "equipment_icon_gloves_tier2",
+      "sourceImage": "https://raw.githubusercontent.com/SchaleDB/SchaleDB/70a2c4b8982ca860687898e61848847a60ffe3b8/images/equipment/full/equipment_icon_gloves_tier2.webp"
+    },
+    {
+      "key": "barrel2",
+      "id": 1003,
+      "name": "리본 베레모",
+      "category": "Hat",
+      "tier": 4,
+      "icon": "equipment_icon_hat_tier4",
+      "sourceImage": "https://raw.githubusercontent.com/SchaleDB/SchaleDB/70a2c4b8982ca860687898e61848847a60ffe3b8/images/equipment/full/equipment_icon_hat_tier4.webp"
+    },
+    {
+      "key": "vest2",
+      "id": 6003,
+      "name": "날개 헤어핀",
+      "category": "Hairpin",
+      "tier": 4,
+      "icon": "equipment_icon_hairpin_tier4",
+      "sourceImage": "https://raw.githubusercontent.com/SchaleDB/SchaleDB/70a2c4b8982ca860687898e61848847a60ffe3b8/images/equipment/full/equipment_icon_hairpin_tier4.webp"
+    },
+    {
+      "key": "plate2",
+      "id": 4003,
+      "name": "감색 스쿨백",
+      "category": "Bag",
+      "tier": 4,
+      "icon": "equipment_icon_bag_tier4",
+      "sourceImage": "https://raw.githubusercontent.com/SchaleDB/SchaleDB/70a2c4b8982ca860687898e61848847a60ffe3b8/images/equipment/full/equipment_icon_bag_tier4.webp"
+    },
+    {
+      "key": "cell2",
+      "id": 9003,
+      "name": "십자가 초커",
+      "category": "Necklace",
+      "tier": 4,
+      "icon": "equipment_icon_necklace_tier4",
+      "sourceImage": "https://raw.githubusercontent.com/SchaleDB/SchaleDB/70a2c4b8982ca860687898e61848847a60ffe3b8/images/equipment/full/equipment_icon_necklace_tier4.webp"
+    },
+    {
+      "key": "mag_barrel",
+      "id": 8000,
+      "name": "방수 디지털 시계",
+      "category": "Watch",
+      "tier": 1,
+      "icon": "equipment_icon_watch_tier1",
+      "sourceImage": "https://raw.githubusercontent.com/SchaleDB/SchaleDB/70a2c4b8982ca860687898e61848847a60ffe3b8/images/equipment/full/equipment_icon_watch_tier1.webp"
+    },
+    {
+      "key": "mag_vest",
+      "id": 3000,
+      "name": "핑크 스니커즈",
+      "category": "Shoes",
+      "tier": 1,
+      "icon": "equipment_icon_shoes_tier1",
+      "sourceImage": "https://raw.githubusercontent.com/SchaleDB/SchaleDB/70a2c4b8982ca860687898e61848847a60ffe3b8/images/equipment/full/equipment_icon_shoes_tier1.webp"
+    },
+    {
+      "key": "mag_plate",
+      "id": 3001,
+      "name": "어그 부츠",
+      "category": "Shoes",
+      "tier": 2,
+      "icon": "equipment_icon_shoes_tier2",
+      "sourceImage": "https://raw.githubusercontent.com/SchaleDB/SchaleDB/70a2c4b8982ca860687898e61848847a60ffe3b8/images/equipment/full/equipment_icon_shoes_tier2.webp"
+    },
+    {
+      "key": "mag_cell",
+      "id": 8001,
+      "name": "가죽 손목 시계",
+      "category": "Watch",
+      "tier": 2,
+      "icon": "equipment_icon_watch_tier2",
+      "sourceImage": "https://raw.githubusercontent.com/SchaleDB/SchaleDB/70a2c4b8982ca860687898e61848847a60ffe3b8/images/equipment/full/equipment_icon_watch_tier2.webp"
+    },
+    {
+      "key": "barrel_vest",
+      "id": 1001,
+      "name": "니트 털모자",
+      "category": "Hat",
+      "tier": 2,
+      "icon": "equipment_icon_hat_tier2",
+      "sourceImage": "https://raw.githubusercontent.com/SchaleDB/SchaleDB/70a2c4b8982ca860687898e61848847a60ffe3b8/images/equipment/full/equipment_icon_hat_tier2.webp"
+    },
+    {
+      "key": "barrel_plate",
+      "id": 2002,
+      "name": "페로로 오븐 장갑",
+      "category": "Gloves",
+      "tier": 3,
+      "icon": "equipment_icon_gloves_tier3",
+      "sourceImage": "https://raw.githubusercontent.com/SchaleDB/SchaleDB/70a2c4b8982ca860687898e61848847a60ffe3b8/images/equipment/full/equipment_icon_gloves_tier3.webp"
+    },
+    {
+      "key": "barrel_cell",
+      "id": 8003,
+      "name": "앤티크 회중 시계",
+      "category": "Watch",
+      "tier": 4,
+      "icon": "equipment_icon_watch_tier4",
+      "sourceImage": "https://raw.githubusercontent.com/SchaleDB/SchaleDB/70a2c4b8982ca860687898e61848847a60ffe3b8/images/equipment/full/equipment_icon_watch_tier4.webp"
+    },
+    {
+      "key": "vest_plate",
+      "id": 5000,
+      "name": "서벌 금속 배지",
+      "category": "Badge",
+      "tier": 1,
+      "icon": "equipment_icon_badge_tier1",
+      "sourceImage": "https://raw.githubusercontent.com/SchaleDB/SchaleDB/70a2c4b8982ca860687898e61848847a60ffe3b8/images/equipment/full/equipment_icon_badge_tier1.webp"
+    },
+    {
+      "key": "vest_cell",
+      "id": 5001,
+      "name": "마나슬루 펠트 배지",
+      "category": "Badge",
+      "tier": 2,
+      "icon": "equipment_icon_badge_tier2",
+      "sourceImage": "https://raw.githubusercontent.com/SchaleDB/SchaleDB/70a2c4b8982ca860687898e61848847a60ffe3b8/images/equipment/full/equipment_icon_badge_tier2.webp"
+    },
+    {
+      "key": "plate_cell",
+      "id": 7000,
+      "name": "교통안전 부적",
+      "category": "Charm",
+      "tier": 1,
+      "icon": "equipment_icon_charm_tier1",
+      "sourceImage": "https://raw.githubusercontent.com/SchaleDB/SchaleDB/70a2c4b8982ca860687898e61848847a60ffe3b8/images/equipment/full/equipment_icon_charm_tier1.webp"
+    }
+  ]
+}

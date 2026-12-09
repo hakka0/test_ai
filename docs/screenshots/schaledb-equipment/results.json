@@ -1,0 +1,327 @@
+{
+  "pc": [
+    {
+      "width": 1400,
+      "height": 1000,
+      "pc": true,
+      "records": [
+        {
+          "key": "mag",
+          "name": "스포츠용 장갑",
+          "expected": "스포츠용 장갑",
+          "opaque": 1546,
+          "transparent": 1422
+        },
+        {
+          "key": "barrel",
+          "name": "무지 캡모자",
+          "expected": "무지 캡모자",
+          "opaque": 1355,
+          "transparent": 1602
+        },
+        {
+          "key": "vest",
+          "name": "테니스 헤어밴드",
+          "expected": "테니스 헤어밴드",
+          "opaque": 1005,
+          "transparent": 2000
+        },
+        {
+          "key": "plate",
+          "name": "방수 스포츠백",
+          "expected": "방수 스포츠백",
+          "opaque": 1586,
+          "transparent": 1323
+        },
+        {
+          "key": "cell",
+          "name": "블루투스 목걸이",
+          "expected": "블루투스 목걸이",
+          "opaque": 413,
+          "transparent": 2519
+        },
+        {
+          "key": "mag2",
+          "name": "니트 벙어리 장갑",
+          "expected": "니트 벙어리 장갑",
+          "opaque": 1530,
+          "transparent": 1460
+        },
+        {
+          "key": "barrel2",
+          "name": "리본 베레모",
+          "expected": "리본 베레모",
+          "opaque": 1108,
+          "transparent": 1790
+        },
+        {
+          "key": "vest2",
+          "name": "날개 헤어핀",
+          "expected": "날개 헤어핀",
+          "opaque": 884,
+          "transparent": 2006
+        },
+        {
+          "key": "plate2",
+          "name": "감색 스쿨백",
+          "expected": "감색 스쿨백",
+          "opaque": 1472,
+          "transparent": 1472
+        },
+        {
+          "key": "cell2",
+          "name": "십자가 초커",
+          "expected": "십자가 초커",
+          "opaque": 929,
+          "transparent": 1963
+        },
+        {
+          "key": "mag_barrel",
+          "name": "방수 디지털 시계",
+          "expected": "방수 디지털 시계",
+          "opaque": 1379,
+          "transparent": 1536
+        },
+        {
+          "key": "mag_vest",
+          "name": "핑크 스니커즈",
+          "expected": "핑크 스니커즈",
+          "opaque": 1385,
+          "transparent": 1513
+        },
+        {
+          "key": "mag_plate",
+          "name": "어그 부츠",
+          "expected": "어그 부츠",
+          "opaque": 1600,
+          "transparent": 1269
+        },
+        {
+          "key": "mag_cell",
+          "name": "가죽 손목 시계",
+          "expected": "가죽 손목 시계",
+          "opaque": 1062,
+          "transparent": 1921
+        },
+        {
+          "key": "barrel_vest",
+          "name": "니트 털모자",
+          "expected": "니트 털모자",
+          "opaque": 1486,
+          "transparent": 1444
+        },
+        {
+          "key": "barrel_plate",
+          "name": "페로로 오븐 장갑",
+          "expected": "페로로 오븐 장갑",
+          "opaque": 1486,
+          "transparent": 1476
+        },
+        {
+          "key": "barrel_cell",
+          "name": "앤티크 회중 시계",
+          "expected": "앤티크 회중 시계",
+          "opaque": 1397,
+          "transparent": 1407
+        },
+        {
+          "key": "vest_plate",
+          "name": "서벌 금속 배지",
+          "expected": "서벌 금속 배지",
+          "opaque": 631,
+          "transparent": 2327
+        },
+        {
+          "key": "vest_cell",
+          "name": "마나슬루 펠트 배지",
+          "expected": "마나슬루 펠트 배지",
+          "opaque": 1208,
+          "transparent": 1792
+        },
+        {
+          "key": "plate_cell",
+          "name": "교통안전 부적",
+          "expected": "교통안전 부적",
+          "opaque": 1338,
+          "transparent": 1666
+        }
+      ],
+      "version": "20261209-schaledb-v1",
+      "cached": [
+        "http://127.0.0.1:3000/equipment/icons.png",
+        "http://127.0.0.1:3000/equipment/schaledb-icons.png?art=20261209-schaledb-v1"
+      ],
+      "equipmentRequests": [
+        "http://127.0.0.1:3000/equipment/schaledb-icons.png?art=20261209-schaledb-v1"
+      ],
+      "cachedReload": true,
+      "errors": [],
+      "failures": []
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "pc": true,
+      "records": [
+        {
+          "key": "mag",
+          "name": "스포츠용 장갑",
+          "expected": "스포츠용 장갑",
+          "opaque": 1546,
+          "transparent": 1422
+        },
+        {
+          "key": "barrel",
+          "name": "무지 캡모자",
+          "expected": "무지 캡모자",
+          "opaque": 1355,
+          "transparent": 1602
+        },
+        {
+          "key": "vest",
+          "name": "테니스 헤어밴드",
+          "expected": "테니스 헤어밴드",
+          "opaque": 1005,
+          "transparent": 2000
+        },
+        {
+          "key": "plate",
+          "name": "방수 스포츠백",
+          "expected": "방수 스포츠백",
+          "opaque": 1586,
+          "transparent": 1323
+        },
+        {
+          "key": "cell",
+          "name": "블루투스 목걸이",
+          "expected": "블루투스 목걸이",
+          "opaque": 413,
+          "transparent": 2519
+        },
+        {
+          "key": "mag2",
+          "name": "니트 벙어리 장갑",
+          "expected": "니트 벙어리 장갑",
+          "opaque": 1530,
+          "transparent": 1460
+        },
+        {
+          "key": "barrel2",
+          "name": "리본 베레모",
+          "expected": "리본 베레모",
+          "opaque": 1108,
+          "transparent": 1790
+        },
+        {
+          "key": "vest2",
+          "name": "날개 헤어핀",
+          "expected": "날개 헤어핀",
+          "opaque": 884,
+          "transparent": 2006
+        },
+        {
+          "key": "plate2",
+          "name": "감색 스쿨백",
+          "expected": "감색 스쿨백",
+          "opaque": 1472,
+          "transparent": 1472
+        },
+        {
+          "key": "cell2",
+          "name": "십자가 초커",
+          "expected": "십자가 초커",
+          "opaque": 929,
+          "transparent": 1963
+        },
+        {
+          "key": "mag_barrel",
+          "name": "방수 디지털 시계",
+          "expected": "방수 디지털 시계",
+          "opaque": 1379,
+          "transparent": 1536
+        },
+        {
+          "key": "mag_vest",
+          "name": "핑크 스니커즈",
+          "expected": "핑크 스니커즈",
+          "opaque": 1385,
+          "transparent": 1513
+        },
+        {
+          "key": "mag_plate",
+          "name": "어그 부츠",
+          "expected": "어그 부츠",
+          "opaque": 1600,
+          "transparent": 1269
+        },
+        {
+          "key": "mag_cell",
+          "name": "가죽 손목 시계",
+          "expected": "가죽 손목 시계",
+          "opaque": 1062,
+          "transparent": 1921
+        },
+        {
+          "key": "barrel_vest",
+          "name": "니트 털모자",
+          "expected": "니트 털모자",
+          "opaque": 1486,
+          "transparent": 1444
+        },
+        {
+          "key": "barrel_plate",
+          "name": "페로로 오븐 장갑",
+          "expected": "페로로 오븐 장갑",
+          "opaque": 1486,
+          "transparent": 1476
+        },
+        {
+          "key": "barrel_cell",
+          "name": "앤티크 회중 시계",
+          "expected": "앤티크 회중 시계",
+          "opaque": 1397,
+          "transparent": 1407
+        },
+        {
+          "key": "vest_plate",
+          "name": "서벌 금속 배지",
+          "expected": "서벌 금속 배지",
+          "opaque": 631,
+          "transparent": 2327
+        },
+        {
+          "key": "vest_cell",
+          "name": "마나슬루 펠트 배지",
+          "expected": "마나슬루 펠트 배지",
+          "opaque": 1208,
+          "transparent": 1792
+        },
+        {
+          "key": "plate_cell",
+          "name": "교통안전 부적",
+          "expected": "교통안전 부적",
+          "opaque": 1338,
+          "transparent": 1666
+        }
+      ],
+      "version": "20261209-schaledb-v1",
+      "cached": [
+        "http://127.0.0.1:3000/equipment/icons.png",
+        "http://127.0.0.1:3000/equipment/schaledb-icons.png?art=20261209-schaledb-v1"
+      ],
+      "equipmentRequests": [
+        "http://127.0.0.1:3000/equipment/schaledb-icons.png?art=20261209-schaledb-v1"
+      ],
+      "cachedReload": true,
+      "errors": [],
+      "failures": []
+    }
+  ],
+  "mobileScopeGuard": {
+    "pc": false,
+    "name": "속공 파우치",
+    "equipment": [
+      "http://127.0.0.1:3000/equipment/icons.png"
+    ]
+  }
+}

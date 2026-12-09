@@ -1,0 +1,1216 @@
+[
+  {
+    "name": "basic-10",
+    "sourceSize": [
+      1983,
+      793
+    ],
+    "atlasSize": [
+      1280,
+      512
+    ],
+    "xCuts": [
+      0,
+      410,
+      784,
+      1185,
+      1573,
+      1983
+    ],
+    "yCuts": [
+      0,
+      401,
+      793
+    ],
+    "items": [
+      {
+        "key": "cap",
+        "file": "basic/cap.png",
+        "sourceBounds": [
+          45,
+          70,
+          331,
+          273
+        ],
+        "sourceCell": [
+          0,
+          0,
+          410,
+          401
+        ],
+        "touchesCellEdge": false
+      },
+      {
+        "key": "hairpin",
+        "file": "basic/hairpin.png",
+        "sourceBounds": [
+          445,
+          81,
+          308,
+          251
+        ],
+        "sourceCell": [
+          410,
+          0,
+          374,
+          401
+        ],
+        "touchesCellEdge": false
+      },
+      {
+        "key": "necklace",
+        "file": "basic/necklace.png",
+        "sourceBounds": [
+          837,
+          78,
+          311,
+          267
+        ],
+        "sourceCell": [
+          784,
+          0,
+          401,
+          401
+        ],
+        "touchesCellEdge": false
+      },
+      {
+        "key": "badge",
+        "file": "basic/badge.png",
+        "sourceBounds": [
+          1219,
+          91,
+          321,
+          243
+        ],
+        "sourceCell": [
+          1185,
+          0,
+          388,
+          401
+        ],
+        "touchesCellEdge": false
+      },
+      {
+        "key": "bag",
+        "file": "basic/bag.png",
+        "sourceBounds": [
+          1606,
+          55,
+          331,
+          307
+        ],
+        "sourceCell": [
+          1573,
+          0,
+          410,
+          401
+        ],
+        "touchesCellEdge": false
+      },
+      {
+        "key": "gloves",
+        "file": "basic/gloves.png",
+        "sourceBounds": [
+          56,
+          456,
+          303,
+          284
+        ],
+        "sourceCell": [
+          0,
+          401,
+          410,
+          392
+        ],
+        "touchesCellEdge": false
+      },
+      {
+        "key": "watch",
+        "file": "basic/watch.png",
+        "sourceBounds": [
+          468,
+          442,
+          238,
+          302
+        ],
+        "sourceCell": [
+          410,
+          401,
+          374,
+          392
+        ],
+        "touchesCellEdge": false
+      },
+      {
+        "key": "shoes",
+        "file": "basic/shoes.png",
+        "sourceBounds": [
+          816,
+          459,
+          334,
+          286
+        ],
+        "sourceCell": [
+          784,
+          401,
+          401,
+          392
+        ],
+        "touchesCellEdge": false
+      },
+      {
+        "key": "charm",
+        "file": "basic/charm.png",
+        "sourceBounds": [
+          1237,
+          445,
+          268,
+          304
+        ],
+        "sourceCell": [
+          1185,
+          401,
+          388,
+          392
+        ],
+        "touchesCellEdge": false
+      },
+      {
+        "key": "sleeves",
+        "file": "basic/sleeves.png",
+        "sourceBounds": [
+          1606,
+          467,
+          328,
+          282
+        ],
+        "sourceCell": [
+          1573,
+          401,
+          410,
+          392
+        ],
+        "touchesCellEdge": false
+      }
+    ]
+  },
+  {
+    "name": "advanced-1",
+    "sourceSize": [
+      1122,
+      1402
+    ],
+    "atlasSize": [
+      1024,
+      1280
+    ],
+    "xCuts": [
+      0,
+      286,
+      554,
+      828,
+      1122
+    ],
+    "yCuts": [
+      0,
+      289,
+      553,
+      815,
+      1086,
+      1402
+    ],
+    "items": [
+      {
+        "key": "bond_01",
+        "file": "advanced/bond_01.png",
+        "sourceBounds": [
+          36,
+          77,
+          231,
+          187
+        ],
+        "sourceCell": [
+          0,
+          0,
+          286,
+          289
+        ],
+        "touchesCellEdge": false
+      },
+      {
+        "key": "bond_02",
+        "file": "advanced/bond_02.png",
+        "sourceBounds": [
+          333,
+          48,
+          189,
+          223
+        ],
+        "sourceCell": [
+          286,
+          0,
+          268,
+          289
+        ],
+        "touchesCellEdge": false
+      },
+      {
+        "key": "bond_03",
+        "file": "advanced/bond_03.png",
+        "sourceBounds": [
+          575,
+          103,
+          229,
+          137
+        ],
+        "sourceCell": [
+          554,
+          0,
+          274,
+          289
+        ],
+        "touchesCellEdge": false
+      },
+      {
+        "key": "bond_04",
+        "file": "advanced/bond_04.png",
+        "sourceBounds": [
+          855,
+          51,
+          230,
+          218
+        ],
+        "sourceCell": [
+          828,
+          0,
+          294,
+          289
+        ],
+        "touchesCellEdge": false
+      },
+      {
+        "key": "bond_05",
+        "file": "advanced/bond_05.png",
+        "sourceBounds": [
+          35,
+          343,
+          226,
+          176
+        ],
+        "sourceCell": [
+          0,
+          289,
+          286,
+          264
+        ],
+        "touchesCellEdge": false
+      },
+      {
+        "key": "bond_06",
+        "file": "advanced/bond_06.png",
+        "sourceBounds": [
+          306,
+          319,
+          226,
+          216
+        ],
+        "sourceCell": [
+          286,
+          289,
+          268,
+          264
+        ],
+        "touchesCellEdge": false
+      },
+      {
+        "key": "bond_07",
+        "file": "advanced/bond_07.png",
+        "sourceBounds": [
+          575,
+          309,
+          228,
+          230
+        ],
+        "sourceCell": [
+          554,
+          289,
+          274,
+          264
+        ],
+        "touchesCellEdge": false
+      },
+      {
+        "key": "bond_08",
+        "file": "advanced/bond_08.png",
+        "sourceBounds": [
+          856,
+          338,
+          235,
+          190
+        ],
+        "sourceCell": [
+          828,
+          289,
+          294,
+          264
+        ],
+        "touchesCellEdge": false
+      },
+      {
+        "key": "bond_09",
+        "file": "advanced/bond_09.png",
+        "sourceBounds": [
+          63,
+          568,
+          167,
+          233
+        ],
+        "sourceCell": [
+          0,
+          553,
+          286,
+          262
+        ],
+        "touchesCellEdge": false
+      },
+      {
+        "key": "bond_10",
+        "file": "advanced/bond_10.png",
+        "sourceBounds": [
+          308,
+          584,
+          223,
+          215
+        ],
+        "sourceCell": [
+          286,
+          553,
+          268,
+          262
+        ],
+        "touchesCellEdge": false
+      },
+      {
+        "key": "bond_11",
+        "file": "advanced/bond_11.png",
+        "sourceBounds": [
+          588,
+          578,
+          206,
+          222
+        ],
+        "sourceCell": [
+          554,
+          553,
+          274,
+          262
+        ],
+        "touchesCellEdge": false
+      },
+      {
+        "key": "bond_12",
+        "file": "advanced/bond_12.png",
+        "sourceBounds": [
+          861,
+          571,
+          225,
+          229
+        ],
+        "sourceCell": [
+          828,
+          553,
+          294,
+          262
+        ],
+        "touchesCellEdge": false
+      },
+      {
+        "key": "bond_13",
+        "file": "advanced/bond_13.png",
+        "sourceBounds": [
+          34,
+          832,
+          236,
+          220
+        ],
+        "sourceCell": [
+          0,
+          815,
+          286,
+          271
+        ],
+        "touchesCellEdge": false
+      },
+      {
+        "key": "bond_14",
+        "file": "advanced/bond_14.png",
+        "sourceBounds": [
+          320,
+          832,
+          212,
+          228
+        ],
+        "sourceCell": [
+          286,
+          815,
+          268,
+          271
+        ],
+        "touchesCellEdge": false
+      },
+      {
+        "key": "bond_15",
+        "file": "advanced/bond_15.png",
+        "sourceBounds": [
+          580,
+          837,
+          211,
+          215
+        ],
+        "sourceCell": [
+          554,
+          815,
+          274,
+          271
+        ],
+        "touchesCellEdge": false
+      },
+      {
+        "key": "bond_16",
+        "file": "advanced/bond_16.png",
+        "sourceBounds": [
+          848,
+          828,
+          234,
+          228
+        ],
+        "sourceCell": [
+          828,
+          815,
+          294,
+          271
+        ],
+        "touchesCellEdge": false
+      },
+      {
+        "key": "bond_17",
+        "file": "advanced/bond_17.png",
+        "sourceBounds": [
+          34,
+          1100,
+          225,
+          223
+        ],
+        "sourceCell": [
+          0,
+          1086,
+          286,
+          316
+        ],
+        "touchesCellEdge": false
+      },
+      {
+        "key": "bond_18",
+        "file": "advanced/bond_18.png",
+        "sourceBounds": [
+          303,
+          1117,
+          233,
+          189
+        ],
+        "sourceCell": [
+          286,
+          1086,
+          268,
+          316
+        ],
+        "touchesCellEdge": false
+      },
+      {
+        "key": "bond_19",
+        "file": "advanced/bond_19.png",
+        "sourceBounds": [
+          572,
+          1113,
+          236,
+          208
+        ],
+        "sourceCell": [
+          554,
+          1086,
+          274,
+          316
+        ],
+        "touchesCellEdge": false
+      },
+      {
+        "key": "bond_20",
+        "file": "advanced/bond_20.png",
+        "sourceBounds": [
+          867,
+          1101,
+          223,
+          221
+        ],
+        "sourceCell": [
+          828,
+          1086,
+          294,
+          316
+        ],
+        "touchesCellEdge": false
+      }
+    ]
+  },
+  {
+    "name": "advanced-2",
+    "sourceSize": [
+      1122,
+      1402
+    ],
+    "atlasSize": [
+      1024,
+      1280
+    ],
+    "xCuts": [
+      0,
+      295,
+      537,
+      809,
+      1122
+    ],
+    "yCuts": [
+      0,
+      300,
+      568,
+      818,
+      1089,
+      1402
+    ],
+    "items": [
+      {
+        "key": "bond_21",
+        "file": "advanced/bond_21.png",
+        "sourceBounds": [
+          62,
+          64,
+          203,
+          214
+        ],
+        "sourceCell": [
+          0,
+          0,
+          295,
+          300
+        ],
+        "touchesCellEdge": false
+      },
+      {
+        "key": "bond_22",
+        "file": "advanced/bond_22.png",
+        "sourceBounds": [
+          316,
+          72,
+          210,
+          202
+        ],
+        "sourceCell": [
+          295,
+          0,
+          242,
+          300
+        ],
+        "touchesCellEdge": false
+      },
+      {
+        "key": "bond_23",
+        "file": "advanced/bond_23.png",
+        "sourceBounds": [
+          578,
+          57,
+          223,
+          225
+        ],
+        "sourceCell": [
+          537,
+          0,
+          272,
+          300
+        ],
+        "touchesCellEdge": false
+      },
+      {
+        "key": "bond_24",
+        "file": "advanced/bond_24.png",
+        "sourceBounds": [
+          852,
+          46,
+          205,
+          243
+        ],
+        "sourceCell": [
+          809,
+          0,
+          313,
+          300
+        ],
+        "touchesCellEdge": false
+      },
+      {
+        "key": "bond_25",
+        "file": "advanced/bond_25.png",
+        "sourceBounds": [
+          67,
+          312,
+          179,
+          246
+        ],
+        "sourceCell": [
+          0,
+          300,
+          295,
+          268
+        ],
+        "touchesCellEdge": false
+      },
+      {
+        "key": "bond_26",
+        "file": "advanced/bond_26.png",
+        "sourceBounds": [
+          311,
+          321,
+          201,
+          232
+        ],
+        "sourceCell": [
+          295,
+          300,
+          242,
+          268
+        ],
+        "touchesCellEdge": false
+      },
+      {
+        "key": "bond_27",
+        "file": "advanced/bond_27.png",
+        "sourceBounds": [
+          566,
+          322,
+          225,
+          237
+        ],
+        "sourceCell": [
+          537,
+          300,
+          272,
+          268
+        ],
+        "touchesCellEdge": false
+      },
+      {
+        "key": "bond_28",
+        "file": "advanced/bond_28.png",
+        "sourceBounds": [
+          826,
+          332,
+          258,
+          218
+        ],
+        "sourceCell": [
+          809,
+          300,
+          313,
+          268
+        ],
+        "touchesCellEdge": false
+      },
+      {
+        "key": "bond_29",
+        "file": "advanced/bond_29.png",
+        "sourceBounds": [
+          37,
+          590,
+          241,
+          211
+        ],
+        "sourceCell": [
+          0,
+          568,
+          295,
+          250
+        ],
+        "touchesCellEdge": false
+      },
+      {
+        "key": "bond_30",
+        "file": "advanced/bond_30.png",
+        "sourceBounds": [
+          315,
+          577,
+          205,
+          233
+        ],
+        "sourceCell": [
+          295,
+          568,
+          242,
+          250
+        ],
+        "touchesCellEdge": false
+      },
+      {
+        "key": "bond_31",
+        "file": "advanced/bond_31.png",
+        "sourceBounds": [
+          566,
+          582,
+          229,
+          218
+        ],
+        "sourceCell": [
+          537,
+          568,
+          272,
+          250
+        ],
+        "touchesCellEdge": false
+      },
+      {
+        "key": "bond_32",
+        "file": "advanced/bond_32.png",
+        "sourceBounds": [
+          823,
+          604,
+          266,
+          188
+        ],
+        "sourceCell": [
+          809,
+          568,
+          313,
+          250
+        ],
+        "touchesCellEdge": false
+      },
+      {
+        "key": "bond_33",
+        "file": "advanced/bond_33.png",
+        "sourceBounds": [
+          38,
+          842,
+          239,
+          225
+        ],
+        "sourceCell": [
+          0,
+          818,
+          295,
+          271
+        ],
+        "touchesCellEdge": false
+      },
+      {
+        "key": "bond_34",
+        "file": "advanced/bond_34.png",
+        "sourceBounds": [
+          339,
+          827,
+          161,
+          249
+        ],
+        "sourceCell": [
+          295,
+          818,
+          242,
+          271
+        ],
+        "touchesCellEdge": false
+      },
+      {
+        "key": "bond_35",
+        "file": "advanced/bond_35.png",
+        "sourceBounds": [
+          554,
+          839,
+          242,
+          227
+        ],
+        "sourceCell": [
+          537,
+          818,
+          272,
+          271
+        ],
+        "touchesCellEdge": false
+      },
+      {
+        "key": "bond_36",
+        "file": "advanced/bond_36.png",
+        "sourceBounds": [
+          828,
+          841,
+          254,
+          221
+        ],
+        "sourceCell": [
+          809,
+          818,
+          313,
+          271
+        ],
+        "touchesCellEdge": false
+      },
+      {
+        "key": "bond_37",
+        "file": "advanced/bond_37.png",
+        "sourceBounds": [
+          38,
+          1129,
+          241,
+          190
+        ],
+        "sourceCell": [
+          0,
+          1089,
+          295,
+          313
+        ],
+        "touchesCellEdge": false
+      },
+      {
+        "key": "bond_38",
+        "file": "advanced/bond_38.png",
+        "sourceBounds": [
+          316,
+          1103,
+          187,
+          227
+        ],
+        "sourceCell": [
+          295,
+          1089,
+          242,
+          313
+        ],
+        "touchesCellEdge": false
+      },
+      {
+        "key": "bond_39",
+        "file": "advanced/bond_39.png",
+        "sourceBounds": [
+          548,
+          1128,
+          243,
+          192
+        ],
+        "sourceCell": [
+          537,
+          1089,
+          272,
+          313
+        ],
+        "touchesCellEdge": false
+      },
+      {
+        "key": "bond_40",
+        "file": "advanced/bond_40.png",
+        "sourceBounds": [
+          818,
+          1109,
+          262,
+          233
+        ],
+        "sourceCell": [
+          809,
+          1089,
+          313,
+          313
+        ],
+        "touchesCellEdge": false
+      }
+    ]
+  },
+  {
+    "name": "advanced-3",
+    "sourceSize": [
+      1619,
+      971
+    ],
+    "atlasSize": [
+      1280,
+      768
+    ],
+    "xCuts": [
+      0,
+      320,
+      642,
+      950,
+      1287,
+      1619
+    ],
+    "yCuts": [
+      0,
+      323,
+      633,
+      971
+    ],
+    "items": [
+      {
+        "key": "bond_41",
+        "file": "advanced/bond_41.png",
+        "sourceBounds": [
+          54,
+          45,
+          243,
+          255
+        ],
+        "sourceCell": [
+          0,
+          0,
+          320,
+          323
+        ],
+        "touchesCellEdge": false
+      },
+      {
+        "key": "bond_42",
+        "file": "advanced/bond_42.png",
+        "sourceBounds": [
+          367,
+          40,
+          234,
+          257
+        ],
+        "sourceCell": [
+          320,
+          0,
+          322,
+          323
+        ],
+        "touchesCellEdge": false
+      },
+      {
+        "key": "bond_43",
+        "file": "advanced/bond_43.png",
+        "sourceBounds": [
+          665,
+          41,
+          264,
+          254
+        ],
+        "sourceCell": [
+          642,
+          0,
+          308,
+          323
+        ],
+        "touchesCellEdge": false
+      },
+      {
+        "key": "bond_44",
+        "file": "advanced/bond_44.png",
+        "sourceBounds": [
+          1026,
+          45,
+          228,
+          255
+        ],
+        "sourceCell": [
+          950,
+          0,
+          337,
+          323
+        ],
+        "touchesCellEdge": false
+      },
+      {
+        "key": "bond_45",
+        "file": "advanced/bond_45.png",
+        "sourceBounds": [
+          1315,
+          53,
+          275,
+          238
+        ],
+        "sourceCell": [
+          1287,
+          0,
+          332,
+          323
+        ],
+        "touchesCellEdge": false
+      },
+      {
+        "key": "bond_46",
+        "file": "advanced/bond_46.png",
+        "sourceBounds": [
+          40,
+          348,
+          252,
+          260
+        ],
+        "sourceCell": [
+          0,
+          323,
+          320,
+          310
+        ],
+        "touchesCellEdge": false
+      },
+      {
+        "key": "bond_47",
+        "file": "advanced/bond_47.png",
+        "sourceBounds": [
+          344,
+          379,
+          277,
+          210
+        ],
+        "sourceCell": [
+          320,
+          323,
+          322,
+          310
+        ],
+        "touchesCellEdge": false
+      },
+      {
+        "key": "bond_48",
+        "file": "advanced/bond_48.png",
+        "sourceBounds": [
+          683,
+          358,
+          246,
+          246
+        ],
+        "sourceCell": [
+          642,
+          323,
+          308,
+          310
+        ],
+        "touchesCellEdge": false
+      },
+      {
+        "key": "bond_49",
+        "file": "advanced/bond_49.png",
+        "sourceBounds": [
+          1002,
+          348,
+          238,
+          264
+        ],
+        "sourceCell": [
+          950,
+          323,
+          337,
+          310
+        ],
+        "touchesCellEdge": false
+      },
+      {
+        "key": "bond_50",
+        "file": "advanced/bond_50.png",
+        "sourceBounds": [
+          1303,
+          376,
+          288,
+          218
+        ],
+        "sourceCell": [
+          1287,
+          323,
+          332,
+          310
+        ],
+        "touchesCellEdge": false
+      },
+      {
+        "key": "bond_51",
+        "file": "advanced/bond_51.png",
+        "sourceBounds": [
+          53,
+          654,
+          242,
+          278
+        ],
+        "sourceCell": [
+          0,
+          633,
+          320,
+          338
+        ],
+        "touchesCellEdge": false
+      },
+      {
+        "key": "bond_52",
+        "file": "advanced/bond_52.png",
+        "sourceBounds": [
+          351,
+          658,
+          269,
+          270
+        ],
+        "sourceCell": [
+          320,
+          633,
+          322,
+          338
+        ],
+        "touchesCellEdge": false
+      },
+      {
+        "key": "bond_53",
+        "file": "advanced/bond_53.png",
+        "sourceBounds": [
+          672,
+          660,
+          243,
+          265
+        ],
+        "sourceCell": [
+          642,
+          633,
+          308,
+          338
+        ],
+        "touchesCellEdge": false
+      },
+      {
+        "key": "bond_54",
+        "file": "advanced/bond_54.png",
+        "sourceBounds": [
+          972,
+          696,
+          300,
+          203
+        ],
+        "sourceCell": [
+          950,
+          633,
+          337,
+          338
+        ],
+        "touchesCellEdge": false
+      },
+      {
+        "key": "bond_55",
+        "file": "advanced/bond_55.png",
+        "sourceBounds": [
+          1314,
+          662,
+          262,
+          257
+        ],
+        "sourceCell": [
+          1287,
+          633,
+          332,
+          338
+        ],
+        "touchesCellEdge": false
+      }
+    ]
+  }
+]

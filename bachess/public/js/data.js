@@ -3,6 +3,7 @@ import { buildLoadout } from './loadout.js';
 import unitEdits from './unit-edits.js';
 import { describeRules, normalizeLegacyRuleEffect } from './rule-schema.js';
 import { createPcStudentRoster } from './student-roster.js';
+import { EQUIPMENT_ART_ITEMS } from './equipment-art.js';
 export { synergyMatches } from './loadout.js';
 
 // 게임 데이터: 학생, 역할, 무기, 장비, 시너지, 적 웨이브
@@ -261,6 +262,9 @@ const DEFAULT_ITEMS = Object.fromEntries(Object.entries(DEFAULT_COMPONENTS).map(
 for (const [a, b, name, desc, stats] of RECIPES_RAW) {
   const key = a === b ? a + '2' : a + '_' + b;
   DEFAULT_ITEMS[key] = { key, tier: 2, type: 'recipe', name, desc, stats, parts: [a, b] };
+}
+if (PC_MODE) {
+  for (const { key, name } of EQUIPMENT_ART_ITEMS) DEFAULT_ITEMS[key].name = name;
 }
 
 // ---------- 시너지 ----------

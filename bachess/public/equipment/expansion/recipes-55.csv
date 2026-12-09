@@ -1,0 +1,56 @@
+﻿number,item_key,item_name,student,student_id,part_a,part_a_name,part_b,part_b_name,image,pdf_page
+1,bond_01,학생들의 감사장,카호,10065,cap,모자,cap,모자,advanced/bond_01.png,1
+2,bond_02,복각 한정판 콜렉션,모미지,13013,cap,모자,hairpin,머리핀,advanced/bond_02.png,1
+3,bond_03,휴대용 게임기,미도리,10016,cap,모자,necklace,목걸이,advanced/bond_03.png,1
+4,bond_04,시로코의 드론,시로코,10010,cap,모자,badge,배지,advanced/bond_04.png,1
+5,bond_05,해진 명찰,미야코,10038,cap,모자,bag,가방,advanced/bond_05.png,1
+6,bond_06,화려한 꽃무늬 양산,와카모(수영복),10043,cap,모자,gloves,장갑,advanced/bond_06.png,1
+7,bond_07,네루의 스카잔,네루,10008,cap,모자,watch,시계,advanced/bond_07.png,1
+8,bond_08,사오리의 마스크,사오리,10048,cap,모자,shoes,신발,advanced/bond_08.png,1
+9,bond_09,새드 버니 보온병,미유,10039,cap,모자,charm,부적,advanced/bond_09.png,1
+10,bond_10,케이스에 담긴 낡은 게임기,모모이,13011,cap,모자,sleeves,팔토시,advanced/bond_10.png,1
+11,bond_11,비밀 버킷리스트,노노미,13004,hairpin,머리핀,hairpin,머리핀,advanced/bond_11.png,1
+12,bond_12,하나에의 선물 주머니,하나에(크리스마스),20021,hairpin,머리핀,necklace,목걸이,advanced/bond_12.png,1
+13,bond_13,메이드 머리띠,아리스(메이드),10066,hairpin,머리핀,badge,배지,advanced/bond_13.png,1
+14,bond_14,낡은 정의실현부 명부,하스미,13003,hairpin,머리핀,bag,가방,advanced/bond_14.png,1
+15,bond_15,고성능 헤드셋,토키,10062,hairpin,머리핀,gloves,장갑,advanced/bond_15.png,1
+16,bond_16,모모프렌즈 스페셜 티포트,히후미(수영복),20005,hairpin,머리핀,watch,시계,advanced/bond_16.png,1
+17,bond_17,유우카의 함수 계산기,유우카,13010,hairpin,머리핀,shoes,신발,advanced/bond_17.png,1
+18,bond_18,어디서든 입장권,호시노,10005,hairpin,머리핀,charm,부적,advanced/bond_18.png,1
+19,bond_19,마이스터의 고글,히비키,20000,hairpin,머리핀,sleeves,팔토시,advanced/bond_19.png,1
+20,bond_20,보물 가득 파우치,치세(수영복),10047,necklace,목걸이,necklace,목걸이,advanced/bond_20.png,1
+21,bond_21,아테나 3호,하레,23003,necklace,목걸이,badge,배지,advanced/bond_21.png,2
+22,bond_22,행운의 모형 핫도그,이즈미,10009,necklace,목걸이,bag,가방,advanced/bond_22.png,2
+23,bond_23,사야의 스케이트보드,사야(사복),20006,necklace,목걸이,gloves,장갑,advanced/bond_23.png,2
+24,bond_24,꿈이 담긴 벚꽃색 앞치마,미모리,10034,necklace,목걸이,watch,시계,advanced/bond_24.png,2
+25,bond_25,바람이 오는 소리,치세,13001,necklace,목걸이,shoes,신발,advanced/bond_25.png,2
+26,bond_26,패트롤 헤드폰,스즈미,16003,necklace,목걸이,charm,부적,advanced/bond_26.png,2
+27,bond_27,물품 관리대장,히나타,10036,necklace,목걸이,sleeves,팔토시,advanced/bond_27.png,2
+28,bond_28,손때 묻은 다구 세트,시즈코,23006,badge,배지,badge,배지,advanced/bond_28.png,2
+29,bond_29,히나의 선도부 완장,히나,10004,badge,배지,bag,가방,advanced/bond_29.png,2
+30,bond_30,비밀을 감추는 여우 가면,와카모,10033,badge,배지,gloves,장갑,advanced/bond_30.png,2
+31,bond_31,세리카의 스포츠백,세리카,13008,badge,배지,watch,시계,advanced/bond_31.png,2
+32,bond_32,맛집 순방 수첩,준코,13007,badge,배지,shoes,신발,advanced/bond_32.png,2
+33,bond_33,이야기로 배우는 속담과 사자성어,마시로,20003,badge,배지,charm,부적,advanced/bond_33.png,2
+34,bond_34,초냉각 선풍기,에이미,10001,badge,배지,sleeves,팔토시,advanced/bond_34.png,2
+35,bond_35,마이스터의 공구 세트,우타하,23004,bag,가방,bag,가방,advanced/bond_35.png,2
+36,bond_36,단정한 흰색 코사지,마리,23008,bag,가방,gloves,장갑,advanced/bond_36.png,2
+37,bond_37,보들보들 담요,이오리(수영복),10023,bag,가방,watch,시계,advanced/bond_37.png,2
+38,bond_38,나무 조각상,미사키,10041,bag,가방,shoes,신발,advanced/bond_38.png,2
+39,bond_39,아루의 엄청 귀중한 지갑,아루,10000,bag,가방,charm,부적,advanced/bond_39.png,2
+40,bond_40,츠루기의 특별한 상자,츠루기,10013,bag,가방,sleeves,팔토시,advanced/bond_40.png,2
+41,bond_41,목욕 보좌관,체리노(온천),20009,gloves,장갑,gloves,장갑,advanced/bond_41.png,3
+42,bond_42,무시퀸 카드 프로텍터,카에데,20015,gloves,장갑,watch,시계,advanced/bond_42.png,3
+43,bond_43,디저트 약탈자,요시미,26005,gloves,장갑,shoes,신발,advanced/bond_43.png,3
+44,bond_44,나비 모양 날개 장식,하루나(체육복),20030,gloves,장갑,charm,부적,advanced/bond_44.png,3
+45,bond_45,선도부 비품용 튜브,히나(수영복),10022,gloves,장갑,sleeves,팔토시,advanced/bond_45.png,3
+46,bond_46,SRT 기초교범,사키,20014,watch,시계,watch,시계,advanced/bond_46.png,3
+47,bond_47,승부 동전,코유키,10063,watch,시계,shoes,신발,advanced/bond_47.png,3
+48,bond_48,모래주머니,스미레,10012,watch,시계,charm,부적,advanced/bond_48.png,3
+49,bond_49,토끼꼬리 수류탄,아스나(바니걸),10028,watch,시계,sleeves,팔토시,advanced/bond_49.png,3
+50,bond_50,눈물 안경,코토리,16002,shoes,신발,shoes,신발,advanced/bond_50.png,3
+51,bond_51,한여름의 아이스박스,이즈미(수영복),16006,shoes,신발,charm,부적,advanced/bond_51.png,3
+52,bond_52,청춘의 하얀 리본,렌게,10082,shoes,신발,sleeves,팔토시,advanced/bond_52.png,3
+53,bond_53,수상한 고전문학,하나코,23007,charm,부적,charm,부적,advanced/bond_53.png,3
+54,bond_54,치나츠의 의학가방,치나츠,26000,charm,부적,sleeves,팔토시,advanced/bond_54.png,3
+55,bond_55,슌의 어린시절 추억,슌(어린이),10025,sleeves,팔토시,sleeves,팔토시,advanced/bond_55.png,3

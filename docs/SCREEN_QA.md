@@ -1,3 +1,17 @@
+# 기본 장비·애용품 이미지 도감 확인 — 2026-12-10
+
+- PC 1400×1000·1024×768에서 생성된 기본 10종과 상위 55종의 그림, 투명 배경, 여백과 크기 일관성을 확인했습니다.
+- 상위 장비 탭에서 모자 필터는 10개 조합을 표시하며, 고성능 헤드셋 검색 후 상세는 토키와 머리핀+장갑 조합을 표시합니다. PNG 저장과 Escape 닫기도 동작합니다.
+- 출력 PDF는 기본 10종/상위 01~20/21~40/41~55의 4쪽입니다. 원본의 예비 인형은 제외했습니다.
+- [1400px 전체 도감](screenshots/equipment-pdf55/gallery-1400-1000.png), [1024px 전체 도감](screenshots/equipment-pdf55/gallery-1024-768.png), [1024px 상세](screenshots/equipment-pdf55/detail-1024-768.png), [측정](screenshots/equipment-pdf55/results.json).
+
+# SchaleDB 장비 이미지 PC 화면 확인 — 2026-12-09
+
+- PC 1400×1000·1024×768에서 장비 20종이 SchaleDB의 실제 장비를 다시 그린 툰 아이콘으로 표시됩니다. 투명 배경과 셀 분할, 모자·장갑·헤어밴드·가방·목걸이 및 완성 장비의 실루엣을 확인했습니다.
+- 조합표에서 스포츠용 장갑 + 무지 캡모자를 클릭하면 방수 디지털 시계의 상세와 재료 2개/결과 1개의 올바른 이미지가 표시됩니다. 전체 20개 표시 이름과 그림이 서로 대응합니다.
+- 기존 그림의 캐시가 있어도 새 그림을 받고, 새로고침 시에는 저장한 새 그림을 재사용합니다. 두 PC 크기에서 페이지 가로 넘침·JavaScript 예외·HTTP 오류가 없습니다.
+- [1400×1000 조합표](screenshots/schaledb-equipment/pc-1400-1000-recipes.png), [1024×768 조합표](screenshots/schaledb-equipment/pc-1024-768-recipes.png), [1400×1000 상세](screenshots/schaledb-equipment/pc-1400-1000-detail.png), [1024×768 상세](screenshots/schaledb-equipment/pc-1024-768-detail.png), [측정](screenshots/schaledb-equipment/results.json).
+
 # 장비 아이콘과 클릭 조작
 
 - Chromium 1400×1000·1024×768에서 마우스오버로 장비 툴팁이 열리지 않고 클릭과 Enter로 상세창이 열리는지 확인했습니다. 이미지 조합 선택, 상세창의 장비 해제, 슬롯 2개 표시를 검사했습니다.

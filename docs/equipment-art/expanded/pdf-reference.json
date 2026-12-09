@@ -1,0 +1,806 @@
+{
+  "sourcePDF": "blue-archive-equipment-reference-55.pdf",
+  "pdfSHA256": "06bd5094aec2762d6132c236796f1a867b8c192fe17171134a57b589f56a610e",
+  "allocationSeed": 20261209,
+  "basicKeys": [
+    "cap",
+    "hairpin",
+    "necklace",
+    "badge",
+    "bag",
+    "gloves",
+    "watch",
+    "shoes",
+    "charm",
+    "sleeves"
+  ],
+  "basicLabels": [
+    "모자",
+    "머리핀",
+    "목걸이",
+    "배지",
+    "가방",
+    "장갑",
+    "시계",
+    "신발",
+    "부적",
+    "팔토시"
+  ],
+  "items": [
+    {
+      "number": 1,
+      "key": "bond_01",
+      "name": "학생들의 감사장",
+      "student": "카호",
+      "studentId": 10065,
+      "parts": [
+        "cap",
+        "cap"
+      ],
+      "recipeLabel": "모자 + 모자",
+      "pdfPage": 1,
+      "referenceSHA256": "f2e783f7323bee788d62543f1df8caae8be623ddb43c732e928ac0dbf93326a9"
+    },
+    {
+      "number": 2,
+      "key": "bond_02",
+      "name": "복각 한정판 콜렉션",
+      "student": "모미지",
+      "studentId": 13013,
+      "parts": [
+        "cap",
+        "hairpin"
+      ],
+      "recipeLabel": "모자 + 머리핀",
+      "pdfPage": 1,
+      "referenceSHA256": "76e30617a306ac333283ed2cbf2f0564519d7d0fc439d45ea1d8aa7987097995"
+    },
+    {
+      "number": 3,
+      "key": "bond_03",
+      "name": "휴대용 게임기",
+      "student": "미도리",
+      "studentId": 10016,
+      "parts": [
+        "cap",
+        "necklace"
+      ],
+      "recipeLabel": "모자 + 목걸이",
+      "pdfPage": 1,
+      "referenceSHA256": "7f3b108b6af3defd1800c548819aea185acf2aab7122f5f7a2ef2a4f26edc0ac"
+    },
+    {
+      "number": 4,
+      "key": "bond_04",
+      "name": "시로코의 드론",
+      "student": "시로코",
+      "studentId": 10010,
+      "parts": [
+        "cap",
+        "badge"
+      ],
+      "recipeLabel": "모자 + 배지",
+      "pdfPage": 1,
+      "referenceSHA256": "a86a07ce3a34dd9b144ad9b61d324a81b42351f05d63259d0bcacf6604be6d44"
+    },
+    {
+      "number": 5,
+      "key": "bond_05",
+      "name": "해진 명찰",
+      "student": "미야코",
+      "studentId": 10038,
+      "parts": [
+        "cap",
+        "bag"
+      ],
+      "recipeLabel": "모자 + 가방",
+      "pdfPage": 1,
+      "referenceSHA256": "c0599960c0fcd802b72cc38ecc102081816c3bc77b92b855e09d247129ff9983"
+    },
+    {
+      "number": 6,
+      "key": "bond_06",
+      "name": "화려한 꽃무늬 양산",
+      "student": "와카모(수영복)",
+      "studentId": 10043,
+      "parts": [
+        "cap",
+        "gloves"
+      ],
+      "recipeLabel": "모자 + 장갑",
+      "pdfPage": 1,
+      "referenceSHA256": "5726cdb6a782f188cbcaf716a93fac8feba3fafe41f4998437ae13ede7cdceab"
+    },
+    {
+      "number": 7,
+      "key": "bond_07",
+      "name": "네루의 스카잔",
+      "student": "네루",
+      "studentId": 10008,
+      "parts": [
+        "cap",
+        "watch"
+      ],
+      "recipeLabel": "모자 + 시계",
+      "pdfPage": 1,
+      "referenceSHA256": "714bbd36c6489ecc2a2def6f4ca2442dc7f0c8420e8b9bbb9d775b439b635d13"
+    },
+    {
+      "number": 8,
+      "key": "bond_08",
+      "name": "사오리의 마스크",
+      "student": "사오리",
+      "studentId": 10048,
+      "parts": [
+        "cap",
+        "shoes"
+      ],
+      "recipeLabel": "모자 + 신발",
+      "pdfPage": 1,
+      "referenceSHA256": "b8c89608f225d31af96e935af90e9e5867612f06c8dc24dd4b81a6faad48599b"
+    },
+    {
+      "number": 9,
+      "key": "bond_09",
+      "name": "새드 버니 보온병",
+      "student": "미유",
+      "studentId": 10039,
+      "parts": [
+        "cap",
+        "charm"
+      ],
+      "recipeLabel": "모자 + 부적",
+      "pdfPage": 1,
+      "referenceSHA256": "2741fb337c94c993a1d27b86f06ee4fa7a8434d32dcfae29994fc91063043945"
+    },
+    {
+      "number": 10,
+      "key": "bond_10",
+      "name": "케이스에 담긴 낡은 게임기",
+      "student": "모모이",
+      "studentId": 13011,
+      "parts": [
+        "cap",
+        "sleeves"
+      ],
+      "recipeLabel": "모자 + 팔토시",
+      "pdfPage": 1,
+      "referenceSHA256": "ffb167096cd870699d808b42fd97144b72113fdcb37a9ecc035cfbb5843193ec"
+    },
+    {
+      "number": 11,
+      "key": "bond_11",
+      "name": "비밀 버킷리스트",
+      "student": "노노미",
+      "studentId": 13004,
+      "parts": [
+        "hairpin",
+        "hairpin"
+      ],
+      "recipeLabel": "머리핀 + 머리핀",
+      "pdfPage": 1,
+      "referenceSHA256": "2a47a42b9f47b2d2030f57b7c0cd58c697344369a90d029ecc62bd0222a37858"
+    },
+    {
+      "number": 12,
+      "key": "bond_12",
+      "name": "하나에의 선물 주머니",
+      "student": "하나에(크리스마스)",
+      "studentId": 20021,
+      "parts": [
+        "hairpin",
+        "necklace"
+      ],
+      "recipeLabel": "머리핀 + 목걸이",
+      "pdfPage": 1,
+      "referenceSHA256": "4dff1eda0e2a6b147a3d52aecc0952ae8ff1f835ce01799500ebdbd989a61db0"
+    },
+    {
+      "number": 13,
+      "key": "bond_13",
+      "name": "메이드 머리띠",
+      "student": "아리스(메이드)",
+      "studentId": 10066,
+      "parts": [
+        "hairpin",
+        "badge"
+      ],
+      "recipeLabel": "머리핀 + 배지",
+      "pdfPage": 1,
+      "referenceSHA256": "e91cbedea7d5b73d6a03a4dc63d34930f124d53d230a69cca4789a5466ade6b3"
+    },
+    {
+      "number": 14,
+      "key": "bond_14",
+      "name": "낡은 정의실현부 명부",
+      "student": "하스미",
+      "studentId": 13003,
+      "parts": [
+        "hairpin",
+        "bag"
+      ],
+      "recipeLabel": "머리핀 + 가방",
+      "pdfPage": 1,
+      "referenceSHA256": "fd98181a3550f65885f030c2214508b4d7e6fbc999ffeacbccb86de4c0345fc9"
+    },
+    {
+      "number": 15,
+      "key": "bond_15",
+      "name": "고성능 헤드셋",
+      "student": "토키",
+      "studentId": 10062,
+      "parts": [
+        "hairpin",
+        "gloves"
+      ],
+      "recipeLabel": "머리핀 + 장갑",
+      "pdfPage": 1,
+      "referenceSHA256": "096ed1b654d4ce53f6740889c01ad7ae1b189ac36a533f766d88bd9a92bbaa3c"
+    },
+    {
+      "number": 16,
+      "key": "bond_16",
+      "name": "모모프렌즈 스페셜 티포트",
+      "student": "히후미(수영복)",
+      "studentId": 20005,
+      "parts": [
+        "hairpin",
+        "watch"
+      ],
+      "recipeLabel": "머리핀 + 시계",
+      "pdfPage": 1,
+      "referenceSHA256": "118494d2c9202e35859dadcfa4a9d91e097c8bc092527bdd306612bcce6cab5d"
+    },
+    {
+      "number": 17,
+      "key": "bond_17",
+      "name": "유우카의 함수 계산기",
+      "student": "유우카",
+      "studentId": 13010,
+      "parts": [
+        "hairpin",
+        "shoes"
+      ],
+      "recipeLabel": "머리핀 + 신발",
+      "pdfPage": 1,
+      "referenceSHA256": "dc25dd1e079b3217d3ba3eeb5cc56cef9d440c6a10ca5adda80bc719b96e41f2"
+    },
+    {
+      "number": 18,
+      "key": "bond_18",
+      "name": "어디서든 입장권",
+      "student": "호시노",
+      "studentId": 10005,
+      "parts": [
+        "hairpin",
+        "charm"
+      ],
+      "recipeLabel": "머리핀 + 부적",
+      "pdfPage": 1,
+      "referenceSHA256": "cc598d0f0b757af6ff820995cd00cd29eb0a3951b52f74aac336b01dd1c2c076"
+    },
+    {
+      "number": 19,
+      "key": "bond_19",
+      "name": "마이스터의 고글",
+      "student": "히비키",
+      "studentId": 20000,
+      "parts": [
+        "hairpin",
+        "sleeves"
+      ],
+      "recipeLabel": "머리핀 + 팔토시",
+      "pdfPage": 1,
+      "referenceSHA256": "834142441280f4e8dcee580a2d8a129acd0b62cc8a75688d73a829ba96a2b62a"
+    },
+    {
+      "number": 20,
+      "key": "bond_20",
+      "name": "보물 가득 파우치",
+      "student": "치세(수영복)",
+      "studentId": 10047,
+      "parts": [
+        "necklace",
+        "necklace"
+      ],
+      "recipeLabel": "목걸이 + 목걸이",
+      "pdfPage": 1,
+      "referenceSHA256": "0e52c1e2ccf0db32e829b42b9f0f4c00c06cbcb3b1dde8ea78615bdf6cdf62d9"
+    },
+    {
+      "number": 21,
+      "key": "bond_21",
+      "name": "아테나 3호",
+      "student": "하레",
+      "studentId": 23003,
+      "parts": [
+        "necklace",
+        "badge"
+      ],
+      "recipeLabel": "목걸이 + 배지",
+      "pdfPage": 2,
+      "referenceSHA256": "ade6887b48cf5608f0b0ec27ec9f7b37ba9efe9ec4f1db2c2c1168722a6e40c2"
+    },
+    {
+      "number": 22,
+      "key": "bond_22",
+      "name": "행운의 모형 핫도그",
+      "student": "이즈미",
+      "studentId": 10009,
+      "parts": [
+        "necklace",
+        "bag"
+      ],
+      "recipeLabel": "목걸이 + 가방",
+      "pdfPage": 2,
+      "referenceSHA256": "b3a560027d9c831e7a27de2833886425e4c57bb0b6db04625697b964990e4717"
+    },
+    {
+      "number": 23,
+      "key": "bond_23",
+      "name": "사야의 스케이트보드",
+      "student": "사야(사복)",
+      "studentId": 20006,
+      "parts": [
+        "necklace",
+        "gloves"
+      ],
+      "recipeLabel": "목걸이 + 장갑",
+      "pdfPage": 2,
+      "referenceSHA256": "7b469979266af088371142a1cff535eb5cc5c98d7350821c6cfa3361dd4f1456"
+    },
+    {
+      "number": 24,
+      "key": "bond_24",
+      "name": "꿈이 담긴 벚꽃색 앞치마",
+      "student": "미모리",
+      "studentId": 10034,
+      "parts": [
+        "necklace",
+        "watch"
+      ],
+      "recipeLabel": "목걸이 + 시계",
+      "pdfPage": 2,
+      "referenceSHA256": "188d0f97201ab4721a7f29bc371df4acad9c7aac6ac8351dfe2074472a789ac7"
+    },
+    {
+      "number": 25,
+      "key": "bond_25",
+      "name": "바람이 오는 소리",
+      "student": "치세",
+      "studentId": 13001,
+      "parts": [
+        "necklace",
+        "shoes"
+      ],
+      "recipeLabel": "목걸이 + 신발",
+      "pdfPage": 2,
+      "referenceSHA256": "c96a516040c7a410378ac4b51fb3b979f3423ee75b4b833538a45a23010a5276"
+    },
+    {
+      "number": 26,
+      "key": "bond_26",
+      "name": "패트롤 헤드폰",
+      "student": "스즈미",
+      "studentId": 16003,
+      "parts": [
+        "necklace",
+        "charm"
+      ],
+      "recipeLabel": "목걸이 + 부적",
+      "pdfPage": 2,
+      "referenceSHA256": "10728b9d8f467c724a4831d7bc15112378f696cc585bb3ecfef65158170e16bd"
+    },
+    {
+      "number": 27,
+      "key": "bond_27",
+      "name": "물품 관리대장",
+      "student": "히나타",
+      "studentId": 10036,
+      "parts": [
+        "necklace",
+        "sleeves"
+      ],
+      "recipeLabel": "목걸이 + 팔토시",
+      "pdfPage": 2,
+      "referenceSHA256": "9e184375f8a6f5a6c6fefb6db1569f9c0c0614e94fef38cb2ae438d87f1994a1"
+    },
+    {
+      "number": 28,
+      "key": "bond_28",
+      "name": "손때 묻은 다구 세트",
+      "student": "시즈코",
+      "studentId": 23006,
+      "parts": [
+        "badge",
+        "badge"
+      ],
+      "recipeLabel": "배지 + 배지",
+      "pdfPage": 2,
+      "referenceSHA256": "386b7045e21d27cf7d68bdb5c78e3f5fe768a6d5b4acfbe07f435b11921a907c"
+    },
+    {
+      "number": 29,
+      "key": "bond_29",
+      "name": "히나의 선도부 완장",
+      "student": "히나",
+      "studentId": 10004,
+      "parts": [
+        "badge",
+        "bag"
+      ],
+      "recipeLabel": "배지 + 가방",
+      "pdfPage": 2,
+      "referenceSHA256": "45167f8047c6107fde8f4a4e16af396b7351b3faae76441a08ad7fd1891f2b35"
+    },
+    {
+      "number": 30,
+      "key": "bond_30",
+      "name": "비밀을 감추는 여우 가면",
+      "student": "와카모",
+      "studentId": 10033,
+      "parts": [
+        "badge",
+        "gloves"
+      ],
+      "recipeLabel": "배지 + 장갑",
+      "pdfPage": 2,
+      "referenceSHA256": "93c0c9025e39851fe810fea68d9a04697e158eb879ddd5cb8b87ffd8d585282b"
+    },
+    {
+      "number": 31,
+      "key": "bond_31",
+      "name": "세리카의 스포츠백",
+      "student": "세리카",
+      "studentId": 13008,
+      "parts": [
+        "badge",
+        "watch"
+      ],
+      "recipeLabel": "배지 + 시계",
+      "pdfPage": 2,
+      "referenceSHA256": "54183d353aa7d38d1db6184e715720fae3126badee09e3f3fb3520ae1aa5128e"
+    },
+    {
+      "number": 32,
+      "key": "bond_32",
+      "name": "맛집 순방 수첩",
+      "student": "준코",
+      "studentId": 13007,
+      "parts": [
+        "badge",
+        "shoes"
+      ],
+      "recipeLabel": "배지 + 신발",
+      "pdfPage": 2,
+      "referenceSHA256": "96a9b82a11300b043816fdeef82b32411590bd23bdb4cb227ba5822c46d67759"
+    },
+    {
+      "number": 33,
+      "key": "bond_33",
+      "name": "이야기로 배우는 속담과 사자성어",
+      "student": "마시로",
+      "studentId": 20003,
+      "parts": [
+        "badge",
+        "charm"
+      ],
+      "recipeLabel": "배지 + 부적",
+      "pdfPage": 2,
+      "referenceSHA256": "4b6cfb91d591e655f57921f719fc3e92f8fa7da12e26939688649f212319d074"
+    },
+    {
+      "number": 34,
+      "key": "bond_34",
+      "name": "초냉각 선풍기",
+      "student": "에이미",
+      "studentId": 10001,
+      "parts": [
+        "badge",
+        "sleeves"
+      ],
+      "recipeLabel": "배지 + 팔토시",
+      "pdfPage": 2,
+      "referenceSHA256": "5c251ae4573e0b13dd0a08fd61c8e583d545a60b39e13d5f6fb8a12d9f177cbc"
+    },
+    {
+      "number": 35,
+      "key": "bond_35",
+      "name": "마이스터의 공구 세트",
+      "student": "우타하",
+      "studentId": 23004,
+      "parts": [
+        "bag",
+        "bag"
+      ],
+      "recipeLabel": "가방 + 가방",
+      "pdfPage": 2,
+      "referenceSHA256": "cb860389fb2f671ddb61de47fe45aa6965c4140bc9d5c212a6f0f2d96544aa78"
+    },
+    {
+      "number": 36,
+      "key": "bond_36",
+      "name": "단정한 흰색 코사지",
+      "student": "마리",
+      "studentId": 23008,
+      "parts": [
+        "bag",
+        "gloves"
+      ],
+      "recipeLabel": "가방 + 장갑",
+      "pdfPage": 2,
+      "referenceSHA256": "0e9f5974bff51abd85d8c335c16602601866905213989e6b8a90748c2dbfb61f"
+    },
+    {
+      "number": 37,
+      "key": "bond_37",
+      "name": "보들보들 담요",
+      "student": "이오리(수영복)",
+      "studentId": 10023,
+      "parts": [
+        "bag",
+        "watch"
+      ],
+      "recipeLabel": "가방 + 시계",
+      "pdfPage": 2,
+      "referenceSHA256": "9b4095cfa4b01314741be856bc4b8e253a9511c0743dbe5feddde4395c0375b7"
+    },
+    {
+      "number": 38,
+      "key": "bond_38",
+      "name": "나무 조각상",
+      "student": "미사키",
+      "studentId": 10041,
+      "parts": [
+        "bag",
+        "shoes"
+      ],
+      "recipeLabel": "가방 + 신발",
+      "pdfPage": 2,
+      "referenceSHA256": "734526280649ab62a320df219f54b47a3f2f624f14efb08dffd47a796ea92fca"
+    },
+    {
+      "number": 39,
+      "key": "bond_39",
+      "name": "아루의 엄청 귀중한 지갑",
+      "student": "아루",
+      "studentId": 10000,
+      "parts": [
+        "bag",
+        "charm"
+      ],
+      "recipeLabel": "가방 + 부적",
+      "pdfPage": 2,
+      "referenceSHA256": "1443bf45ee0c06e98c9298d96174139c37dfd14808b96c707b100bf8e61c118b"
+    },
+    {
+      "number": 40,
+      "key": "bond_40",
+      "name": "츠루기의 특별한 상자",
+      "student": "츠루기",
+      "studentId": 10013,
+      "parts": [
+        "bag",
+        "sleeves"
+      ],
+      "recipeLabel": "가방 + 팔토시",
+      "pdfPage": 2,
+      "referenceSHA256": "75cc793476ce452a91df4a7c4034de1dde00debf5338a952fba05efb4702d61a"
+    },
+    {
+      "number": 41,
+      "key": "bond_41",
+      "name": "목욕 보좌관",
+      "student": "체리노(온천)",
+      "studentId": 20009,
+      "parts": [
+        "gloves",
+        "gloves"
+      ],
+      "recipeLabel": "장갑 + 장갑",
+      "pdfPage": 3,
+      "referenceSHA256": "9c6db0361561d26f802d1683d53363d1f6a5bc4fdc4d7526a0197acfb82caac8"
+    },
+    {
+      "number": 42,
+      "key": "bond_42",
+      "name": "무시퀸 카드 프로텍터",
+      "student": "카에데",
+      "studentId": 20015,
+      "parts": [
+        "gloves",
+        "watch"
+      ],
+      "recipeLabel": "장갑 + 시계",
+      "pdfPage": 3,
+      "referenceSHA256": "5c74dec509d0503ab0cea921fe1e6fdbd09c14dcc4459c34c31a30b1e28e2948"
+    },
+    {
+      "number": 43,
+      "key": "bond_43",
+      "name": "디저트 약탈자",
+      "student": "요시미",
+      "studentId": 26005,
+      "parts": [
+        "gloves",
+        "shoes"
+      ],
+      "recipeLabel": "장갑 + 신발",
+      "pdfPage": 3,
+      "referenceSHA256": "ff1b144a3b423cae477aab007fa12d9729d42d254799a55ce44100b06072ad16"
+    },
+    {
+      "number": 44,
+      "key": "bond_44",
+      "name": "나비 모양 날개 장식",
+      "student": "하루나(체육복)",
+      "studentId": 20030,
+      "parts": [
+        "gloves",
+        "charm"
+      ],
+      "recipeLabel": "장갑 + 부적",
+      "pdfPage": 3,
+      "referenceSHA256": "02728a6836a2485bdc4f41608a64149258ddee89fb4edc5ebc3a257bbce3c6fd"
+    },
+    {
+      "number": 45,
+      "key": "bond_45",
+      "name": "선도부 비품용 튜브",
+      "student": "히나(수영복)",
+      "studentId": 10022,
+      "parts": [
+        "gloves",
+        "sleeves"
+      ],
+      "recipeLabel": "장갑 + 팔토시",
+      "pdfPage": 3,
+      "referenceSHA256": "fb944fc6bb7466574911cd736d59fceb2a7ae02f670a31351a8babf7e1a04c86"
+    },
+    {
+      "number": 46,
+      "key": "bond_46",
+      "name": "SRT 기초교범",
+      "student": "사키",
+      "studentId": 20014,
+      "parts": [
+        "watch",
+        "watch"
+      ],
+      "recipeLabel": "시계 + 시계",
+      "pdfPage": 3,
+      "referenceSHA256": "80913a8f05e586ab642b7bf71b3f61b5358210b0ead3211b9f31854d19b0f531"
+    },
+    {
+      "number": 47,
+      "key": "bond_47",
+      "name": "승부 동전",
+      "student": "코유키",
+      "studentId": 10063,
+      "parts": [
+        "watch",
+        "shoes"
+      ],
+      "recipeLabel": "시계 + 신발",
+      "pdfPage": 3,
+      "referenceSHA256": "31a1a725715af4fd0d94fb02eb6e83d85b07aa6d589621b610f2390bef086128"
+    },
+    {
+      "number": 48,
+      "key": "bond_48",
+      "name": "모래주머니",
+      "student": "스미레",
+      "studentId": 10012,
+      "parts": [
+        "watch",
+        "charm"
+      ],
+      "recipeLabel": "시계 + 부적",
+      "pdfPage": 3,
+      "referenceSHA256": "1fae654655c934b447ee6661df810c6e61e9f4869187d9a03fe1d2c78081135d"
+    },
+    {
+      "number": 49,
+      "key": "bond_49",
+      "name": "토끼꼬리 수류탄",
+      "student": "아스나(바니걸)",
+      "studentId": 10028,
+      "parts": [
+        "watch",
+        "sleeves"
+      ],
+      "recipeLabel": "시계 + 팔토시",
+      "pdfPage": 3,
+      "referenceSHA256": "9ce96148f26d4236e4db29f8c3030d54dbeacf1556b314cde687e0e5a92354ee"
+    },
+    {
+      "number": 50,
+      "key": "bond_50",
+      "name": "눈물 안경",
+      "student": "코토리",
+      "studentId": 16002,
+      "parts": [
+        "shoes",
+        "shoes"
+      ],
+      "recipeLabel": "신발 + 신발",
+      "pdfPage": 3,
+      "referenceSHA256": "9c5cb0fc5e558a83b5a867a3c91d796eb3535ace72e034c055fca1ad257f24d4"
+    },
+    {
+      "number": 51,
+      "key": "bond_51",
+      "name": "한여름의 아이스박스",
+      "student": "이즈미(수영복)",
+      "studentId": 16006,
+      "parts": [
+        "shoes",
+        "charm"
+      ],
+      "recipeLabel": "신발 + 부적",
+      "pdfPage": 3,
+      "referenceSHA256": "abd658ddad63e57a128f3b966f4c0347592cd49d719a06b2f218850e3a1879d9"
+    },
+    {
+      "number": 52,
+      "key": "bond_52",
+      "name": "청춘의 하얀 리본",
+      "student": "렌게",
+      "studentId": 10082,
+      "parts": [
+        "shoes",
+        "sleeves"
+      ],
+      "recipeLabel": "신발 + 팔토시",
+      "pdfPage": 3,
+      "referenceSHA256": "68de603e7db7968a7758b76e6fe6220e89b80e252178b8f5cdd7f7dd10fe760e"
+    },
+    {
+      "number": 53,
+      "key": "bond_53",
+      "name": "수상한 고전문학",
+      "student": "하나코",
+      "studentId": 23007,
+      "parts": [
+        "charm",
+        "charm"
+      ],
+      "recipeLabel": "부적 + 부적",
+      "pdfPage": 3,
+      "referenceSHA256": "11edfcfdcfc4e84a606b1fb2243e583f6b6c4691533d09e55d7d386f0eb49dd1"
+    },
+    {
+      "number": 54,
+      "key": "bond_54",
+      "name": "치나츠의 의학가방",
+      "student": "치나츠",
+      "studentId": 26000,
+      "parts": [
+        "charm",
+        "sleeves"
+      ],
+      "recipeLabel": "부적 + 팔토시",
+      "pdfPage": 3,
+      "referenceSHA256": "8716746b07ad3587c5d8285cb63899e8c258e998bbe0f00064d91f0953537e99"
+    },
+    {
+      "number": 55,
+      "key": "bond_55",
+      "name": "슌의 어린시절 추억",
+      "student": "슌(어린이)",
+      "studentId": 10025,
+      "parts": [
+        "sleeves",
+        "sleeves"
+      ],
+      "recipeLabel": "팔토시 + 팔토시",
+      "pdfPage": 3,
+      "referenceSHA256": "8f9bbbd419b07345a12b5e79570bf8fba32de53993fca94f22644c96f2217dc3"
+    }
+  ],
+  "reserve": {
+    "name": "오래된 축제 인형",
+    "student": "우미카",
+    "studentId": 10090
+  }
+}
