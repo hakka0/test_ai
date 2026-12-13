@@ -559,7 +559,7 @@ function renderSyn() {
       const pips = sy.tiers.map((t) => `<i class="${counts[k] >= t ? 'on' : ''}"></i>`).join('');
       const icon = synergyIcon(sy);
       const tier = Math.min(4, active[k] + 1);
-      return `<li class="act${near ? ' near' : ''}" data-tier="${tier}" data-syn="${k}" data-tip="syn|${k}" tabindex="0" aria-label="${escapeHTML(sy.name)} ${counts[k]}명 ${tier}단계 활성"><span class="sicon" data-n="${counts[k]}" style="--c:${sy.color}">${icon}</span><span class="snm">${escapeHTML(sy.name)}</span><span class="pips">${pips}</span><span class="cnt">${counts[k]}${next ? `<small>/${next}</small>` : ''}</span>${near ? '<span class="syn-need">1명 더</span>' : ''}</li>`;
+      return `<li class="act${near ? ' near' : ''}" data-tier="${tier}" data-syn="${k}" data-tip="syn|${k}" tabindex="0" aria-label="${escapeHTML(sy.name)} ${counts[k]}명 ${tier}단계 활성"><span class="sicon" data-n="${counts[k]}" style="--c:${sy.color}">${icon}</span><span class="snm">${escapeHTML(sy.name)}</span><span class="pips">${pips}</span><span class="cnt">${counts[k]}${next ? `<small>/${next}</small>` : ''}</span></li>`;
     }).join('');
     const inact = $('#synInactive');
     if (inact) {

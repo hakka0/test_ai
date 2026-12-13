@@ -590,8 +590,6 @@ kbd { font: 700 10px/1 'Noto Sans KR', sans-serif; background: rgba(20, 40, 80, 
   #synList { flex: none; overflow: visible; gap: 4px; padding: 0 12px 0 8px; }
   #synList li.act { height: 30px; font-size: 12.5px; padding: 0 12px 0 6px; }
   #synList li.near { box-shadow: 0 0 0 1.5px var(--yellow); border-radius: 6px; }
-  #synList li .syn-need { flex: none; margin-left: 2px; padding: 0 5px; border-radius: 4px; background: var(--yellow); color: #4a3300; font-size: 12px; font-weight: 900; line-height: 16px; white-space: nowrap; }
-  #synList li.syn-preview .syn-need { visibility: hidden; }
   #synList li.act .cnt {
     min-width: 28px; padding: 1px 6px; border-radius: 5px;
     background: rgba(255, 255, 255, .93); color: var(--navy);
