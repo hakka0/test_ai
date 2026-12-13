@@ -20,6 +20,7 @@ export function bonusText(stats) {
 }
 
 export function synergyMatches(synergy, unit) {
+  if (Array.isArray(unit.extraSynergies) && unit.extraSynergies.includes(synergy.key)) return true;
   return synergy.kind === 'students' ? synergy.members.includes(unit.key) : unit[synergy.kind] === synergy.group;
 }
 

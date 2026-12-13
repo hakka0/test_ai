@@ -62,6 +62,22 @@ const schoolChip = (k) => `<span class="chip school" style="--c:${SCHOOLS[k].col
 const roleChip = (k) => PC_MODE
   ? `<span class="chip role" style="--c:${ROLES[k].color}"><i class="rico" aria-hidden="true">${roleIconSVG(k)}</i>${ROLES[k].name}</span>`
   : `<span class="chip" style="--c:${ROLES[k].color}">${ROLES[k].name}</span>`;
+const extraSynergyChip = (k) => {
+  const sy = SYNERGIES[k];
+  return sy ? `<span class="chip extra" style="--c:${sy.color}">${escapeHTML(sy.name)}</span>` : '';
+};
+function unitSynergyChips(def, limit = 3) {
+  const chips = [];
+  if (def.school) chips.push(schoolChip(def.school));
+  if (def.role) chips.push(roleChip(def.role));
+  for (const key of SYNERGY_ORDER) {
+    if (chips.length >= limit) break;
+    const sy = SYNERGIES[key];
+    if (!sy || sy.kind === 'school' || sy.kind === 'role') continue;
+    if (synergyMatches(sy, def)) chips.push(extraSynergyChip(key));
+  }
+  return chips.join('');
+}
 function ownedCount(key, star = 1) { return S.allUnits().filter((u) => u.key === key && u.star === star).length; }
 
 // ---------- 툴팁 ----------
@@ -79,8 +95,7 @@ function unitTipHTML(def, star, items, battler) {
   const skill = def.skill;
   const english = PC_MODE && def.nameEn ? ` <small>${escapeHTML(def.nameEn)}</small>` : '';
   let h = `<h4>${escapeHTML(def.name)}${english} <span class="stars">${isE ? '' : stars(star)}</span></h4><div class="chips">`;
-  if (def.school) h += schoolChip(def.school);
-  h += roleChip(def.role) + `<span class="chip" style="--c:#6a7a96">${w.name} · ${st.range}칸</span></div>`;
+  h += unitSynergyChips(def, 3) + `<span class="chip" style="--c:#6a7a96">${w.name} · ${st.range}칸</span></div>`;
   h += `<div class="hint" style="margin-top:3px">${ROLES[def.role].desc}</div>`;
   h += `<h5>능력치</h5><div class="grid"><span>체력 <b>${Math.round(st.maxHp)}</b></span><span>공격력 <b>${Math.round(st.atk)}</b></span><span>공격 속도 <b>${st.as.toFixed(2)}</b></span><span>방어력 <b>${pct(st.def)}</b></span><span>치명타 <b>${pct(st.crit)}</b></span><span>시작 마나 <b>${st.mana0}/${st.manaMax}</b></span></div>`;
   if (skill && skill.type !== 'none') {
@@ -604,7 +619,7 @@ function renderShop() {
     const kb = PC_MODE ? ` tabindex="0" role="button" aria-label="${escapeHTML(d.name)} ${d.cost}크레딧 ${ROLES[d.role].name} 구매"` : '';
     return `<div class="scard ${poor ? 'poor' : ''} ${G.locked ? 'locked' : ''}" data-shop="${i}" data-cost="${d.cost}" data-tip="unit-shop|${i}"${kb} style="--cc:${COST_COLORS[d.cost - 1]}">
       <div class="cbox">${d.cost}</div><div class="nm">${escapeHTML(d.name)}</div><img class="pt" data-synergy-unit="${d.key}" src="${portraitURL(d, 72)}" alt="">
-      <div class="meta">${schoolChip(d.school)}${roleChip(d.role)}<span class="wp">${WEAPONS[d.weapon].name} · ${d.stats?.range ?? WEAPONS[d.weapon].range}칸</span></div>
+      <div class="meta">${unitSynergyChips(d, 3)}</div>
       ${badge}<div class="buy"><b><i class="coin"></i>${d.cost}</b>구매하기</div></div>`;
   }).join('');
   if (PC_MODE) {
@@ -704,7 +719,7 @@ function renderRight() {
   if (PC_MODE) {
     const canSell = !(loc.where === 'board' && G.phase !== 'prep');
     box.innerHTML = `<div class="ph"><span>학생 정보</span><em>${loc.where === 'board' ? '출전 중' : '벤치'}</em><button type="button" class="unit-close" id="btnUnitClose" aria-label="학생 정보 닫기" title="닫기 (Esc)">✕</button></div>
-      <div class="ucard"><img class="pt" src="${portraitURL(d, 96)}" style="--cc:${COST_COLORS[d.cost - 1]}" alt=""><div><div class="nm">${escapeHTML(d.name)}</div><div class="st">${stars(u.star)}</div><div class="chips">${schoolChip(d.school)}${roleChip(d.role)}</div><div class="wpmeta">${WEAPONS[d.weapon].name} · ${d.cost}코스트</div></div></div>
+      <div class="ucard"><img class="pt" src="${portraitURL(d, 96)}" style="--cc:${COST_COLORS[d.cost - 1]}" alt=""><div><div class="nm">${escapeHTML(d.name)}</div><div class="st">${stars(u.star)}</div><div class="chips">${unitSynergyChips(d, 3)}</div><div class="wpmeta">${WEAPONS[d.weapon].name} · ${d.cost}코스트</div></div></div>
       <div class="statgrid"><span>체력<b>${Math.round(st.maxHp)}</b></span><span>공격<b>${Math.round(st.atk)}</b></span><span>공속<b>${st.as.toFixed(2)}</b></span><span>방어<b>${pct(st.def)}</b></span><span>사거리<b>${st.range}칸</b></span><span>치명<b>${pct(st.crit)}</b></span></div>
       <div class="skline skcard" data-tip="skill|${d.key}:${u.star}" tabindex="0"><div class="skhead"><b class="t">${escapeHTML(d.skill.name)}</b><span class="skmeta">${d.skill.type === 'rules' ? '규칙형' : '액티브'} · ${st.mana0}/${st.manaMax}</span></div><div class="skdesc">${skillDesc(d, u.star).replace(/<\/?b>/g, '')}</div></div>
       <div class="eqblock"><div class="eqblock-head"><span>장착 장비 (${u.items.length}/${EQUIPMENT_SLOTS})</span><small>클릭해 상세 보기</small></div><div class="eqrow">${eq}</div></div>

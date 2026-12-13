@@ -547,9 +547,8 @@ kbd { font: 700 10px/1 'Noto Sans KR', sans-serif; background: rgba(20, 40, 80, 
   .scard .cbox { width: 20px; height: 20px; font-size: 12px; }
   .scard .nm { left: 30px; }
   .scard img.pt { left: 5px; width: 54px; height: 54px; }
-  .scard .meta { left: 64px; right: 4px; top: 30px; gap: 2px; }
-  .scard .meta .chip { font-size: 12px; padding: 0 5px; line-height: 17px; }
-  .scard .meta .wp { font-size: 12px; line-height: 14px; white-space: nowrap; }
+  .scard .meta { left: 64px; right: 4px; top: 30px; min-height: 55px; gap: 2px; }
+  .scard .meta .chip { font-size: 12px; padding: 0 5px; line-height: 17px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .scard .triple { font-size: 12px; }
   #shopOddsList span { font-size: 12px; }
   #tip h5, #tip .hint { font-size: 12px; }
