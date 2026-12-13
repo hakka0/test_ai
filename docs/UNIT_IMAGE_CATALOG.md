@@ -58,7 +58,7 @@ PC판은 경기를 시작하기 전에 초상화와 전장 시트를 내려받�
 | --- | --- |
 | [학생 시트](../bachess/public/units/students/sheets/) | 기존 20명의 768×512px 시트와 추가 124명의 1536×1024px 시트 |
 | [학생 아이콘](../bachess/public/units/students/icons/) | 기존 20명의 256×256px 초상화와 추가 124명의 512×512px 초상화 |
-| [미니언](../bachess/public/units/minions/) | 별빛 전술 연습판 Pages 빌드용 드론과 포탑 |
+| [미니언](../bachess/public/units/minions/) | 원본 PNG 42개 검증에 포함되는 드론과 포탑 |
 | [추가 학생 대응표](unit-art/expansion-students.json) | 학생 ID, 한국어·영어 이름, 출처 URL, 시트와 아이콘 경로 |
 | [추가 학생 검수 요약](unit-art/expansion-import.json) | 전달 ZIP의 해시, 등록 수량과 파일 검사 결과 |
 | [기존 툰 이미지 출처](unit-art/toon-archive-source.json) | 툰 PNG 42개의 크기와 해시 |

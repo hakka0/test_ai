@@ -1,16 +1,13 @@
 # 샬레 오토 배틀
 
-`bachess.zip`을 바탕으로 PC판 상점, 대기석, 유닛 상세, 편성 미리보기와 전장에 구 버전의 유닛 이미지를 연결한 프로젝트입니다. 사용자 1명과 봇 7명이 브라우저에서 대전합니다.
-
-기존 20명과 추가 124명의 기본 이미지는 `public/units/students/`에 있습니다.
-시트·아이콘·이름별 파일과 검수 기록은 [유닛 이미지 카탈로그](../docs/UNIT_IMAGE_CATALOG.md)를 확인하세요.
+[공개 게임](https://hakka0.github.io/test_ai/)에서 사용자 1명과 봇 7명이 대전합니다. [저장소 안내](../README.md)
 
 ## 실행
 
-이 폴더에서 아래 명령을 실행한 뒤 [http://localhost:3000/](http://localhost:3000/)을 엽니다. Python은 정적 파일을 제공하는 데 사용합니다.
+이 폴더에서 아래 명령을 실행한 뒤 [http://127.0.0.1:3000/](http://127.0.0.1:3000/)을 엽니다. Python은 정적 파일을 제공하는 데 사용합니다.
 
 ```sh
-python -m http.server 3000 --directory public
+python3 -m http.server 3000 --bind 127.0.0.1 --directory public
 ```
 
 ## PC 학생 144명
@@ -19,11 +16,11 @@ python -m http.server 3000 --directory public
 
 ## PC 유닛 데이터
 
-기존 유닛을 수정하거나 추가하려면 별도 저장소의 PC 유닛 편집기를 실행하고 `--game`에 이 저장소의 루트 경로를 지정합니다. 저장한 설정은 `bachess/public/js/unit-edits.js`, 업로드한 이미지는 `bachess/public/units/custom/`에 기록됩니다. 샬레 오토 배틀 PC판은 새 경기에서 이 결과물을 읽습니다. [편집기 설치 및 사용법](https://github.com/hakka0/ch_gui)
+기존 유닛을 수정하거나 추가하려면 별도 저장소의 PC 유닛 편집기를 실행하고 `--game`에 이 저장소의 루트 경로를 지정합니다. 저장한 설정은 `bachess/public/js/unit-edits.js`, 업로드한 이미지는 `bachess/public/units/custom/`에 기록됩니다. 샬레 오토 배틀 PC판은 새 경기에서 이 결과물을 읽습니다. 장비와 시너지 설정은 `bachess/public/js/loadout-edits.js`에 저장합니다. [편집기 설치 및 사용법](https://github.com/hakka0/ch_gui)
 
 ## PC판 상점과 전장
 
-- 첫 대전 시작 전에 전장용 그림 20종, 초상화 20종, 총기 6종을 준비합니다. 캐시에 빠진 그림이 있으면 로딩 화면을 표시하고, 준비가 끝난 뒤 첫 라운드를 시작합니다.
+- 첫 대전 시작 전에 학생 144명의 전투 시트와 초상화 288개, 총기 6개, 장비 아이콘 시트 1개를 준비합니다. 캐시에 빠진 그림이 있으면 로딩 화면을 표시하고, 준비가 끝난 뒤 첫 라운드를 시작합니다.
 - 아군과 상대 진영은 각각 8열×4행입니다. 내 유닛은 중앙선 아래쪽 32칸에 배치합니다.
 - 전장 뒤쪽은 더 좁게 보이는 원근을 적용합니다. PC 전장의 일반 유닛은 칸 가로 폭 80%로 표시하며 발과 그림자를 칸 중앙에 맞춥니다. 준비 단계에 그림이 겹치면 포인터가 가리키는 배치 칸의 학생을 먼저 선택합니다.
 - PC에서 준비 중인 유닛은 화면 아래쪽을 봅니다. 전투가 시작되면 상대 진영을 향하고, 전투 중에는 현재 표적을 바라봅니다.
@@ -34,6 +31,6 @@ python -m http.server 3000 --directory public
 
 ## 유닛 이미지
 
-`public/units/students/sheets/`에는 6방향 전투 시트, `public/units/students/icons/`에는 초상화가 있습니다. 파일명은 학생 이미지 ID에 맞춥니다. 기존 20명은 256px 프레임, 추가 124명은 512px 프레임입니다. 별빛 전술 연습판의 Pages 빌드는 기존 20명의 이미지와 `public/units/minions/`에 있는 미니언 2종을 사용합니다. 연습판의 128px 시트는 저장소 루트의 `public/units/blue-archive/`에서 제공됩니다. [이미지 카탈로그와 출처](../docs/UNIT_IMAGE_CATALOG.md)
+`public/units/students/sheets/`에는 6방향 전투 시트, `public/units/students/icons/`에는 초상화가 있습니다. 파일명은 학생 이미지 ID에 맞춥니다. 기존 20명은 256px 프레임, 추가 124명은 512px 프레임입니다. [이미지 카탈로그와 출처](../docs/UNIT_IMAGE_CATALOG.md)
 
 저장소 루트에서 `node bachess/tools/check-toon-zip.mjs`로 툰 PNG 42개의 해시·규격과 학생 20명의 방향별 프레임 120개를, `node bachess/tools/test-pc-students.mjs`로 추가 학생의 이미지와 게임 데이터 연결을 확인할 수 있습니다.
