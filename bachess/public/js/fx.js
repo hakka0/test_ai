@@ -339,9 +339,9 @@ export class BoardRenderer {
         break;
       }
       case 'ruleVisual': {
-        if (PC_MODE && ev.ex) { this.ruleVisuals.push(exVisual(ev)); break; }
         if (ev.fieldOwner) this.ruleVisuals = this.ruleVisuals.filter((visual) =>
           visual.fieldOwner !== ev.fieldOwner || visual.fieldStep !== ev.fieldStep);
+        if (PC_MODE && ev.ex) { this.ruleVisuals.push(exVisual(ev)); break; }
         for (const layer of ev.layers) {
           const max = ruleVisualDuration(layer, ev.previewFor);
           this.ruleVisuals.push({

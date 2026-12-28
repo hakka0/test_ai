@@ -74,6 +74,8 @@ main.shell {
   padding: 20px 0;
 }
 aside {
+  contain: size;
+  min-height: 0;
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -106,7 +108,14 @@ select:focus-visible {
   display: grid;
   gap: 10px;
   flex: 1;
-  grid-template-rows: repeat(5, 1fr);
+  grid-auto-rows: minmax(74px, auto);
+  height: 0;
+  min-height: 0;
+  overflow-y: auto;
+  align-content: start;
+  scrollbar-color: #8daec8 transparent;
+  scrollbar-width: thin;
+  padding: 2px 6px 6px 1px;
 }
 #roster button {
   display: flex;
@@ -417,4 +426,78 @@ footer span {
     gap: 6px 12px;
     margin-top: 9px;
   }
+}
+
+.list-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.list-head h2 {
+  flex: 1;
+}
+.list-head button {
+  font-size: 24px;
+  line-height: 1;
+  background: #ffffffaa;
+  border-radius: 6px;
+  padding: 4px 11px;
+}
+.list-head button:hover {
+  color: white;
+  background: #1784c4;
+}
+#palette {
+  background: #244660;
+  color: #aff1ff;
+  border: 1px solid #407092;
+  padding: 7px 11px;
+  border-radius: 5px;
+  font-weight: bold;
+}
+#query {
+  border: 1px solid #a8c9de;
+  border-radius: 8px;
+  font: inherit;
+  color: inherit;
+  width: 100%;
+  padding: 9px 12px;
+  cursor: text;
+}
+#roster button[hidden] {
+  display: none;
+}
+#roster button span {
+  min-width: 0;
+  z-index: 1;
+}
+#roster button small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  display: block;
+}
+#roster button {
+  padding: 9px 12px;
+  gap: 12px;
+}
+#roster svg {
+  width: 46px;
+}
+#roster b {
+  font-size: 16px;
+}
+#roster small {
+  font-size: 12px;
+}
+#none {
+  text-align: center;
+  font-size: 13px;
+  padding: 12px;
+}
+#desc {
+  font-size: 13px;
+}
+.brief h2 {
+  font-size: clamp(17px, 1.6vw, 22px);
 }

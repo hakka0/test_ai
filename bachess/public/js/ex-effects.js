@@ -1,13 +1,13 @@
 // Both the PC board and the range use world-space combat events. The world
 // outline is projected vertex by vertex, including the far end of a rail shot.
 import { CW, CH } from './data.js';
-import { ruleAreaCenter, ruleAreaOutline } from './rule-area.js';
+import { exPlans } from './ex-plans.js';
+import { drawSequence, drawClip } from './ex-sequence.js';
+import { clusterCircles, ruleAreaCenter, ruleAreaOutline, withinRuleArea } from './rule-area.js';
 
 export const exColor = {
-  yuuka: '#24dcff',
-  aru: '#ff5872',
+  ...Object.fromEntries(Object.entries(exPlans).map(([key, plan]) => [key, plan.color])),
   detonation: '#ff6451',
-  alice: '#65bbff',
   hibiki: '#ffab43',
   serina: '#4aefac',
 };
@@ -59,9 +59,28 @@ function arc(c, x, y, r, color, width, start = 0, end = tau, scale = 1) {
 }
 
 export function exVisual(ev) {
-  const max = ev.previewFor ?? (ev.ex === 'aru' ? 0.27 : ev.ex === 'alice' ? 0.65 : 0.8);
+  const seconds = exPlans[ev.ex]?.seconds ?? 4;
+  const tail = ev.pulse
+    ? 0.42
+    : ev.ex === 'aru'
+      ? 0.27
+      : ev.ex === 'alice'
+        ? 0.65
+        : ev.ex === 'hibiki' || ev.ex === 'detonation'
+          ? 0.8
+          : Math.min(1, 0.42 + seconds * 0.074);
+  const max = ev.previewFor ?? tail;
   return {
     area: ev.area,
+    selected: ev.selected,
+    team: ev.team,
+    kinds: ev.kinds,
+    phase: ev.phase,
+    immediate: ev.immediate,
+    pulse: ev.pulse,
+    field: ev.field,
+    fieldOwner: ev.fieldOwner,
+    fieldStep: ev.fieldStep,
     ex: ev.ex,
     index: ev.index,
     source: ev.source,
@@ -72,9 +91,37 @@ export function exVisual(ev) {
   };
 }
 
-export function drawExArea(c, project, visual, t, pinned = false) {
-  const { area, ex } = visual;
-  const color = exColor[ex];
+// Keep team colours opt-in until the board palette is decided.
+// Set boardRangePalette to teamRangeColors to switch the PC board independently.
+export const teamRangeColors = ['#44dfff', '#ff667b'];
+const boardRangePalette = null;
+export function rangeColor(visual, palette = boardRangePalette) {
+  return (visual.team === 'enemy' && palette?.[visual.source?.team]) || exColor[visual.ex];
+}
+
+export function drawExArea(c, project, visual, t, pinned = false, palette = boardRangePalette) {
+  const { area } = visual;
+  const color = rangeColor(visual, palette);
+  if (area.shape === 'cluster') {
+    for (const circle of clusterCircles(area)) drawExArea(c, project, { ...visual, area: circle }, t, pinned, palette);
+    return;
+  }
+  if (area.shape === 'chain' && visual.selected?.length) {
+    const points = visual.selected.map((u) => project(u.x, u.y));
+    c.save();
+    c.setLineDash([6, 4]);
+    line(
+      c,
+      points.map((p) => [p.x, p.y]),
+      color,
+      2
+    );
+    c.restore();
+    for (const unit of visual.selected)
+      drawExArea(c, project, { ...visual, area: { shape: 'single', unit } }, t, pinned, palette);
+    return;
+  }
+  if (visual.field) pinned = true;
   const center = ruleAreaCenter(area);
   const p = project(center.x, center.y);
   const outline = ruleAreaOutline(area).map(({ x, y }) => {
@@ -108,7 +155,7 @@ export function drawExArea(c, project, visual, t, pinned = false) {
   path(c, outline, true);
   c.stroke();
   c.setLineDash([]);
-  if (area.shape !== 'line' && !pinned) {
+  if (['single', 'circle'].includes(area.shape) && !pinned) {
     const radius = Math.abs(outline[0][0] - p.x);
     arc(c, p.x, p.y, radius * 0.87, '#fff', 2, -tau / 4, tau * (t - 0.25), 0.66);
     for (let i = 0; i < 4; i++) {
@@ -165,16 +212,85 @@ function missile(c, remaining, index, height, still) {
 
   const flame = 66 + Math.sin(fall * 37 + index) * 5;
   flash(c, 0, -47, 21, '#ff8725');
-  part([[-5, -39], [-7, -50], [-3, -48], [0, -flame], [4, -51], [6, -53], [5, -39]], '#ff8026');
-  part([[-4, -40], [0, -flame + 5], [4, -40]], '#ffeba2');
-  part([[-3, -40], [0, -51], [3, -40]], '#fff');
+  part(
+    [
+      [-5, -39],
+      [-7, -50],
+      [-3, -48],
+      [0, -flame],
+      [4, -51],
+      [6, -53],
+      [5, -39],
+    ],
+    '#ff8026'
+  );
+  part(
+    [
+      [-4, -40],
+      [0, -flame + 5],
+      [4, -40],
+    ],
+    '#ffeba2'
+  );
+  part(
+    [
+      [-3, -40],
+      [0, -51],
+      [3, -40],
+    ],
+    '#fff'
+  );
   for (const side of [-1, 1]) {
-    part([[4 * side, -25], [12 * side, -36], [12 * side, -43], [4 * side, -39]], '#ff4d45', true);
+    part(
+      [
+        [4 * side, -25],
+        [12 * side, -36],
+        [12 * side, -43],
+        [4 * side, -39],
+      ],
+      '#ff4d45',
+      true
+    );
   }
-  part([[-5, -36], [5, -36], [4, -42], [-4, -42]], '#526a89', true);
-  part([[0, 0], [-6, -12], [-6, -37], [6, -37], [6, -12]], '#f4fbff', true);
-  part([[2, -12], [2, -36], [5, -36], [5, -12]], '#98b2c9');
-  part([[0, 0], [-6, -12], [6, -12]], '#ff493d', true);
+  part(
+    [
+      [-5, -36],
+      [5, -36],
+      [4, -42],
+      [-4, -42],
+    ],
+    '#526a89',
+    true
+  );
+  part(
+    [
+      [0, 0],
+      [-6, -12],
+      [-6, -37],
+      [6, -37],
+      [6, -12],
+    ],
+    '#f4fbff',
+    true
+  );
+  part(
+    [
+      [2, -12],
+      [2, -36],
+      [5, -36],
+      [5, -12],
+    ],
+    '#98b2c9'
+  );
+  part(
+    [
+      [0, 0],
+      [-6, -12],
+      [6, -12],
+    ],
+    '#ff493d',
+    true
+  );
   c.fillStyle = '#233451';
   c.fillRect(-6, -32, 12, 6);
   c.fillStyle = '#ffbd41';
@@ -332,12 +448,19 @@ function aid(c, t, warning) {
 }
 
 export function drawExAction(c, project, visual, progress, staticMotion = false) {
+  if (visual.field) return;
   const { area, ex, warning, index } = visual,
     center = ruleAreaCenter(area),
     p = project(center.x, center.y);
   const t = staticMotion ? 0.45 : clamp(progress);
   const color = exColor[ex];
   c.save();
+  if (exPlans[ex] && !['alice', 'aru', 'yuuka'].includes(ex)) {
+    drawSequence(c, project, visual, t);
+    c.restore();
+    return;
+  }
+  if (!warning && exPlans[ex]) drawClip(c, exPlans[ex].fx, color, p.x, p.y - 18, t, 84);
   c.translate(p.x, p.y);
   if (ex === 'alice') rail(c, project, area, p, t, warning);
   else if (ex === 'serina') aid(c, t, warning);
@@ -471,6 +594,13 @@ export function statuses(battle, u) {
   if (u.ruleControl)
     add({ fear: '공포', provoke: '도발', confusion: '혼란' }[u.ruleControl.mode] ?? '제어', u.ruleControl.until - now);
   for (const mark of battle.ruleCombat?.marks.get(u) ?? []) add('표식', mark.until - now);
+  for (const aura of battle.ruleCombat?.auras ?? []) {
+    if (!aura.source.alive || !withinRuleArea(aura.area, u)) continue;
+    const ally = aura.source.team === u.team;
+    if (aura.target.team !== (ally ? 'ally' : 'enemy')) continue;
+    const { stat, percent } = aura.effect;
+    add((names[stat] ?? stat) + (percent > 0 ? '↑' : '↓'), aura.until - now, percent > 0);
+  }
   for (const b of u.buffs) {
     if (b.requiresCharge && !u.exCharges) continue;
     if (b.adjust)

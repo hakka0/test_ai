@@ -1,5 +1,6 @@
 // Static training floor and neutral practice machines. The lab uses the same
 // board coordinates and hit boxes as Battle, with its own wider camera.
+import { exPlans } from './ex-plans.js';
 import { BOARD_W, BOARD_H } from './data.js';
 import { project as camera, unproject } from './battlefield-view.js';
 
@@ -13,8 +14,11 @@ export function project(x, y) {
   return { x: 420 + (p.x - BOARD_W / 2) * sx, y: 50 + (p.y - far.y) * sy };
 }
 export function world(x, y) {
+  return unproject((x - 420) / sx + BOARD_W / 2, (y - 50) / sy + far.y);
+}
+export function placement(x, y) {
   const safe = (v) => Math.max(0.075, Math.min(0.925, v));
-  const p = unproject((x - 420) / sx + BOARD_W / 2, (y - 50) / sy + far.y);
+  const p = world(x, y);
   return { x: safe(p.x / BOARD_W) * BOARD_W, y: safe(p.y / BOARD_H) * BOARD_H };
 }
 function polygon(c, points, fill, stroke, width = 1) {
@@ -109,8 +113,9 @@ export function drawArena(c) {
   c.restore();
 }
 
-export function drawDrone(c, p, u, key, now) {
+export function drawDrone(c, p, u, key, now, cast) {
   const enemy = u.team === 1;
+  const plan = exPlans[key];
   const edge = '#091a32',
     light = enemy ? '#ff7467' : '#40e8ff',
     chassis = enemy ? '#bbbfd1' : '#d6f1ff';
@@ -120,6 +125,31 @@ export function drawDrone(c, p, u, key, now) {
   oval(c, 0, 0, key ? 35 : 25, key ? 9 : 7, '#091526bd', light, 1.6);
   c.translate(0, -3 + Math.sin(now * 4 + u.x) * 1.6);
   if (key) c.scale(1.18, 1.18);
+  if (cast?.plan) {
+    // Animate the practice machine's suspension and aim around its fixed base.
+    const {
+      plan: { style, shots },
+      t,
+      warning,
+      phase,
+    } = cast;
+    const recoil = warning ? -t * 3 : Math.sin(Math.PI * Math.min(1, 5 * t)) * 6;
+    const arc = Math.sin(t * Math.PI);
+    const side = phase % 2 ? -1 : 1;
+    if (['leap', 'swing', 'ricochet'].includes(style)) {
+      c.translate(arc * side * 16, -arc * (warning ? 29 : 10));
+      c.rotate(arc * side * 0.3);
+    } else if (style === 'dash') {
+      c.translate(side * 35 * Math.sin(t * 2 * Math.PI) * (1 - t), -10 * arc);
+      c.rotate(0.35 * arc);
+    } else if (['fan', 'fire', 'salvo', 'twin', 'rail', 'scope'].includes(style)) {
+      c.rotate(style === 'fan' && warning ? (t - 0.5) * 0.65 : 0.06 * side * arc);
+      c.translate(0, recoil + (warning ? Math.sin(t * shots * Math.PI) * 2 : 0));
+    } else {
+      c.translate(0, -5 * arc);
+      c.rotate(0.08 * arc * side);
+    }
+  }
   const plate = (points, fill, stroke = edge, width = 1.7) => polygon(c, points, fill, stroke, width);
   for (const s of [-1, 1]) {
     c.save();
@@ -164,7 +194,47 @@ export function drawDrone(c, p, u, key, now) {
     );
     c.fillStyle = '#596e8d';
     c.fillRect(16, -18, 7, 4);
-    if (key === 'hibiki') {
+    if (plan && !['alice', 'aru', 'yuuka'].includes(key)) {
+      const { style, color } = plan;
+      const twin = ['twin', 'fan', 'fire'].includes(style);
+      if ((s === 1 || twin) && ['scope', 'fan', 'rail', 'salvo', 'fire', 'twin', 'ricochet', 'drone'].includes(style)) {
+        c.save();
+        c.translate(21, -15);
+        const length = style === 'scope' || style === 'rail' ? 39 : 29;
+        const sway = cast?.warning ? Math.sin(cast.t * Math.PI) : 0;
+        c.rotate(s * (0.27 - 0.34 * sway));
+        c.translate(0, cast && !cast.warning ? 5 * Math.max(0, 1 - 5 * cast.t) : 0);
+        plate(
+          [
+            [-4, 0],
+            [-4, -length],
+            [4, -length],
+            [4, 0],
+          ],
+          '#6789a9'
+        );
+        c.fillStyle = edge;
+        c.fillRect(-6, -length - 2, 12, 7);
+        c.fillStyle = color;
+        c.fillRect(-2, -length + 6, 4, length - 11);
+        c.restore();
+      } else if (['guard', 'med', 'wave', 'book', 'box', 'ticket', 'pulse'].includes(style)) {
+        plate(
+          [
+            [15, -27],
+            [26, -24],
+            [27, -10],
+            [20, -5],
+            [15, -13],
+          ],
+          '#425e80',
+          color
+        );
+        c.fillStyle = color;
+        c.fillRect(18, -19, 6, 3);
+      }
+    }
+    if (key === 'hibiki' || ['hail', 'firework', 'rocket'].includes(plan?.style)) {
       plate(
         [
           [12, -37],

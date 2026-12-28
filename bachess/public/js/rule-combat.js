@@ -1,3 +1,4 @@
+import { exPlans } from './ex-plans.js';
 import { BOARD_H, BOARD_W, CH, CW, DEFAULT_UNITS, SKILL_MULT } from './data.js';
 import { clusterCircles, distanceInCells, headingInCells, ruleAreaHits, selectRuleChain, withinRuleArea } from './rule-area.js';
 
@@ -7,10 +8,12 @@ const EPSILON_TIME = 1e-8;
 // keep their own delays, geometry, number of hits and visual layers.
 const presentations = new WeakMap();
 for (const def of DEFAULT_UNITS) {
-  if (!['yuuka', 'aru', 'alice', 'hibiki', 'serina'].includes(def.key)) continue;
-  def.skill.rules?.[0].steps.forEach((step, index) => {
-    presentations.set(step, def.key === 'aru' && index === 1 ? 'detonation' : def.key);
-  });
+  if (!exPlans[def.key] && !['hibiki', 'serina'].includes(def.key)) continue;
+  for (const rule of def.skill.rules ?? []) {
+    rule.steps.forEach((step, index) => {
+      presentations.set(step, def.key === 'aru' && index === 1 ? 'detonation' : def.key);
+    });
+  }
 }
 
 function matchesTeam(source, unit, team) {
@@ -281,7 +284,7 @@ export class RuleCombat {
     return modifier;
   }
 
-  pulse({ source, target, area, targetUnit, effect, power, layers }) {
+  pulse({ source, target, area, targetUnit, effect, power, layers, visual }) {
     const current = effect.scope === 'follow' ? { ...area, x: source.x, y: source.y } : area;
     const selected = targetUnit ? [targetUnit] : targetsIn(this.battle, source, target, current);
     for (const unit of selected) {
@@ -294,7 +297,10 @@ export class RuleCombat {
         applyEffect(this.battle, source, unit, { kind: 'heal', amount: effect.amount + basis * effect.percent / 100, percent: 0 }, power, current, 0);
       }
     }
-    if (layers.length) this.battle.emit('ruleVisual', { area: targetUnit ? { ...current, shape: 'single', unit: targetUnit } : current, layers });
+    if (layers.length) this.battle.emit('ruleVisual', {
+      area: targetUnit ? { ...current, shape: 'single', unit: targetUnit } : current,
+      layers, ...visual, pulse: true, selected,
+    });
   }
 
   recordHit(source, target, damage) {
@@ -336,7 +342,7 @@ export class RuleCombat {
       const area = makeArea(unit, anchor, target);
       if (area.shape === 'single' && targetsIn(battle, unit, target, area).length === 0) continue;
       const check = (condition) => {
-        if (condition.kind === 'roll') roll ??= Math.random() * 100;
+        if (condition.kind === 'roll') roll ??= (battle.ruleRandom ?? Math.random)() * 100;
         return meetsCondition(battle, unit, anchor, target, area, condition, roll);
       };
       if (rule.conditions.length && !(rule.match === 'all' ? rule.conditions.every(check) : rule.conditions.some(check))) continue;
@@ -374,14 +380,23 @@ export class RuleCombat {
     }
     const ex = presentations.get(step);
     if (ex) {
-      // Queue separate circles so each impact can hit a moving target exactly
-      // once. The outlines, countdowns and damage all use the same geometry.
+      // Only Hibiki staggers the individual circles. Other clusters still
+      // resolve as a single overlap-aware impact on the original clock.
       const areas = ex === 'hibiki' ? clusterCircles(area) : [area];
       areas.forEach((zone, i) => {
         const delay = step.delay + i * 0.1;
-        const visual = { ex, source: unit, index: i };
+        const visual = {
+          ex, source: unit, index: i, phase: index, team: step.target.team,
+          immediate: delay === 0, kinds: step.effects.map(effect => effect.kind),
+        };
+        if (!delay) {
+          this.resolve({ ...job, area: zone, visual });
+          return;
+        }
         this.battle.emit('ruleVisual', {
-          area: zone, ...visual, layers: step.warning, previewFor: delay, startedAt: this.battle.time,
+          area: zone, ...visual, layers: step.warning,
+          selected: zone.shape === 'chain' ? targetsIn(this.battle, unit, step.target, zone) : undefined,
+          previewFor: delay, startedAt: this.battle.time,
         });
         this.pending.push({ ...job, area: zone, at: this.battle.time + delay, visual });
       });
@@ -412,7 +427,7 @@ export class RuleCombat {
         const recipients = effect.scope === 'unit' ? selected : [null];
         for (const targetUnit of recipients) {
           this.periodic.push({
-            source, target: step.target, area, targetUnit, effect, power, layers: step.impact,
+            source, target: step.target, area, targetUnit, effect, power, layers: step.impact, visual: job.visual,
             until, next: this.battle.time + effect.interval,
           });
         }
@@ -430,10 +445,10 @@ export class RuleCombat {
     }
     if (fieldDuration && step.warning.length) {
       this.battle.emit('ruleVisual', {
-        area, layers: step.warning, previewFor: fieldDuration, startedAt: this.battle.time, fieldOwner: unit, fieldStep: step,
+        area, layers: step.warning, previewFor: fieldDuration, startedAt: this.battle.time, fieldOwner: unit, fieldStep: step, ...job.visual, field: true,
       });
     }
-    if (rule.display !== 'passive' && step.impact.length) this.battle.emit('ruleVisual', { area, layers: step.impact, ...job.visual });
+    if (rule.display !== 'passive' && step.impact.length) this.battle.emit('ruleVisual', { area, layers: step.impact, ...job.visual, selected });
     if (index + 1 < rule.steps.length) this.startStep({ ...job, index: index + 1 });
   }
 }

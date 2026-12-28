@@ -10,11 +10,13 @@
 <header><div class="shell">
   <svg width="46" height="42" viewBox="0 0 52 46" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><path d="M5 39 25 5l12 20H23l-7 14zM27 39h19l-5-8H31Z"/><path stroke="#3fdcff" d="m2 20 45-8"/></svg>
   <div><small>SCHALE &nbsp; / &nbsp; AUTO BATTLE</small><h1>EX 스킬 훈련장</h1></div>
-  <div class="tag">전투 시뮬레이션 <b>PC</b></div>
+  <div class="tag"><label for="palette">공격 범위 색</label><select id="palette"><option value="default">스킬별</option><option value="ally">아군 예시</option><option value="enemy">적군 예시</option></select><b>PC</b></div>
 </div></header>
 <main class="shell">
 <aside>
-  <h2>학생 선택 <span>05</span></h2>
+  <div class="list-head"><h2>학생 선택 <span id="total"></span></h2><button id="prev" aria-label="이전 학생">‹</button><button id="next" aria-label="다음 학생">›</button></div>
+  <input id="query" type="search" placeholder="학생 · EX · 효과 검색" aria-label="학생, EX 스킬, 효과 검색">
+  <p id="none" hidden>검색 결과가 없습니다.</p>
   <div id="roster"></div>
   <div class="grade"><span>성급</span><div id="stars"><button data-star="1" aria-pressed="true">★</button><button data-star="2">★★</button><button data-star="3">★★★</button></div></div>
 </aside>
@@ -31,7 +33,7 @@
       <button id="play" title="재생 / 일시정지"></button><button id="again" aria-label="다시 시전" title="다시 시전">↺</button>
       <div class="progress"><div id="ticks"></div><input type="range" min="1" max="156" id="seek" value="1" aria-label="시전 시간"></div>
       <output id="clock"></output>
-      <select aria-label="재생 속도" id="rate"><option value=".25">0.25×</option><option value=".5" selected>0.5×</option><option value="1">1×</option><option value="2">2×</option></select>
+      <select aria-label="재생 속도" id="rate"><option value=".25">0.25×</option><option value=".5" selected>0.5×</option><option value="1">1×</option><option value="2">2×</option><option id="original" value="clip">EX 길이</option></select>
     </div>
     <div class="options">
       <label><input type="checkbox" id="pin" checked>범위 고정</label>

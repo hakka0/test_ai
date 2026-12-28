@@ -1,7 +1,8 @@
 import { BOARD_H, BOARD_W, PC_MODE, DEFAULT_UNITS } from './data.js';
+import { exPlans } from './ex-plans.js';
 import { drills, training, formation } from './ex-lab-battle.js';
-import { drawExAction, drawExArea, drawShield, drawStatus, exColor } from './ex-effects.js';
-import { drawArena, drawDrone, project, world } from './ex-lab-stage.js';
+import { drawExAction, drawExArea, drawShield, drawStatus, exColor, teamRangeColors } from './ex-effects.js';
+import { drawArena, drawDrone, project, placement } from './ex-lab-stage.js';
 
 const $ = (id) => document.getElementById(id);
 const canvas = document.querySelector('canvas'),
@@ -43,6 +44,10 @@ function reset(resume = true) {
   // Preflight the same deterministic scenario so the markers also reflect misses.
   const preview = fresh();
   while (preview.frame < preview.last) preview.step();
+  // Stretch only the authored cast, leaving subsequent field ticks at 1x.
+  clipEnd = Math.ceil(
+    Math.max(1, ...preview.visuals.filter((v) => !v.field && !v.pulse).map((v) => v.start + v.max * 60))
+  );
   $('ticks').replaceChildren(
     ...[...preview.events, ...preview.shots].map((frame) => {
       const tick = document.createElement('i');
@@ -57,11 +62,20 @@ function reset(resume = true) {
 function select(id) {
   key = id;
   points = formation(key);
+  if (location.hash.slice(1) !== key) location.hash = key;
   $('title').textContent = defs[key].skill.name;
   $('kind').textContent = drills[key].label;
   $('desc').textContent = drills[key].detail;
+  const duration = exPlans[key]?.seconds;
+  $('original').disabled = !duration;
+  $('original').textContent = duration ? 'EX ' + duration.toFixed(2) + '초' : 'EX 길이 없음';
+  if (!duration && $('rate').value === 'clip') $('rate').value = '.5';
+  $('rate').title = 'EX 길이는 원본 클립 시간에 맞춰 시전 연출의 재생 속도를 바꿉니다. 시간 막대는 전투 시간입니다.';
   $('breaker').hidden = key !== 'yuuka';
-  for (const b of $('roster').children) b.setAttribute('aria-pressed', b.dataset.key === key);
+  for (const b of $('roster').children) {
+    b.setAttribute('aria-pressed', b.dataset.key === key);
+    if (b.dataset.key === key) b.scrollIntoView({ block: 'nearest' });
+  }
   reset(!motion.matches);
 }
 function frameText(text, x, y, color, size = 14) {
@@ -96,16 +110,27 @@ function render() {
   });
   c.closePath();
   c.clip();
+  const rangeMode = $('palette').value;
+  const palette =
+    rangeMode === 'enemy' ? [...teamRangeColors].reverse() : rangeMode === 'ally' ? teamRangeColors : null;
   for (const v of visuals) {
-    if (!v.warning) continue;
+    if (!v.warning || (v.field && (age(v) >= 1 || $('pin').checked))) continue;
     const done = age(v) >= 1;
-    if (!done || $('pin').checked) drawExArea(c, project, v, still ? 0.5 : Math.min(1, age(v)), done);
+    if (!done || $('pin').checked) drawExArea(c, project, v, still ? 0.5 : Math.min(1, age(v)), done, palette);
   }
   c.restore();
   const sorted = [...sim.units].sort((a, b) => a.y - b.y);
   for (const u of sorted) {
     const p = project(u.x, u.y);
-    drawDrone(c, p, u, u === caster ? key : null, still ? 0 : now);
+    const cast = u === caster && !still && $('effects').checked ? active.findLast((v) => !v.field && !v.pulse) : null;
+    drawDrone(
+      c,
+      p,
+      u,
+      u === caster ? key : null,
+      still ? 0 : now,
+      cast ? { plan: exPlans[key], warning: cast.warning, t: age(cast), phase: cast.phase } : null
+    );
     if (u.shield > 0) drawShield(c, p.x, p.y - 21, 43, still ? 0 : now);
   }
   if ($('effects').checked) {
@@ -146,9 +171,9 @@ function render() {
       c.fillRect(p.x - 27, p.y + 5, 54 * Math.min(u.shield / u.maxHp, 1), 3);
     }
     if ($('status').checked) drawStatus(c, battle, u, p.x, p.y - 64);
-    if (u === caster || (key === 'serina' && !u.team))
+    if (u === caster || (!u.team && u !== caster))
       frameText(u === caster ? defs[key].name : Math.round(u.hp) + ' / ' + u.maxHp, p.x, p.y + 29, '#e6faff', 12);
-    const changes = log.filter((e) => e.unit === u && frame - e.at < 48);
+    const changes = log.filter((e) => e.unit === u && frame - e.at < 48).slice(-3);
     changes.forEach((e, i) => {
       const t = (frame - e.at) / 48;
       c.globalAlpha = Math.min(1, 3 * (1 - t));
@@ -161,7 +186,7 @@ function render() {
       // Keep damage away from the beam, the next row's bars and shield badges.
       const side =
         u === caster && key === 'yuuka' ? (p.x > 716 ? -85 : 85) : e.name === '피해' ? (p.x > 420 ? 40 : -40) : 0;
-      frameText(prefix + e.amount, p.x + side, p.y - 42 - (still ? 0 : t * 25) - i * 17, color, 18);
+      frameText(prefix + e.amount, p.x + side, Math.max(40, p.y - 42 - (still ? 0 : t * 25)) - i * 17, color, 18);
       c.globalAlpha = 1;
     });
   }
@@ -169,34 +194,46 @@ function render() {
   $('seek').value = frame;
   $('stage').textContent = !visuals.length
     ? '사거리 밖'
-    : active.some((v) => v.warning)
+    : active.some((v) => v.warning && !v.field)
       ? sim.events.length
         ? '연속 시전'
         : '범위 예고'
       : caster.shield > 0
         ? '보호막 유지'
-        : active.length
-          ? '효과 발동'
-          : key === 'yuuka'
-            ? caster.hp < caster.maxHp
-              ? '보호막 파괴'
-              : '보호막 만료'
-            : '시전 완료';
-  const hits = log.filter((e) => e.name === '피해');
-  const total = Math.round(caster.damageDealt);
-  $('result').textContent =
-    key === 'yuuka'
-      ? '잔여 보호막 ' +
-        Math.ceil(caster.shield) +
-        '  ·  흡수 ' +
-        log.filter((e) => e.name === '흡수').reduce((a, b) => a + b.amount, 0)
-      : key === 'serina'
-        ? '회복량 +' + (log.find((e) => e.name === '회복')?.amount ?? 0)
-        : new Set(hits.map((e) => e.unit)).size + '명 적중  ·  ' + hits.length + '회  ·  피해 ' + total;
+        : active.some((v) => v.field)
+          ? '영역 유지'
+          : active.length
+            ? '효과 발동'
+            : key === 'yuuka'
+              ? caster.hp < caster.maxHp
+                ? '보호막 파괴'
+                : '보호막 만료'
+              : '시전 완료';
+  const sum = (name) => log.filter((e) => e.name === name).reduce((a, b) => a + b.amount, 0);
+  const hits = log.filter((e) => e.name === '피해' && e.unit.team !== caster.team);
+  const affected = new Set(visuals.filter((v) => !v.warning).flatMap((v) => v.selected ?? []));
+  const result = [];
+  if (hits.length)
+    result.push(
+      new Set(hits.map((e) => e.unit)).size +
+        '명 적중  ·  ' +
+        hits.length +
+        '회  ·  피해 ' +
+        Math.round(caster.damageDealt)
+    );
+  if (sum('회복')) result.push('회복량 +' + sum('회복'));
+  if (sum('보호막') || key === 'yuuka') {
+    result.push('잔여 보호막 ' + Math.ceil(sim.units.reduce((n, u) => n + u.shield, 0)));
+    if (key === 'yuuka') result.push('흡수 ' + sum('흡수'));
+  }
+  $('result').textContent = result.join(' · ') || (affected.size ? affected.size + '명 적용' : '적용 0명');
 }
 function animate(time) {
   if (playing) {
-    carry += Math.min(100, time - previous) * 0.06 * Number($('rate').value);
+    const mode = $('rate').value;
+    const speed =
+      mode === 'clip' ? (sim.frame < clipEnd ? (clipEnd - 1) / (60 * exPlans[key].seconds) : 1) : Number(mode);
+    carry += Math.min(100, time - previous) * 0.06 * speed;
     if (carry >= 1) {
       while (carry >= 1) {
         carry--;
@@ -222,6 +259,55 @@ function seek(frame) {
   while (sim.frame < frame) sim.step();
   render();
 }
+function iconFor(id) {
+  if (icons[id]) return icons[id];
+  const { style, fx } = exPlans[id];
+  if (['scope', 'scan', 'pen', 'bloom'].includes(style)) return icons.aru;
+  if (['guard', 'ward'].includes(style)) return icons.yuuka;
+  if (['med', 'mend', 'heart'].includes(fx) || style === 'med') return icons.serina;
+  if (['hail', 'firework', 'rocket', 'meteor'].includes(style)) return icons.hibiki;
+  if (['rail', 'dash', 'ricochet'].includes(style)) return icons.alice;
+  if (['wave', 'link', 'cross', 'pulse'].includes(style))
+    return 'M20 2V38M2 20H38M7 7L33 33M7 33L33 7M20 7A13 13 0 1 0 20.01 7';
+  if (['snack', 'ticket', 'book', 'box', 'stamp', 'load'].includes(style))
+    return 'M5 15L20 4L35 15V24L20 13L5 24ZM5 34L20 23L35 34';
+  if (['lob', 'dice', 'mine', 'bottle'].includes(style))
+    return 'M9 15L20 5L31 15L32 28L20 36L8 28ZM8 20H32M16 12V28M24 12V28';
+  if (['drone', 'salvo', 'fan', 'fire', 'twin'].includes(style))
+    return 'M4 33L10 12L16 33M16 33L20 4L24 33M24 33L30 12L36 33M5 33H35';
+  return 'M5 5L18 12L23 3L27 13L37 12L30 24L36 34L21 29L12 37L11 26L2 21L12 15Z';
+}
+
+function setupSearch() {
+  const buttons = [...$('roster').children];
+  const filtered = () => buttons.filter((b) => !b.hidden);
+  function navigate(delta) {
+    const visible = filtered();
+    if (!visible.length) return;
+    const at = visible.findIndex((b) => b.dataset.key === key);
+    visible[at < 0 ? 0 : (at + delta + visible.length) % visible.length].click();
+  }
+  $('query').oninput = () => {
+    const needle = $('query').value.toLowerCase().replace(/\s/g, '');
+    for (const b of buttons) {
+      const id = b.dataset.key,
+        def = defs[id];
+      b.hidden = ![id, def.name, def.skill.name, def.weapon, drills[id].label, drills[id].detail].some((s) =>
+        s.toLowerCase().replace(/\s/g, '').includes(needle)
+      );
+    }
+    const n = filtered().length;
+    $('total').textContent = n === buttons.length ? n : n + ' / ' + buttons.length;
+    $('none').hidden = n > 0;
+    $('roster').scrollTop = 0;
+  };
+  $('query').onkeydown = (e) => {
+    if (e.key === 'Enter') filtered()[0]?.click();
+  };
+  $('prev').onclick = () => navigate(-1);
+  $('next').onclick = () => navigate(1);
+  $('query').oninput();
+}
 function setup() {
   for (const id of Object.keys(drills)) {
     const b = document.createElement('button');
@@ -229,10 +315,11 @@ function setup() {
     b.style.setProperty('--ink', exColor[id]);
     b.innerHTML =
       '<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="' +
-      icons[id] +
+      iconFor(id) +
       '"/></svg><span><b></b><small></small></span>';
     b.querySelector('b').textContent = defs[id].name;
     b.querySelector('small').textContent = defs[id].skill.name;
+    b.title = defs[id].name + ' · ' + defs[id].skill.name;
     b.onclick = () => select(id);
     $('roster').append(b);
   }
@@ -251,7 +338,7 @@ function setup() {
     points = formation(key);
     reset();
   };
-  for (const name of ['status', 'effects', 'pin']) $(name).onchange = render;
+  for (const name of ['status', 'effects', 'pin', 'palette']) $(name).onchange = render;
   for (const name of ['break', 'debuff']) $(name).onchange = () => reset();
   const xy = (e) => ({ x: (e.offsetX * 840) / canvas.clientWidth, y: (e.offsetY * 510) / canvas.clientHeight });
   canvas.onpointerdown = (e) => {
@@ -262,7 +349,8 @@ function setup() {
     });
     if (i < 0) return;
     canvas.setPointerCapture(e.pointerId);
-    drag = { i, original: points[i], p };
+    const { x, y } = sim.units[i];
+    drag = { i, original: { x, y }, p };
     play(false);
   };
   canvas.onpointermove = (e) => {
@@ -270,7 +358,8 @@ function setup() {
     const { original, i, p } = drag;
     const q = project(original.x, original.y),
       m = xy(e);
-    const next = world(q.x + m.x - p.x, q.y + m.y - p.y);
+    if (Math.hypot(m.x - p.x, m.y - p.y) < 1) return;
+    const next = placement(q.x + m.x - p.x, q.y + m.y - p.y);
     if (points.some((a, j) => i !== j && Math.hypot(a.x - next.x, a.y - next.y) < 70)) return;
     points[i] = next;
     sim = fresh();
@@ -283,9 +372,16 @@ function setup() {
       reset(!motion.matches);
     }
   };
-  select('hibiki');
+  setupSearch();
+  const initial = location.hash.slice(1);
+  select(Object.hasOwn(drills, initial) ? initial : 'shiroko');
+  window.addEventListener('hashchange', () => {
+    const id = location.hash.slice(1);
+    if (key !== id && Object.hasOwn(drills, id)) select(id);
+  });
   requestAnimationFrame(animate);
 }
-let previous = performance.now();
+let previous = performance.now(),
+  clipEnd = 0;
 if (PC_MODE) setup();
 else document.querySelector('main').textContent = 'PC에서 마우스로 사용할 수 있는 훈련장입니다.';
