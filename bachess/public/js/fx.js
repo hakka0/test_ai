@@ -2,6 +2,7 @@
 import { COLS, ROWS, SIDE_ROWS, CW, CH, BOARD_W, BOARD_H, WEAPONS, SCHOOLS, PC_MODE } from './data.js';
 import { getSprite, getEnemySprite, getImportedSprite, facesAway, getPixelWeapon, drawWeapon, spriteFootRatio } from './sprites.js';
 import { sfx } from './audio.js';
+import { drawExAction, drawExArea, drawShield, drawStatus, exVisual } from './ex-effects.js';
 import { drawRuleVisual, ruleVisualDuration } from './rule-visuals.js';
 import { project, unproject, traceFloor, traceCell, traceGroundCircle, paintPerspectiveFloor } from './battlefield-view.js';
 
@@ -338,6 +339,7 @@ export class BoardRenderer {
         break;
       }
       case 'ruleVisual': {
+        if (PC_MODE && ev.ex) { this.ruleVisuals.push(exVisual(ev)); break; }
         if (ev.fieldOwner) this.ruleVisuals = this.ruleVisuals.filter((visual) =>
           visual.fieldOwner !== ev.fieldOwner || visual.fieldStep !== ev.fieldStep);
         for (const layer of ev.layers) {
@@ -455,6 +457,10 @@ export class BoardRenderer {
       traceFloor(ctx);
       ctx.clip();
       for (const visual of this.ruleVisuals) {
+        if (visual.ex) {
+          if (visual.warning) drawExArea(ctx, project, visual, reducedMotion.matches ? .5 : 1 - visual.life / visual.max);
+          continue;
+        }
         drawRuleVisual(ctx, project, visual.area, visual.layer, 1 - visual.life / visual.max, {
           warning: visual.warning, staticMotion: reducedMotion.matches,
         });
@@ -464,6 +470,11 @@ export class BoardRenderer {
     // 유닛
     const list = this.units.slice().sort((a, b) => a.y - b.y);
     for (const u of list) this.drawUnit(ctx, u);
+    if (PC_MODE) {
+      for (const visual of this.ruleVisuals) {
+        if (visual.ex) drawExAction(ctx, project, visual, 1 - visual.life / visual.max, reducedMotion.matches);
+      }
+    }
     // 탄환
     if (this.battle) this.drawBullets(ctx);
     this.drawBeams(ctx);
@@ -560,7 +571,9 @@ export class BoardRenderer {
       ctx.fillText('BOSS', u.x, u.y - size * 0.72);
     }
     // 배리어
-    if (u.alive && u.shield > 0) {
+    if (PC_MODE && u.alive && u.shield > 0 && u.shields?.some(shield => shield.source?.def.key === 'yuuka')) {
+      drawShield(ctx, u.x, u.y - 10*s, 38*s, reducedMotion.matches ? 0 : t);
+    } else if (u.alive && u.shield > 0) {
       const r = 33 * s;
       const pulse = 0.5 + Math.sin(t * 5 + u.id) * 0.12;
       ctx.save();
@@ -629,6 +642,7 @@ export class BoardRenderer {
         ctx.fillStyle = '#35b6ff'; ctx.fillRect(x, y + h + 1, w * manaPct, manaH);
       }
     }
+    if (PC_MODE && this.battle) drawStatus(ctx, this.battle, u, u.x, u.y - 52*s);
     if (!u.def.isEnemy && u.star > 1) {
       ctx.fillStyle = '#ffd23a'; ctx.font = PC_MODE ? '800 13px sans-serif' : '700 11px sans-serif'; ctx.textAlign = 'left';
       ctx.strokeStyle = '#122a52'; ctx.lineWidth = 3;

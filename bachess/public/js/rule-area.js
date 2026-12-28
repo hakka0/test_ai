@@ -21,7 +21,7 @@ export function selectRuleChain(start, candidates, radius, limit) {
   return selected;
 }
 
-function clusterCircles(area) {
+export function clusterCircles(area) {
   const count = area.count ?? 3;
   const circles = [{ ...area, shape: 'circle' }];
   const spread = area.radius * 1.28;

@@ -1,7 +1,17 @@
-import { BOARD_H, BOARD_W, CH, CW, SKILL_MULT } from './data.js';
-import { distanceInCells, headingInCells, ruleAreaHits, selectRuleChain, withinRuleArea } from './rule-area.js';
+import { BOARD_H, BOARD_W, CH, CW, DEFAULT_UNITS, SKILL_MULT } from './data.js';
+import { clusterCircles, distanceInCells, headingInCells, ruleAreaHits, selectRuleChain, withinRuleArea } from './rule-area.js';
 
 const EPSILON_TIME = 1e-8;
+
+// Only the built-in PC plans opt into these sequences. Replaced editor rules
+// keep their own delays, geometry, number of hits and visual layers.
+const presentations = new WeakMap();
+for (const def of DEFAULT_UNITS) {
+  if (!['yuuka', 'aru', 'alice', 'hibiki', 'serina'].includes(def.key)) continue;
+  def.skill.rules?.[0].steps.forEach((step, index) => {
+    presentations.set(step, def.key === 'aru' && index === 1 ? 'detonation' : def.key);
+  });
+}
 
 function matchesTeam(source, unit, team) {
   if (team === 'self') return unit === source;
@@ -362,6 +372,21 @@ export class RuleCombat {
       area = makeArea(unit, anchor, step.target);
       if (prior) area.heading = prior.heading;
     }
+    const ex = presentations.get(step);
+    if (ex) {
+      // Queue separate circles so each impact can hit a moving target exactly
+      // once. The outlines, countdowns and damage all use the same geometry.
+      const areas = ex === 'hibiki' ? clusterCircles(area) : [area];
+      areas.forEach((zone, i) => {
+        const delay = step.delay + i * 0.1;
+        const visual = { ex, source: unit, index: i };
+        this.battle.emit('ruleVisual', {
+          area: zone, ...visual, layers: step.warning, previewFor: delay, startedAt: this.battle.time,
+        });
+        this.pending.push({ ...job, area: zone, at: this.battle.time + delay, visual });
+      });
+      return;
+    }
     const at = this.battle.time + step.delay;
     const scheduled = { ...job, area, at };
     if (step.delay > 0) {
@@ -408,7 +433,7 @@ export class RuleCombat {
         area, layers: step.warning, previewFor: fieldDuration, startedAt: this.battle.time, fieldOwner: unit, fieldStep: step,
       });
     }
-    if (rule.display !== 'passive' && step.impact.length) this.battle.emit('ruleVisual', { area, layers: step.impact });
+    if (rule.display !== 'passive' && step.impact.length) this.battle.emit('ruleVisual', { area, layers: step.impact, ...job.visual });
     if (index + 1 < rule.steps.length) this.startStep({ ...job, index: index + 1 });
   }
 }

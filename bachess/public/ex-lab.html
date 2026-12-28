@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EX 스킬 훈련장 · 샬레 오토 배틀</title>
+<link rel="stylesheet" href="css/ex-lab.css">
+</head>
+<body>
+<header><div class="shell">
+  <svg width="46" height="42" viewBox="0 0 52 46" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><path d="M5 39 25 5l12 20H23l-7 14zM27 39h19l-5-8H31Z"/><path stroke="#3fdcff" d="m2 20 45-8"/></svg>
+  <div><small>SCHALE &nbsp; / &nbsp; AUTO BATTLE</small><h1>EX 스킬 훈련장</h1></div>
+  <div class="tag">전투 시뮬레이션 <b>PC</b></div>
+</div></header>
+<main class="shell">
+<aside>
+  <h2>학생 선택 <span>05</span></h2>
+  <div id="roster"></div>
+  <div class="grade"><span>성급</span><div id="stars"><button data-star="1" aria-pressed="true">★</button><button data-star="2">★★</button><button data-star="3">★★★</button></div></div>
+</aside>
+<section>
+  <div class="brief"><div><span class="ex">EX</span><h2 id="title"></h2><strong id="kind"></strong></div><p id="desc"></p></div>
+  <div class="scene">
+    <canvas width="1680" height="1020" aria-label="EX 전투 훈련장. 훈련 기체를 드래그하면 배치를 바꿀 수 있습니다."></canvas>
+    <div class="legend"><span>아군</span><span>표적</span></div>
+    <button id="reset">↺ 배치 초기화</button>
+    <div id="stage"></div><div id="result"></div>
+  </div>
+  <div class="controls">
+    <div class="transport">
+      <button id="play" title="재생 / 일시정지"></button><button id="again" aria-label="다시 시전" title="다시 시전">↺</button>
+      <div class="progress"><div id="ticks"></div><input type="range" min="1" max="156" id="seek" value="1" aria-label="시전 시간"></div>
+      <output id="clock"></output>
+      <select aria-label="재생 속도" id="rate"><option value=".25">0.25×</option><option value=".5" selected>0.5×</option><option value="1">1×</option><option value="2">2×</option></select>
+    </div>
+    <div class="options">
+      <label><input type="checkbox" id="pin" checked>범위 고정</label>
+      <label><input type="checkbox" id="status" checked>상태 표시</label>
+      <label><input type="checkbox" id="effects" checked>이펙트</label>
+      <label><input type="checkbox" id="repeat" checked>반복</label>
+      <label title="훈련용 조건으로 시전자에게 2.5초간 공격력 감소를 적용합니다."><input type="checkbox" id="debuff">공격력 −25% 시험</label>
+      <label id="breaker" hidden><input type="checkbox" id="break">보호막 파괴 시험</label>
+    </div>
+  </div>
+</section>
+<footer>기체를 드래그해 범위와 타격 대상을 확인하세요. <span>기본 공격과 이동을 끈 1회 시전 훈련입니다. 노란 눈금은 EX 발동, 붉은 눈금은 시험탄 적중 시점입니다.</span></footer>
+</main>
+<script type="module" src="js/ex-lab.js"></script>
+</body></html>
