@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<title>PC · EX 스킬 데이터 조회</title>
+<style>
+*{box-sizing:border-box}body{word-break:keep-all;background:#f1f5fa;color:#1b304c;font:15px/1.6 system-ui,sans-serif;margin:0}
+main{max-width:1200px;margin:auto;padding:28px}h1,h2,h3,p{margin:0 0 12px}
+h1{font-size:25px}h2{font-size:21px}h3{font-size:16px;margin:22px 0 8px}
+small,footer{color:#50647b;font-size:13px;display:block}footer{padding-top:16px}
+.layout{display:grid;grid-template-columns:270px minmax(0,1fr);gap:18px}
+aside,article{background:white;padding:18px;border-radius:14px;border:1px solid #dbe4ed}
+input,select,button{font:inherit;color:inherit;border:1px solid #cbd6e3;background:white;border-radius:8px;padding:9px;width:100%;margin-bottom:6px}
+button{text-align:left;cursor:pointer;border:0;margin:0}button:hover{background:#f0f6ff}button[aria-pressed=true]{background:#ddedff;color:#0a438f}
+#list{max-height:60vh;overflow:auto;margin-top:10px}#level{width:auto;float:right}
+#scale{position:relative;height:26px;background:#eef4fb;border-radius:6px;margin:10px 0}
+#scale i{position:absolute;top:4px;height:18px;width:3px;border-radius:3px;background:#127368}
+#scale i.heavy{background:#bf4b12}table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+td,th{border-bottom:1px solid #e1e8ee;padding:5px 8px;text-align:left}th{background:#f1f5fa}
+details{margin-top:12px}summary{cursor:pointer;color:#15579b}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;background:#f1f5fa;padding:12px}
+a{color:#15579b}#info{overflow-wrap:anywhere}strong{color:#12695e}
+</style>
+<main>
+<h1>PC 학생 144명 · EX 스킬 데이터</h1>
+<p>실행 타임라인 146개와 선택 메뉴 1개를 수록했습니다. 현재 오토체스에서 적용하는 값과 다를 수 있습니다.</p>
+<div class="layout">
+<aside>
+<input type="search" id="q" placeholder="학생명, ID, EX명 검색" aria-label="학생 검색">
+<select id="filter" aria-label="자료 범위">
+<option value="all">전체 스킬</option><option value="motion">모션 대상 학생 105명</option>
+<option value="shield">보호막 부여</option><option value="nested">하위 타임라인 포함</option>
+<option value="none">개별 연출 단서 미확인</option>
+</select>
+<small id="count"></small><div id="list"></div>
+</aside>
+<article>
+<select id="level" aria-label="EX 레벨"><option>Lv.1</option><option>Lv.2</option><option>Lv.3</option><option>Lv.4</option><option selected>Lv.5</option></select>
+<div id="info"></div>
+</article>
+</div>
+<footer>자료는 <a id="src">arisu-archive/bluearchive-data 글로벌판</a>을 기준으로 정리했습니다. 일본판과 타임라인을 대조했습니다. 연출 단서는 역할과 시간 정보만 담고 있습니다.</footer>
+</main>
+<script>
+const data = /*DATABASE*/null;
+const $ = id => document.getElementById(id);
+$('src').href='https://github.com/'+data.source+'/tree/'+data.revisions.gl;
+const names={Damage:'피해',Shield:'보호막',Dispel:'해제',StatChange:'능력치 변화',Heal:'회복',
+  Dummy:'보조 표식',StatusAdd:'상태 부여',HealOverTime:'지속 회복',DamageOverTime:'지속 피해',
+  Knockback:'밀치기',FormConversion:'형태 전환',ReloadAmmo:'재장전',DispelLogicEffectTemplate:'특정 효과 해제'};
+const kinds={AreaSpawner:'범위 생성',BattleItemEntity:'전투 아이템',CharacterEntity:'캐릭터 소환',
+  CircleAreaEntity:'원형 범위',CircleAuraEntity:'원형 오라',DonutAreaEntity:'고리 범위',FanAreaEntity:'부채꼴',
+  FixedFrameTargetProjectileEntity:'고정 시간 투사체',NontargetProjectileEntity:'비지정 투사체',ObbAreaEntity:'직사각형',
+  ObstacleEntity:'장애물',RootMotionMove:'위치 이동',SkillEntitySpawner:'하위 효과 생성',
+  TargetAttachedEntity:'대상 부착',TargetBounceProjectileEntity:'연쇄 투사체',
+  TargetProjectileEntity:'대상 지정 투사체',TargetSkillEntity:'대상 지정 효과'};
+const roles={ApplyEffect:'적용',CreationEffect:'생성',Effect:'아이템',EndEffect:'종료',EndEffectAfterLoop:'반복 종료',
+  FireEffect:'발사',HitFleshEffect:'생체 피격',HitMetalEffect:'금속 피격',HitStoneEffect:'돌 피격',HitWoodEffect:'나무 피격',
+  LoopEffect:'반복',LoopEffectAfterCreation:'생성 후 반복',MissEffect:'빗나감',RemovedEffect:'제거',
+  SkillEntity:'스킬 오브젝트',SplashEffect:'범위 타격',StartEffect:'시작'};
+function add(parent,tag,text){
+  const el=document.createElement(tag);el.textContent=text??'';parent.append(el);return el;
+}
+function details(parent,label,value){
+  const box=add(parent,'details');add(box,'summary',label);add(box,'pre',JSON.stringify(value,null,2));
+}
+function table(parent,head,rows){
+  const t=add(parent,'table');
+  for(const [i,row] of [head,...rows].entries()){
+    const tr=add(t,'tr');
+    for(const v of row)add(tr,i?'td':'th',v);
+  }
+}
+const rows=data.students.flatMap(s=>[...new Set(Object.values(s.forms).flat().filter(Boolean))].map(key=>{
+  const skill=data.skills[key];
+  const ids=[...new Set(skill.entities.flatMap(e=>(e.actions||[]).flatMap(a=>a.effects)))];
+  return {s,key,skill,ids};
+})).sort((a,b)=>a.s.name.localeCompare(b.s.name,'ko'));
+let chosen='ShirokoEx01';
+function render(){
+  const q=$('q').value.toLowerCase().trim(), f=$('filter').value;
+  const level=$('level').selectedIndex;
+  const matches=rows.filter(({s,key,skill,ids})=>
+    [s.id,s.key,s.name,skill.name,key].join(' ').toLowerCase().includes(q)&&
+    (f==='all'||f==='motion'&&s.motion||f==='none'&&!skill.visual?.cues.length||
+    f==='nested'&&skill.entities.some(e=>e.events?.length)||
+    f==='shield'&&ids.some(id=>data.effects[id].types[level]==='Shield')));
+  const box=$('info'),list=$('list'),scroll=list.scrollTop;
+  box.replaceChildren();list.replaceChildren();
+  $('count').textContent=new Set(matches.map(r=>r.s.id)).size+'명 · '+matches.length+'개 항목';
+  if(!matches.length){add(box,'p','일치하는 스킬이 없습니다.');return}
+  const row=matches.find(r=>r.key===chosen)||matches[0];chosen=row.key;
+  for(const {s,key,skill} of matches){
+    const b=add(list,'button',s.name+' · '+s.id);add(b,'small',skill.name);
+    if(s.key==='toki')add(b,'small',key===s.primary?'변신 전':'변신 후');
+    b.setAttribute('aria-pressed',String(key===chosen));
+    b.onclick=()=>{chosen=key;render()};
+  }
+  list.scrollTop=scroll;
+  const {s,key,skill:g,ids}=row;
+  add(box,'small',s.name+' · '+key);add(box,'h2',g.name);
+  add(box,'strong','코스트 '+g.cost[level]+'  ·  시전 거리 '+g.range+(g.duration?'  ·  '+g.duration+' 프레임':''));
+  if(g.choices){
+    add(box,'h3','선택 가능한 EX');
+    for(const key of g.choices)add(box,'p',data.skills[key].name+' · '+key);
+  }else{
+    const shots=g.events.filter(e=>e.phase==='release');
+    add(box,'h3','최상위 발동 '+shots.length+'회');
+    const scale=add(box,'div');scale.id='scale';
+    for(const e of shots){
+      const mark=add(scale,'i');mark.style.left=e.frame/g.duration*100+'%';
+      mark.title=e.frame+' 프레임';if(e.weight>=5000)mark.className='heavy';
+    }
+    add(box,'small','발동과 명중은 시점이 다를 수 있습니다. 가중치 100%는 기준 계수 전체를 의미합니다. 합계가 100%를 넘을 수 있습니다.');
+    table(box,['프레임','가중치','대상 오브젝트','속도'],shots.map(e=>{
+      const obj=g.entities[e.entity];
+      return [e.frame,e.weight/100+'%',(kinds[obj.type]||obj.type)+' #'+e.entity,obj.Speed??'—'];
+    }));
+    for(const [i,obj] of g.entities.entries()){
+      const tags=[];
+      for(const [field,label] of [['Radius','반경'],['Degree','각도'],['ExcludeRadius','제외 반경'],['FrameToHit','고정 명중 프레임'],['HitFrames','내부 판정 프레임']]){
+        if(obj[field]!=null)tags.push(label+' '+obj[field]);
+      }
+      if(obj.type==='ObbAreaEntity')tags.push('폭 × 높이 '+obj.Width+' × '+obj.Height);
+      if(tags.length)add(box,'small',(kinds[obj.type]||obj.type)+' #'+i+' · '+tags.join(' · '));
+      if(obj.events?.length)add(box,'p','하위 #'+i+' · 해당 오브젝트 기준 '+obj.events.map(e=>e.frame).join(', ')+' 프레임');
+    }
+    add(box,'h3','직접 연결된 효과 · Lv.'+(level+1));
+    for(const id of ids){
+      const ef=data.effects[id],kind=ef.types[level],params={...ef.fixed};
+      for(const [k,v] of Object.entries(ef.byLevel||{}))if(v[level]!=null)params[k]=v[level];
+      details(box,(names[kind]||kind)+' · '+ef.templates[level]+' · '+id,params);
+    }
+  }
+  add(box,'h3','연출 및 범위');
+  add(box,'p',!g.visual?'시각 자료 미확인':g.visual.cues.length?
+    [...new Set(g.visual.cues.map(c=>roles[c.role]||c.role))].join(' · '):g.visual.guide?'범위 가이드만 확인':'개별 연출 단서 미확인');
+  details(box,'범위, 조건, 하위 이벤트와 연출 시간 상세',g);
+}
+$('q').oninput=$('filter').onchange=$('level').onchange=render;
+render();
+</script>
+</html>
