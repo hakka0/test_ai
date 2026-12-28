@@ -6,8 +6,8 @@ import { exVisual } from './ex-effects.js';
 
 export const drills = {
   hibiki: {
-    label: '다중 포격',
-    detail: '반경 0.97칸의 포탄 5발이 차례로 떨어집니다. 겹치는 곳에서는 여러 번 맞습니다.',
+    label: '미사일 폭격',
+    detail: '미사일 5발이 0.1초 간격으로 착탄합니다. 각 폭발의 반경은 0.97칸입니다. 범위가 겹치면 중복 적중합니다.',
     targets: [
       [4, 3.6],
       [4, 2.65],

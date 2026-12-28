@@ -128,6 +128,61 @@ export function drawExArea(c, project, visual, t, pinned = false) {
   c.restore();
 }
 
+// Local origin is the nose. The clock runs backwards from each circle's
+// impact so the five projectiles have the same flight time at any play speed.
+function missile(c, remaining, index, height, still) {
+  const fall = still ? 0.38 : remaining / 0.44;
+  if (fall >= 1) return;
+  const offset = [95, 124, -116, -124, 132][index] ?? 95;
+  const rise = Math.min(192, height + 12);
+  const x = (u) => offset * u * (0.8 + 0.2 * u);
+  const y = (u) => -rise * u * (1.24 - 0.24 * u);
+  const scale = 1.08 - 0.26 * fall;
+  c.globalAlpha *= clamp((1 - fall) * 6);
+
+  // Sample the same curve behind the exhaust. No random state on replay.
+  for (let i = 0; i < 9; i++) {
+    const u = fall + (0.28 + i * 0.04) * scale;
+    c.beginPath();
+    c.arc(x(u) + Math.sin(i * 4 + index) * 3, y(u), 4 + i * 0.94, 0, tau);
+    c.fillStyle = `rgba(198,222,240,${(9 - i) * 0.045})`;
+    c.fill();
+  }
+  c.translate(x(fall), y(fall));
+  c.rotate(Math.atan2(offset * (0.8 + 0.4 * fall), rise * (1.24 - 0.48 * fall)));
+  c.scale(scale, scale);
+  c.lineJoin = 'round';
+  const part = (points, fill, outline = false) => {
+    path(c, points, true);
+    c.fillStyle = fill;
+    c.fill();
+    if (outline) {
+      c.lineWidth = 1.8;
+      c.strokeStyle = '#0b1830';
+      c.stroke();
+    }
+  };
+
+  const flame = 66 + Math.sin(fall * 37 + index) * 5;
+  flash(c, 0, -47, 21, '#ff8725');
+  part([[-5, -39], [-7, -50], [-3, -48], [0, -flame], [4, -51], [6, -53], [5, -39]], '#ff8026');
+  part([[-4, -40], [0, -flame + 5], [4, -40]], '#ffeba2');
+  part([[-3, -40], [0, -51], [3, -40]], '#fff');
+  for (const side of [-1, 1]) {
+    part([[4 * side, -25], [12 * side, -36], [12 * side, -43], [4 * side, -39]], '#ff4d45', true);
+  }
+  part([[-5, -36], [5, -36], [4, -42], [-4, -42]], '#526a89', true);
+  part([[0, 0], [-6, -12], [-6, -37], [6, -37], [6, -12]], '#f4fbff', true);
+  part([[2, -12], [2, -36], [5, -36], [5, -12]], '#98b2c9');
+  part([[0, 0], [-6, -12], [6, -12]], '#ff493d', true);
+  c.fillStyle = '#233451';
+  c.fillRect(-6, -32, 12, 6);
+  c.fillStyle = '#ffbd41';
+  c.fillRect(-6, -31, 12, 3);
+  c.fillStyle = '#ffffff';
+  c.fillRect(-4, -25, 2, 10);
+}
+
 function explosion(c, color, t, index) {
   const q = Math.sqrt(t),
     r = 12 + 54 * q;
@@ -345,28 +400,7 @@ export function drawExAction(c, project, visual, progress, staticMotion = false)
     }
   } else if (warning) {
     if (ex === 'hibiki') {
-      const fall = clamp(((1 - t) * visual.max) / 0.31),
-        x = fall * 50,
-        y = -fall * 168;
-      line(
-        c,
-        [
-          [x, y],
-          [x + 16, y - 56],
-        ],
-        '#ffae3a9e',
-        7
-      );
-      line(
-        c,
-        [
-          [x, y],
-          [x + 12, y - 42],
-        ],
-        '#fff4d2',
-        2
-      );
-      flash(c, x, y, 14, color);
+      missile(c, (1 - t) * visual.max, index, p.y, staticMotion);
     } else {
       arc(c, 0, -10, 27 * (1 - t) + 3, color, 3);
       flash(c, 0, -10, 12 + t * 18, color);
