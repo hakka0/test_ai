@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PC 학생 EX 통합 조회표</title>
+<style>
+*{box-sizing:border-box}body{background:#eef3f7;color:#192e45;font:15px/1.55 system-ui,sans-serif;margin:0;word-break:keep-all;overflow-wrap:anywhere}
+header{display:flex;align-items:center;justify-content:space-between;background:#142c46;color:white;padding:15px 3vw;border-bottom:4px solid #21b6aa}
+h1,h2,h3,p{margin:0}h1{font-size:21px}h2{font-size:23px}h3{font-size:16px;margin:21px 0 6px}header span{color:#bcdbed}
+main{display:grid;grid-template-columns:265px minmax(0,1fr);gap:18px;max-width:1320px;margin:18px auto;padding:0 2vw}
+aside,article{background:white;border-radius:14px;border:1px solid #d7e1ea;padding:18px;min-width:0}aside{position:sticky;top:12px;height:calc(100vh - 115px);display:flex;flex-direction:column;gap:9px}
+input,select,button{font:inherit;color:inherit;background:white;border:1px solid #c8d6e2;border-radius:8px;padding:9px 10px;max-width:100%}button,summary,select{cursor:pointer}
+#list{overflow:auto;min-height:100px}button{min-height:44px}#list button{width:100%;text-align:left;border:none}button:hover{background:#edf7fa}button[aria-pressed=true]{background:#daf1ee;color:#075952}
+small{display:block;color:#52687c;font-size:13px}#level,.right{float:right}#level{margin-left:12px}.label{color:#176663;font-weight:bold;font-size:13px}
+#info{clear:both}.stats{display:flex;gap:6px;flex-wrap:wrap;margin:13px 0}.stats div{padding:9px 13px;border:1px solid #e2eaf1;border-radius:9px;flex:1 0 auto;background:#f6f9fc}
+.desc{white-space:pre-line;padding:13px 16px;border-left:4px solid #139b94;background:#eaf8f6}.warn{color:#99430c;background:#fff4e2;padding:8px 12px;border-radius:7px;margin-top:8px}
+table{border-collapse:collapse;width:100%;font-size:14px}td,th{padding:6px;text-align:left;border-bottom:1px solid #e1e9ef}th{background:#f1f5fa}
+details{margin-top:10px}summary{color:#125886}pre{background:#f0f5f8;white-space:pre-wrap;overflow:auto;max-height:360px;padding:12px;font-size:13px}
+#bar{position:relative;margin:12px 3px;height:26px;background:#e7eef5;border-radius:6px}#bar i{position:absolute;top:3px;height:20px;width:4px;background:#087e78;border-radius:2px;transform:translateX(-2px)}
+#player{border-top:1px solid #d9e5ec;padding:12px 0 2px;margin-top:18px}video{width:100%;max-height:400px;background:#112439;margin:8px 0}#seek{background:#145972;color:white}#seek:disabled{background:#607589}
+#videoNote{margin-top:6px}.times{font-variant-numeric:tabular-nums;color:#37546b}
+</style>
+<header><h1>학생 EX 통합 조회표</h1><span>PC 기본형 81명　/　EX 82개</span></header>
+<main>
+<aside>
+<input type="search" id="q" placeholder="학생, 학교, 스킬, 효과 검색" aria-label="통합 검색">
+<select id="filter" aria-label="자료 필터">
+<option value="all">영상 순서 · 전체</option><option value="common">공용 효과 연결됨</option>
+<option value="new">개별 연출 없이 공용 연결</option><option value="missing">공용 키 미연결</option>
+<option value="gap">EX 클립 미확인</option><option value="diff">모션 길이 차이 1프레임 초과</option>
+<option value="special">스페셜 모션 보유</option></select>
+<small id="count"></small><div id="list"></div>
+</aside>
+<article>
+<select id="level" aria-label="EX 레벨"><option>Lv.1</option><option>Lv.2</option><option>Lv.3</option><option>Lv.4</option><option selected>Lv.5</option></select>
+<div id="title"></div>
+<div id="info"></div>
+<section id="player">
+<strong>영상 대조</strong>　<button id="seek" disabled></button>
+<input type="file" id="file" accept="video/*" aria-label="원본 영상 선택">
+<small id="videoNote">같은 영상을 선택하면 학생별 대표 시각으로 이동합니다. 파일은 이 기기에서만 열립니다.</small>
+<video id="video" controls hidden playsinline></video>
+</section>
+<div id="extra"></div>
+</article>
+</main>
+<script type="application/json" id="dataset">/*DATA*/</script>
+<script>
+const data=JSON.parse(document.getElementById('dataset').textContent);
+const $=id=>document.getElementById(id);
+const video=$('video');
+const stages={enter:'시작',loop:'유지',end:'종료',removed:'제거',apply:'적용'};
+const roles={ApplyEffect:'적용',CreationEffect:'생성',Effect:'일반',EndEffect:'종료',EndEffectAfterLoop:'반복 종료',
+ FireEffect:'발사',HitFleshEffect:'생체 피격',HitMetalEffect:'금속 피격',HitStoneEffect:'돌 피격',HitWoodEffect:'목재 피격',
+ LoopEffect:'유지',LoopEffectAfterCreation:'생성 후 유지',MissEffect:'빗나감',RemovedEffect:'제거',SkillEntity:'스킬 객체',SplashEffect:'폭발',StartEffect:'시작'};
+function put(parent,tag,text,cls){
+ const el=document.createElement(tag);el.textContent=text??'';if(cls)el.className=cls;parent.append(el);return el;
+}
+function raw(parent,title,value){
+ const d=put(parent,'details');put(d,'summary',title);put(d,'pre',JSON.stringify(value,null,2));
+}
+function table(parent,labels,rows){
+ const table=put(parent,'table');
+ [labels,...rows].forEach((row,i)=>{const tr=put(table,'tr');for(const val of row)put(tr,i?'td':'th',val)});
+}
+const stamp=n=>[Math.floor(n/60),n%60].map(v=>String(v).padStart(2,'0')).join(':');
+const unique=a=>[...new Set(a.filter(Boolean))];
+const entries=data.students.flatMap(s=>unique(Object.values(s.forms).flat()).map(key=>{
+ const skill=data.skills[key], cues=skill.visual?.cues||[], clips=skill.exClips;
+ const refs=unique(skill.effectIds.flatMap(id=>data.effects[id].common));
+ const common=refs.some(k=>data.commonVisuals[k].resolved);
+ const mode=s.key==='toki'?(s.primary===key?'변신 전':'변신 후'):'';
+ const search=[s.name,s.key,s.id,s.school,skill.name,key,...refs,...skill.description,...skill.shape].join(' ').toLowerCase();
+ const flags={all:true,common,new:common&&!cues.length,missing:refs.some(k=>!data.commonVisuals[k].resolved),
+  special:s.role==='스페셜',gap:!clips.length,diff:clips.length===1&&Math.abs(s.clips[clips[0]]*30-skill.duration)>1.02};
+ return {s,key,skill,cues,flags,mode,search};
+}));
+let current=entries[0],src;
+function seek(){
+ if(current&&video.readyState>=1)video.currentTime=Math.min(current.s.second,video.duration);
+}
+$('seek').onclick=seek;
+$('file').onchange=()=>{
+ const file=$('file').files[0];if(!file)return;
+ if(src)URL.revokeObjectURL(src);
+ $('seek').disabled=true;video.hidden=false;src=URL.createObjectURL(file);video.src=src;
+};
+video.onloadedmetadata=()=>{
+ $('seek').disabled=false;
+ $('videoNote').textContent=Math.abs(video.duration-data.evidence.durationSeconds)<1?
+ '대표 시각은 학생을 식별한 장면입니다. 시전 시작과 다를 수 있습니다.':'영상 길이가 다릅니다. 이전에 올린 30분 19초 영상을 선택하세요.';
+ seek();
+};
+video.onerror=()=>{$('seek').disabled=true;$('videoNote').textContent='영상을 열 수 없습니다. 브라우저에서 지원하는 원본 영상을 선택하세요.'};
+function render(){
+ const q=$('q').value.trim().toLowerCase(),level=$('level').selectedIndex;
+ const rows=entries.filter(r=>r.flags[$('filter').value]&&r.search.includes(q));
+ const list=$('list'),top=list.scrollTop,box=$('info'),extra=$('extra'),title=$('title');
+ for(const el of [list,box,extra,title])el.replaceChildren();
+ $('count').textContent=new Set(rows.map(r=>r.s.id)).size+'명 · '+rows.length+'개 항목';
+ $('player').hidden=!rows.length;
+ if(!rows.length){video.pause();put(box,'p','검색 결과가 없습니다.');return}
+ const before=current;current=rows.includes(current)?current:rows[0];
+ if(current!==before){video.pause();seek()}
+ for(const row of rows){
+  const b=put(list,'button');put(b,'small',stamp(row.s.second),'right');put(b,'b',[row.s.name,row.mode].join(' '));
+  put(b,'small',row.skill.name);b.setAttribute('aria-pressed',String(row===current));
+  b.onclick=()=>{current=row;video.pause();seek();render()};
+ }
+ list.scrollTop=top;
+ const {s,key,skill:g,cues,flags,mode}=current;
+ put(title,'div',[s.school,s.role,s.id,key].join('　·　'),'label');
+ put(title,'h2',[s.name,mode,' · ',g.name].join(' '));
+ const stats=put(box,'div','','stats');
+ const frames=g.events.filter(e=>e.phase==='release').map(e=>e.frame);
+ const clips=g.exClips.map(n=>n+' '+s.clips[n]+'초').join(' / ');
+ for(const [a,b] of [['영상 대표 시각',stamp(s.second)],['코스트',g.cost[level]],['시전 거리',g.range],['전투 시간',g.duration+' F · '+(g.duration/30).toFixed(2)+'초'],['EX 클립',clips||'미확인']]){
+  const item=put(stats,'div');put(item,'small',a);put(item,'b',b);
+ }
+ put(box,'p',g.description[level],'desc');
+ put(box,'h3','대상 및 범위　·　'+(g.shape.join(' / ')||g.targetLabel));
+ put(box,'small','SchaleDB의 대표 범위 또는 대상입니다. 세부 판정은 아래 객체별 자료를 확인하세요. 거리는 원본 단위입니다.');
+ put(box,'h3','전투 발동 '+frames.length+'회');
+ const bar=put(box,'div');bar.id='bar';
+ for(const f of frames){const mark=put(bar,'i');mark.style.left=100*f/g.duration+'%';mark.title=f+' F · '+(f/30).toFixed(2)+'초'}
+ put(box,'div',frames.join(' · ')+' F','times');
+ put(box,'small','시전 기준 초당 30프레임입니다. 발동과 실제 명중은 다를 수 있으며 하위 이벤트는 별도 시간을 씁니다.');
+ if(flags.diff)put(box,'p','모션 길이와 전투 시간이 1프레임 넘게 다릅니다. 두 기록을 따로 유지했습니다.','warn');
+ if(flags.gap)put(box,'p','독립 EX 동작을 확인하지 못했습니다. 컷신은 별도로 기록했습니다.','warn');
+ put(box,'h3','공용 효과 후보　·　Lv.'+(level+1));
+ const keys=unique(g.effectIds.map(id=>data.effects[id].common[level]));
+ if(keys.length)table(box,['효과 키','아이콘','파티클 단계'],keys.map(k=>{
+  const v=data.commonVisuals[k];
+  return [k,v.icon||'—',v.resolved?Object.keys(v.stages).map(n=>stages[n]).join(' · ')||'단계 없음':'참조 미연결'];
+ }));
+ else put(box,'small','이 레벨의 효과에 공용 키가 없습니다.');
+ put(box,'small','조건부 효과도 포함합니다. 등록된 모든 효과가 매번 발생하는 것은 아닙니다.');
+ put(box,'h3','개별 연출 단서 '+cues.length+'개');
+ put(box,'p',unique(cues.map(c=>roles[c.role]||c.role)).join(' · ')||'개별 단서 미확인');
+ $('seek').textContent=stamp(s.second)+'로 이동';
+ put(extra,'h3','판정과 출처 상세');
+ raw(extra,'모션별 길이 · 초',s.clips);
+ raw(extra,'대상 조건, 범위, 가중치, 하위 이벤트',{target:g.target,events:g.events,main:g.main,movement:g.movement,entities:g.entities});
+ const fx=g.effectIds.map(id=>{
+  const e=data.effects[id],params={...e.fixed};
+  for(const [k,v] of Object.entries(e.byLevel||{}))if(v[level]!=null)params[k]=v[level];
+  return {id,kind:e.types[level],template:e.templates[level],common:e.common[level],params};
+ });
+ raw(extra,'효과별 수치 및 연결 키 · Lv.'+(level+1),fx);
+ raw(extra,'공용 아이콘과 파티클 경로',Object.fromEntries(keys.map(k=>[k,data.commonVisuals[k]])));
+ raw(extra,'개별 연출 시점과 연결 객체',g.visual);
+ raw(extra,'SchaleDB의 범위와 타격 정보',g.wiki);
+ raw(extra,'자료 기준과 버전',{...data.evidence,source:data.source,revisions:data.revisions});
+ put(extra,'small','공개 자료에 기록된 원작 수치입니다. 오토체스 적용값과 다를 수 있습니다. 소환 유닛 상세와 미디어 파일은 포함하지 않습니다.');
+}
+$('q').oninput=$('filter').onchange=$('level').onchange=render;
+render();
+</script>
+</html>
