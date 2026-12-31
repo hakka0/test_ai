@@ -5,7 +5,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from build import roster
-from export import SOURCE, database, records
+from export import SOURCE, database, markdown, records
 
 DATA = json.loads(SOURCE.read_text(encoding='utf-8'))
 SKILLS = DATA['skills']
@@ -93,6 +93,16 @@ class EXReference(unittest.TestCase):
                          ['Dummy', 'Dummy', 'Dispel', 'Dispel', 'Dispel'])
         self.assertEqual(DATA['effects']['Yuuka_Ex01_Effect01']['byLevel']['Duration'],
                          [15000,15000,20000,20000,25000])
+
+    def test_github_view(self):
+        report = markdown(DATA)
+        self.assertEqual(report.count('\n## '), 144)
+        for group in SKILLS:
+            self.assertEqual(report.count(f'`{group}`'), 1)
+        self.assertIn('발동 10회 · 78, 82, 88, 93, 101, 107, 114, 120, 126, 130', report)
+        self.assertIn('선택 가능 기술', report)
+        self.assertEqual(report.count('변신 후'), 1)
+        self.assertEqual(report, (SOURCE.parents[3] / 'docs/PC-EX.md').read_text(encoding='utf-8'))
 
     def test_sqlite(self):
         with TemporaryDirectory() as root:

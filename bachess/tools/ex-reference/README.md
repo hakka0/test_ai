@@ -2,13 +2,20 @@
 
 [ex.json](ex.json)은 PC 학생 144명의 EX 조사 자료다. 학생 ID와 유닛 키로 연결하며, 발동 시점과 개별 효과를 조회하는 데 사용한다. 게임 번들, 시작 캐시, 전투 규칙과 모바일판은 이 파일을 읽지 않는다. PC에서 현재 사용하는 공격 수와 타이밍은 별도로 유지된다.
 
+## 바로 보기
+
+[GitHub에서 학생별 수치 조회](../../../docs/PC-EX.md) · [오프라인 파일 4종](../../../docs/PC-EX.zip)
+
+GitHub에서 ZIP을 열었을 때는 **Download raw file**을 누른다. 내려받은 파일의 압축을 풀고 PC-EX.html을 브라우저로 열면 학생 검색과 레벨 선택을 사용할 수 있다. 소스 폴더의 report.html은 내보내기용 템플릿이다.
+
 ## 조회 및 재생성
 
 이 디렉터리에서 Python 3.10 이상으로 실행한다. 검증과 원본 대조에는 Node.js 22.18 이상이 필요하다.
 
 ```sh
-python3 -B test_reference.py
 python3 -B export.py ../../../.tmp/ex
+cp ../../../.tmp/ex/PC-EX.md ../../../.tmp/ex/PC-EX.zip ../../../docs/
+python3 -B test_reference.py
 ```
 
 내보낸 폴더의 PC-EX.html은 네트워크 없이 검색할 수 있다. PC-EX.csv는 스킬 그룹당 한 줄이며, PC-EX.sqlite는 지역 시간축과 레벨별 효과를 조회할 때 사용한다. 출력 폴더에 같은 이름의 파일이 있으면 갱신한다.

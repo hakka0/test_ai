@@ -3,7 +3,9 @@ import argparse
 import csv
 import json
 import sqlite3
+from html import escape
 from pathlib import Path
+from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 SOURCE = Path(__file__).with_name('ex.json')
 SCHEMA = """
@@ -139,6 +141,73 @@ def overview(data):
                ', '.join(sorted({c['role'] for c in (skill['visual'] or {}).get('cues', [])}))]
 
 
+EFFECT_NAMES = {
+    'Damage': '피해', 'Accumulate': '누적', 'AccumulateDamage': '누적 피해',
+    'AccumulateDamageFromTargets': '대상 피해 누적', 'DamageByHit': '타격 시 피해',
+    'DamageOverTime': '지속 피해', 'ExtraStatDamage': '추가 능력치 피해',
+    'AmplifyDoTAdditionalTick': '지속 피해 추가 타격', 'AmplifyDoTReducePeriod': '지속 피해 주기 단축',
+    'Dispel': '해제', 'DispelLogicEffectTemplate': '특정 효과 해제', 'StatChange': '능력치 변화',
+    'FormConversion': '형태 전환', 'Heal': '회복', 'HealByHit': '타격 시 회복',
+    'HealOverTime': '지속 회복', 'Knockback': '밀치기', 'ReloadAmmo': '재장전',
+    'Shield': '보호막 부여', 'ShieldHeal': '보호막 회복', 'ShieldHealByHit': '타격 시 보호막 회복',
+    'StatusAdd': '상태 부여', 'StatusAddWithParameter': '상태 부여',
+    'StatusAddWithStringParameter': '상태 부여', 'Dummy': '보조 표식',
+    'SkillCostChange': '코스트 변화', 'ExtraSkillCostChange': '추가 코스트 변화',
+    'SkillCardCopyTarget': '카드 복사 대상', 'ChangeSkillCardToCopiedCard': '복사 카드 전환',
+    'ResetAutoUseRule': '자동 사용 규칙 초기화',
+}
+
+
+def markdown(data):
+    """GitHub renders this snapshot even if local HTML previews are disabled."""
+    rows = sorted(records(data), key=lambda row: row[0]['name'])
+    lines = ['# PC 학생 EX 스킬 조회표', '',
+             f"학생 {len(data['students'])}명 · EX 항목 {len(rows)}개",
+             '', '학생 이름은 브라우저의 **페이지에서 찾기**로 검색할 수 있습니다. '
+             '검색과 레벨 선택이 가능한 [오프라인 조회표 묶음](PC-EX.zip)을 내려받았다면 '
+             '압축을 풀고 **PC-EX.html**을 여세요.', '',
+             '공개 자료의 원본 수치입니다. 발동 프레임과 실제 명중 시점은 다를 수 있습니다. '
+             '효과 목록은 조건부 효과를 포함하며 현재 오토체스의 적용 값과 다를 수 있습니다.', '',
+             ' · '.join(f'[{s["name"]}](#{s["name"]})' for s in
+                        sorted(data['students'], key=lambda x: x['name'])
+                        if s['key'] in ('shiroko', 'mika', 'yuuka', 'hina', 'hibiki')), '']
+    last = None
+    for student, group, skill in rows:
+        if last != student['id']:
+            lines += ['## ' + student['name'], '']
+            last = student['id']
+        title = escape(skill['name'])
+        if len({tuple(slots) for slots in student['forms'].values()}) > 1:
+            title += ' · ' + ('기본 형태' if group == student['primary'] else '변신 후')
+        lines += [f"**{title}** · `{group}`", '']
+        if 'choices' in skill:
+            lines += ['선택 가능 기술 · ' + ' / '.join(escape(data['skills'][key]['name'])
+                        for key in skill['choices']), '']
+            continue
+        frames = [e['frame'] for e in skill['events'] if e['phase'] == 'release']
+        effects = [data['effects'][key] for obj in skill['entities']
+                   for a in obj.get('actions', []) for key in a['effects']]
+        levels = {}
+        for i in range(5):
+            names = sorted({EFFECT_NAMES[effect['types'][i]] for effect in effects})
+            levels.setdefault(', '.join(names), []).append(str(i+1))
+        lines += [f"- 코스트 Lv.1~5 · {' / '.join(map(str, skill['cost']))}",
+                  f"- 시전 거리 {skill['range']} · 전체 {skill['duration']}프레임",
+                  f"- 발동 {len(frames)}회 · {', '.join(map(str, frames))}"]
+        for names, nums in levels.items():
+            label = '1~5' if len(nums) == 5 else ', '.join(nums)
+            lines.append(f"- Lv.{label} · {names or '직접 연결 효과 없음'}")
+        lines += ['- ' + STATUS[visual_status(skill)], '']
+    return '\n'.join(lines)
+
+
+def bundle(directory):
+    with ZipFile(directory / 'PC-EX.zip', 'w') as archive:
+        for extension in ('html', 'csv', 'sqlite', 'json'):
+            name = 'PC-EX.' + extension
+            archive.writestr(ZipInfo(name), (directory / name).read_bytes(), compress_type=ZIP_DEFLATED)
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('directory', type=Path)
@@ -155,3 +224,6 @@ if __name__ == '__main__':
     template = SOURCE.with_name('report.html').read_text(encoding='utf-8')
     report = template.replace('/*DATABASE*/null', encode(data).replace('<', '\\u003c'))
     (args.directory / 'PC-EX.html').write_text(report, encoding='utf-8')
+    (args.directory / 'PC-EX.json').write_bytes(SOURCE.read_bytes())
+    (args.directory / 'PC-EX.md').write_text(markdown(data), encoding='utf-8')
+    bundle(args.directory)
