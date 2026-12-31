@@ -9,8 +9,9 @@
 <body>
 <header><div class="shell">
   <svg width="46" height="42" viewBox="0 0 52 46" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><path d="M5 39 25 5l12 20H23l-7 14zM27 39h19l-5-8H31Z"/><path stroke="#3fdcff" d="m2 20 45-8"/></svg>
-  <div><small>SCHALE &nbsp; / &nbsp; AUTO BATTLE</small><h1>EX 스킬 훈련장</h1></div>
-  <div class="tag"><label for="palette">공격 범위 색</label><select id="palette"><option value="default">스킬별</option><option value="ally">아군 예시</option><option value="enemy">적군 예시</option></select><b>PC</b></div>
+  <div><small>SCHALE &nbsp; / &nbsp; AUTO BATTLE</small><h1 id="heading">EX 스킬 훈련장</h1></div>
+  <div class="tag"><a id="mode" href="?pixel=1">도트 EX 81명</a>
+    <select id="direction" aria-label="도트 시전 방향" hidden><option value="auto">자동 방향</option><option value="1">정면</option><option value="4">후면</option><option value="0">좌전방</option><option value="2">우전방</option><option value="3">좌후방</option><option value="5">우후방</option></select><label for="palette">공격 범위 색</label><select id="palette"><option value="default">스킬별</option><option value="ally">아군 예시</option><option value="enemy">적군 예시</option></select><b>PC</b></div>
 </div></header>
 <main class="shell">
 <aside>
@@ -36,6 +37,7 @@
       <select aria-label="재생 속도" id="rate"><option value=".25">0.25×</option><option value=".5" selected>0.5×</option><option value="1">1×</option><option value="2">2×</option><option id="original" value="clip">EX 길이</option></select>
     </div>
     <div class="options">
+      <select id="variant" aria-label="훈련 조건" hidden></select>
       <label><input type="checkbox" id="pin" checked>범위 고정</label>
       <label><input type="checkbox" id="status" checked>상태 표시</label>
       <label><input type="checkbox" id="effects" checked>이펙트</label>
@@ -45,7 +47,7 @@
     </div>
   </div>
 </section>
-<footer>기체를 드래그해 범위와 타격 대상을 확인하세요. <span>기본 공격과 이동을 끈 1회 시전 훈련입니다. 노란 눈금은 EX 발동, 붉은 눈금은 시험탄 적중 시점입니다.</span></footer>
+<footer>드래그해 배치와 타격 대상을 확인하세요. <span id="labNote">기본 공격과 이동을 끈 1회 시전 훈련입니다. 노란 눈금은 EX 발동, 붉은 눈금은 시험탄 적중 시점입니다.</span></footer>
 </main>
 <script type="module" src="js/ex-lab.js"></script>
 </body></html>

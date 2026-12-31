@@ -501,3 +501,9 @@ footer span {
 .brief h2 {
   font-size: clamp(17px, 1.6vw, 22px);
 }
+#mode {color:#80f3e5;text-decoration:none;border:1px solid #6edbde70;border-radius:6px;padding:9px}
+#direction {color:white;background:#15344e;min-height:44px}
+#roster .avatar {
+  flex:none;width:52px;height:56px;image-rendering:pixelated;border-radius:10px;
+  background-color:#204364;background-image:var(--avatars);background-repeat:no-repeat;
+}

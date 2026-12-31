@@ -16,6 +16,14 @@ for (const def of DEFAULT_UNITS) {
   }
 }
 
+// Only the opt-in practice scene supplies generated steps. Never infer a
+// presentation from a student's name on a user-authored rule.
+export function registerPracticeSteps(skill, key) {
+  for (const rule of skill.rules) {
+    rule.steps.forEach((step, i) => presentations.set(step, key === 'aru' && i === 1 ? 'detonation' : key));
+  }
+}
+
 function matchesTeam(source, unit, team) {
   if (team === 'self') return unit === source;
   if (team === 'all') return true;

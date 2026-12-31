@@ -1,3 +1,12 @@
+# PC 도트 EX 훈련장
+
+기존 훈련장 상단의 **도트 EX 81명** 또는 `ex-lab.html?pixel=1#shiroko`로 엽니다. 토키의 장갑 전환과 변신 후 관통 사격을 별도로 선택합니다. 기본 룰과 메인 게임의 전투 밸런스는 유지합니다.
+
+- 방향 선택은 학생의 6방향 시트를 바꿉니다. 사격 방향과 범위는 시전자와 표적을 드래그해 조정합니다.
+- 코유키는 폭탄의 타격 수, 네루는 시작 체력, 유우카는 보호막 파괴 여부를 선택할 수 있습니다. 범위 색은 아군과 적군 시전을 구분합니다.
+- [성급별 엑셀·JSON·CSV·범위 그림](EX-Pixel-data.zip)은 [게임용 시트](../bachess/public/ex-pixel/) 및 [원본 참조 자료](EX-81.zip)와 함께 사용합니다.
+- [전투 수치와 PNG 설명](../bachess/tools/ex-forge/PACK.md)과 [데이터 내보내기](../bachess/tools/ex-forge/README.md)를 참고하세요.
+
 # PC EX 조회표
 
 [EX 스킬 참조 자료](../bachess/tools/ex-reference/README.md)의 조회표는 별도 내보내기 결과물이다. PC 메인 화면과 훈련장에는 진입 버튼을 추가하지 않았다.

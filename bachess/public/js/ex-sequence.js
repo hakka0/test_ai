@@ -338,13 +338,13 @@ export function drawSequence(c, project, v, t) {
     return;
   }
   if (style === 'drone') {
-    const q = shift(a, 60 + phase * 11, -62 - 13 * Math.sin((phase + t) * 1.7));
+    const q = shift(a, 60 + (v.pixel ? phase % 4 : phase) * 11, -62 - 13 * Math.sin((phase + t) * 1.7));
     if (warning || phase === 3) drone(c, q, color, t);
     if (warning) ray(c, point(q, target, Math.max(0, t - 0.28)), point(q, target, t), color, 5);
     return;
   }
   if (!warning) {
-    if (style === 'meteor') {
+    if (style === 'meteor' && (!v.pixel || phase === 10)) {
       const q = shift(target, 0, -125 * fade ** 5);
       ray(c, shift(q, -30, -115 * fade), q, color, 14 * fade + 1);
       drawClip(c, 'nova', color, q.x, q.y, t, 165);
@@ -383,7 +383,7 @@ export function drawSequence(c, project, v, t) {
     ray(c, a, point(a, target, t), color, 9 * t + 2);
     bolt(c, a, point(a, target, t), color, t);
   } else {
-    for (let j = 0; j < shots; j++) {
+    for (let j = 0; j < (v.pixel ? 1 : shots); j++) {
       const u = clamp(t * 1.7 - (j * 0.7) / shots);
       const start = shift(a, (j % 2 ? 1 : -1) * (style === 'twin' ? 23 : 7), 0);
       ray(c, point(start, target, Math.max(0, u - 0.24)), point(start, target, u), color, 4);

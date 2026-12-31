@@ -1,3 +1,6 @@
+import { registerPracticeSteps } from './rule-combat.js';
+import { pixelSkill } from './ex-pixel-rules.js';
+import { pixelIndex } from './ex-pixel-index.js';
 // Run the actual PC battle clock with stationary practice targets. Only the
 // selected EX can cast. Scrubbing rewinds by replaying the same 60 Hz steps.
 import { exPlans } from './ex-plans.js';
@@ -216,36 +219,63 @@ if (PC_MODE)
     if (exPlans[def.key] && !drills[def.key]) drills[def.key] = scenario(def);
   }
 
-export function formation(key) {
-  const { targets, allies = [] } = drills[key];
+export const pixelVariants = {
+  koyuki: ['폭탄 3타', '폭탄 10타', '폭탄 단타'],
+  neru: ['일반', '체력 40%'],
+};
+export const pixelDrills = {};
+const pixelSkills = new Map();
+if (PC_MODE) for (const [id, ref] of Object.entries(pixelIndex)) {
+  const def = DEFAULT_UNITS.find(d => d.key === ref.student);
+  const skill = pixelSkill(id);
+  registerPracticeSteps(skill, def.key);
+  pixelSkills.set(id, skill);
+  const drill = scenario({ ...def, skill });
+  if (id === 'toki') drill.label = '장갑 전환';
+  if (id === 'toki_armed') drill.label = '변신 후 · 관통 사격';
+  if (id === 'yuuka') Object.assign(drill, drills.yuuka);
+  const duration = Math.max(...skill.rules.map(r => r.steps.at(-1).atTick), Math.ceil(ref.duration * .84));
+  drill.last = Math.max(drill.last, duration + 60, ...skill.rules.flatMap(r => r.steps.flatMap(s =>
+    s.effects.filter(e => ['mark','periodic','aura','shield'].includes(e.kind)).map(e => s.atTick + Math.ceil(60*e.duration) + 36))));
+  pixelDrills[id] = drill;
+}
+
+export function formation(key, pixel = false) {
+  const { targets, allies = [] } = (pixel ? pixelDrills : drills)[key];
   return [key === 'yuuka' ? [4, 4.7] : [4, 6.25], ...targets, ...allies].map(([x, y]) => ({ x: x * CW, y: y * CH }));
 }
 
-export function training(key, star = 1, points = formation(key), debuff = false, breakShield = false) {
-  const def = DEFAULT_UNITS.find((u) => u.key === key);
+export function training(key, star = 1, points, debuff = false, breakShield = false, pixel = false, choice = 0) {
+  points ??= formation(key, pixel);
+  const drill = (pixel ? pixelDrills : drills)[key];
+  const base = pixel ? pixelIndex[key].student : key;
+  const def = DEFAULT_UNITS.find((u) => u.key === base);
   const units = points.map(({ x, y }, i) => {
-    const team = i > 0 && i <= drills[key].targets.length ? 1 : 0;
+    const team = i > 0 && i <= drill.targets.length ? 1 : 0;
     const [u] = buildTeamBattlers([{ def, star: i ? 1 : star, items: [], col: 0, row: 0, uid: i }], team);
     // No ordinary attacks or movement. Keep the real caster stats and rules.
     Object.assign(u, { x, y, atkCd: 100, range: 20, mana: i ? 0 : u.manaMax });
     if (i) {
       u.skill = { type: 'none' };
       u.maxHp = team ? 4000 : 1000;
-      u.hp = team ? u.maxHp : [780, 230, 510][i - drills[key].targets.length - 1];
+      u.hp = team ? u.maxHp : [780, 230, 510][i - drill.targets.length - 1];
       u.defense = 0;
     }
     return u;
   });
+  if (pixel) units[0].skill = pixelSkills.get(key);
   const caster = units[0],
     battle = new Battle(units);
   // Keep random EX variants reproducible when the time slider is scrubbed.
-  battle.ruleRandom = () => 0.42;
-  if (drills[key].injured) caster.hp = Math.round(caster.maxHp * 0.48);
+  const variant = pixel && key === 'koyuki' ? [1,0,2][choice] : pixel && key === 'neru' && !choice ? 1 : 0;
+  battle.ruleRandom = () => pixel && key === 'koyuki' ? [0.12,0.42,0.86][variant] : 0.42;
+  if (pixel && key==='neru' && choice) caster.hp = Math.round(caster.maxHp * .4);
+  if (drill.injured) caster.hp = Math.round(caster.maxHp * 0.48);
   if (debuff) caster.buffs.push({ stat: 'attack', adjust: -0.25, t: 2.5 });
   const events = [],
     visuals = [],
     log = [];
-  const last = key === 'yuuka' ? 444 : (drills[key].last ?? 156);
+  const last = key === 'yuuka' && !pixel ? 444 : (drill.last ?? 156);
   const shots = key === 'yuuka' ? (breakShield ? [74, 132, 171] : [74, 132]) : [];
   let frame = 0;
   function step() {
@@ -262,7 +292,7 @@ export function training(key, star = 1, points = formation(key), debuff = false,
         if (ev.previewFor == null && events.at(-1) !== frame) events.push(frame);
       }
       if (ev.type === 'hit' && ev.dmg > 0)
-        log.push({ name: '피해', amount: Math.round(ev.dmg), at: frame, unit: ev.u });
+        log.push({ name: '피해', amount: Math.round(ev.dmg), damage: ev.dmg, at: frame, unit: ev.u });
       if (ev.type === 'heal') log.push({ name: '회복', amount: ev.amt, at: frame, unit: ev.u });
       if (ev.type === 'shieldOn') log.push({ name: '보호막', amount: Math.round(ev.u.shield), at: frame, unit: ev.u });
     }
@@ -271,6 +301,7 @@ export function training(key, star = 1, points = formation(key), debuff = false,
   return {
     key,
     star,
+    variant,
     units,
     battle,
     caster,

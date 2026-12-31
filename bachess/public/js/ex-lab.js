@@ -1,12 +1,18 @@
+import { pixelIndex } from './ex-pixel-index.js';
+import { drawActor, loadPixelActor, pixelAction, pixelAreas, pixelStatus } from './ex-pixel-art.js';
 import { BOARD_H, BOARD_W, PC_MODE, DEFAULT_UNITS } from './data.js';
 import { exPlans } from './ex-plans.js';
-import { drills, training, formation } from './ex-lab-battle.js';
+import { drills as standardDrills, pixelDrills, pixelVariants, training, formation } from './ex-lab-battle.js';
 import { drawExAction, drawExArea, drawShield, drawStatus, exColor, teamRangeColors } from './ex-effects.js';
 import { drawArena, drawDrone, project, placement } from './ex-lab-stage.js';
 
 const $ = (id) => document.getElementById(id);
 const canvas = document.querySelector('canvas'),
   c = canvas.getContext('2d');
+const pixel = Boolean(globalThis.EX_PIXEL_FILES) || new URLSearchParams(location.search).get('pixel') === '1';
+const drills = pixel ? pixelDrills : standardDrills;
+const actor = id => pixel ? pixelIndex[id].student : id;
+const durationOf = id => pixel ? Object.values(pixelIndex[id].clips)[0] : exPlans[id]?.seconds;
 const icons = {
   yuuka: 'M20 3 34 9V19Q34 29 20 37Q6 29 6 19V9Z M20 9V29 M12 13 28 23 M28 13 12 23',
   aru: 'M20 2V13M20 27V38M2 20H13M27 20H38M20 6A14 14 0 1 0 20.01 6 M20 16A4 4 0 1 0 20.01 16',
@@ -15,6 +21,18 @@ const icons = {
   serina: 'M5 12H35V33H5Z M13 12V6H27V12 M20 16V29 M13.5 22.5H26.5',
 };
 const defs = Object.fromEntries(DEFAULT_UNITS.map((u) => [u.key, u]));
+if (pixel) {
+  defs.toki_armed=defs.toki;
+  $('mode').textContent='기존 훈련장';
+  $('mode').href='ex-lab.html';
+  if (globalThis.EX_PIXEL_FILES) $('mode').hidden = true;
+  $('direction').hidden=false;
+  $('palette').value='ally';
+  $('rate').value='1';
+  $('pin').checked=false;
+  $('heading').textContent='도트 EX 훈련장';
+  $('labNote').textContent='81명 · 토키 변신 전후 포함. 전투 수치는 오토체스 기준이며 방향 선택은 그림에만 영향을 줍니다.';
+}
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
 let key = 'hibiki',
   star = 1,
@@ -34,10 +52,11 @@ function play(value) {
   $('play').setAttribute('aria-label', value ? '일시정지' : '재생');
 }
 function fresh() {
-  return training(key, star, points, $('debuff').checked, $('break').checked);
+  return training(key, star, points, $('debuff').checked, $('break').checked, pixel, Number($('variant').value));
 }
 function reset(resume = true) {
   sim = fresh();
+  if (pixel && key==='koyuki') $('desc').textContent = drills[key].detail.replace(/\d+회/, sim.caster.skill.rules[sim.variant].steps.length+'회');
   sim.step();
   carry = 0;
   $('seek').max = sim.last;
@@ -61,12 +80,23 @@ function reset(resume = true) {
 }
 function select(id) {
   key = id;
-  points = formation(key);
+  points = formation(key,pixel);
   if (location.hash.slice(1) !== key) location.hash = key;
   $('title').textContent = defs[key].skill.name;
   $('kind').textContent = drills[key].label;
   $('desc').textContent = drills[key].detail;
-  const duration = exPlans[key]?.seconds;
+  if(pixel) {
+    const variants=pixelVariants[key] ?? [];
+    $('variant').hidden=!variants.length;
+    $('variant').replaceChildren(...variants.map((label,i)=>new Option(label,i)));
+    $('direction').onchange = render;
+    $('stage').textContent='시트 준비 중';
+    const selected=key;
+    loadPixelActor(key).then(()=>{if(key===selected)reset(!motion.matches)}).catch(()=>{
+      if(key===selected) $('stage').textContent='시트 불러오기 실패';
+    });
+  }
+  const duration = durationOf(key);
   $('original').disabled = !duration;
   $('original').textContent = duration ? 'EX ' + duration.toFixed(2) + '초' : 'EX 길이 없음';
   if (!duration && $('rate').value === 'clip') $('rate').value = '.5';
@@ -76,7 +106,7 @@ function select(id) {
     b.setAttribute('aria-pressed', b.dataset.key === key);
     if (b.dataset.key === key) b.scrollIntoView({ block: 'nearest' });
   }
-  reset(!motion.matches);
+  reset(!pixel && !motion.matches);
 }
 function frameText(text, x, y, color, size = 14) {
   c.font = '900 ' + size + 'px sans-serif';
@@ -113,7 +143,8 @@ function render() {
   const rangeMode = $('palette').value;
   const palette =
     rangeMode === 'enemy' ? [...teamRangeColors].reverse() : rangeMode === 'ally' ? teamRangeColors : null;
-  for (const v of visuals) {
+  if(pixel) pixelAreas(c,visuals,age,$('pin').checked,palette,still);
+  else for (const v of visuals) {
     if (!v.warning || (v.field && (age(v) >= 1 || $('pin').checked))) continue;
     const done = age(v) >= 1;
     if (!done || $('pin').checked) drawExArea(c, project, v, still ? 0.5 : Math.min(1, age(v)), done, palette);
@@ -123,7 +154,8 @@ function render() {
   for (const u of sorted) {
     const p = project(u.x, u.y);
     const cast = u === caster && !still && $('effects').checked ? active.findLast((v) => !v.field && !v.pulse) : null;
-    drawDrone(
+    if(pixel && u===caster) drawActor(c,sim,key,p,$('direction').value,still);
+    else drawDrone(
       c,
       p,
       u,
@@ -134,7 +166,8 @@ function render() {
     if (u.shield > 0) drawShield(c, p.x, p.y - 21, 43, still ? 0 : now);
   }
   if ($('effects').checked) {
-    for (const v of active) drawExAction(c, project, v, age(v), still);
+    if(pixel) pixelAction(c,key,active,age,still);
+    else for (const v of active) drawExAction(c, project, v, age(v), still);
     if (key === 'yuuka') {
       const a = project(sim.units[2].x, sim.units[2].y),
         b = project(caster.x, caster.y);
@@ -170,7 +203,10 @@ function render() {
       c.fillStyle = '#85f8ff';
       c.fillRect(p.x - 27, p.y + 5, 54 * Math.min(u.shield / u.maxHp, 1), 3);
     }
-    if ($('status').checked) drawStatus(c, battle, u, p.x, p.y - 64);
+    if ($('status').checked) {
+      if(pixel) pixelStatus(c,battle,u,p,u===caster,still);
+      else drawStatus(c,battle,u,p.x,p.y-64);
+    }
     if (u === caster || (!u.team && u !== caster))
       frameText(u === caster ? defs[key].name : Math.round(u.hp) + ' / ' + u.maxHp, p.x, p.y + 29, '#e6faff', 12);
     const changes = log.filter((e) => e.unit === u && frame - e.at < 48).slice(-3);
@@ -232,7 +268,7 @@ function animate(time) {
   if (playing) {
     const mode = $('rate').value;
     const speed =
-      mode === 'clip' ? (sim.frame < clipEnd ? (clipEnd - 1) / (60 * exPlans[key].seconds) : 1) : Number(mode);
+      mode === 'clip' ? (sim.frame < clipEnd ? (clipEnd - 1) / (60 * durationOf(key)) : 1) : Number(mode);
     carry += Math.min(100, time - previous) * 0.06 * speed;
     if (carry >= 1) {
       while (carry >= 1) {
@@ -309,15 +345,26 @@ function setupSearch() {
   $('query').oninput();
 }
 function setup() {
+  if (pixel) {
+    const atlas=globalThis.EX_PIXEL_FILES?.['avatars.png'] ?? 'ex-pixel/avatars.png?v=1';
+    $('roster').style.setProperty('--avatars','url("'+atlas+'")');
+    $('variant').onchange=()=>reset();
+  }
   for (const id of Object.keys(drills)) {
     const b = document.createElement('button');
     b.dataset.key = id;
-    b.style.setProperty('--ink', exColor[id]);
+    b.style.setProperty('--ink', exColor[actor(id)]);
     b.innerHTML =
       '<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="' +
-      iconFor(id) +
+      iconFor(actor(id)) +
       '"/></svg><span><b></b><small></small></span>';
-    b.querySelector('b').textContent = defs[id].name;
+    b.querySelector('b').textContent = defs[id].name + (id==='toki_armed'?' · 변신 후':'');
+    if(pixel) {
+      const thumb=document.createElement('div');
+      thumb.className='avatar';
+      thumb.style.backgroundPosition='0 -'+(pixelIndex[id].impact*56)+'px';
+      b.querySelector('svg').replaceWith(thumb);
+    }
     b.querySelector('small').textContent = defs[id].skill.name;
     b.title = defs[id].name + ' · ' + defs[id].skill.name;
     b.onclick = () => select(id);
@@ -335,7 +382,7 @@ function setup() {
   $('again').onclick = () => reset();
   $('seek').oninput = () => seek(Number($('seek').value));
   $('reset').onclick = () => {
-    points = formation(key);
+    points = formation(key,pixel);
     reset();
   };
   for (const name of ['status', 'effects', 'pin', 'palette']) $(name).onchange = render;
