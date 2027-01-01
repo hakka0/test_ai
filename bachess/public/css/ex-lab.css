@@ -521,7 +521,7 @@ footer span {
 .comparing .grade,.comparing label:not(:has(#repeat)),.comparing #palette,
 .comparing #variant,.comparing #original {display:none}
 .comparing canvas {cursor:default}
-.comparing #priorFrame,.comparing #nextFrame,.comparing #form {
+.comparing #priorFrame,.comparing #nextFrame,.comparing #clip,.comparing #form {
   padding:5px 10px;color:#165a84;border-radius:6px;background:#ebf6ff;
 }
-.comparing #form[hidden] {display:none}
+.comparing #clip[hidden],.comparing #form[hidden] {display:none}

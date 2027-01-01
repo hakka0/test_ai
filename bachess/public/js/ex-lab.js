@@ -1,3 +1,4 @@
+import { wholeClips } from './whole-frames.js';
 import { pixelIndex } from './ex-pixel-index.js';
 import { drawComparison, motionScene } from './ex-motion-view.js';
 import { image, drawActor, loadPixelActor, pixelAction, pixelAreas, pixelStatus } from './ex-pixel-art.js';
@@ -56,7 +57,7 @@ function play(value) {
   $('play').setAttribute('aria-label', value ? '일시정지' : '재생');
 }
 function fresh() {
-  if (comparing) return motionScene(key, motions[key][Number($('form').value)]);
+  if (comparing) return motionScene(key, motions[key][Number($('form').value)], $('clip').value);
   return training(key, star, points, $('debuff').checked, $('break').checked, pixel, Number($('variant').value));
 }
 function reset(resume = true) {
@@ -93,13 +94,19 @@ function reset(resume = true) {
   play(resume);
   render();
 }
-function refreshActor() {
+function refreshActor(keepTime = false) {
   const version = ++loadVersion;
   const normal = comparing ? motions[key][Number($('form').value)].key : null;
-  reset(false);
-  loadPixelActor(key, normal)
+  const resume = playing;
+  if (keepTime) play(false);
+  else reset(false);
+  loadPixelActor(key, normal, $('direction').value, $('clip').value)
     .then(() => {
-      if (version === loadVersion) reset(!motion.matches);
+      if (version !== loadVersion) return;
+      if (keepTime) {
+        render();
+        play(resume);
+      } else reset(!motion.matches);
     })
     .catch(() => {
       if (version === loadVersion) $('desc').textContent = '시트를 읽지 못했습니다. 학생을 다시 선택해 주세요.';
@@ -118,7 +125,7 @@ function view(showComparison) {
     comparing ? '기본 공격과 EX 동작 비교' : '전투 훈련장. 기체를 드래그해 배치를 변경합니다.'
   );
   document.querySelector('footer').textContent = comparing
-    ? '같은 방향에서 두 동작을 비교합니다. 기본 공격은 자체 주기로 반복하고, EX는 클립 길이에 맞춰 재생합니다. 눈금은 발사와 발동 시점입니다.'
+    ? '같은 방향에서 두 동작을 비교합니다. 왼쪽 동작은 자체 주기로 반복하고, EX는 클립 길이에 맞춰 재생합니다. 눈금은 발사와 발동 시점입니다.'
     : '시전자와 표적을 드래그해 배치를 바꿀 수 있습니다. 전투 수치는 오토체스 기준입니다.';
 }
 function select(id) {
@@ -132,11 +139,17 @@ function select(id) {
     const variants = pixelVariants[key] ?? [];
     $('variant').hidden = !variants.length;
     $('variant').replaceChildren(...variants.map((label, i) => new Option(label, i)));
-    $('direction').onchange = render;
+    $('direction').onchange = () => (wholeClips[key] ? refreshActor(true) : render());
+    $('clip').hidden = !comparing || !wholeClips[key];
+    $('clip').value = 'attack';
     $('form').value = '0';
     $('form').hidden = !comparing || motions[id].length === 1;
     if (comparing) {
-      $('desc').textContent = defs[id].name + '   /   ' + defs[id].weapon + '   ·   6방향   ·   동작별 32프레임';
+      $('desc').textContent =
+        defs[id].name +
+        '   /   ' +
+        defs[id].weapon +
+        (wholeClips[id] ? '   ·   전신 6방향   ·   30 fps' : '   ·   6방향   ·   동작별 32프레임');
     }
   }
   const duration = durationOf(key);
@@ -411,7 +424,7 @@ async function setup() {
       view(false);
       select(key);
     };
-    $('form').onchange = refreshActor;
+    $('form').onchange = $('clip').onchange = () => refreshActor();
     $('priorFrame').onclick = () => seek(Math.max(1, sim.frame - 2));
     $('nextFrame').onclick = () => seek(Math.min(sim.last, sim.frame + 2));
     view(comparing);

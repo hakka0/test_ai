@@ -1,3 +1,4 @@
+import { wholeClips, wholeFrame, wholeBattleFrame } from '../public/js/whole-frames.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -162,4 +163,39 @@ test('Separate 32-frame basic and EX strips stay in bounds across all forms', ()
   assert.equal(motions.shun.length, 2);
   assert.equal(motions.tsurugi.length, 2);
   assert.equal(motions.toki_armed[0].shots.length, 7);
+});
+
+test('Yuuka uses every full-body cell from each view, preserving firing and shield timing', () => {
+  const media = (name) => readFileSync(new URL('../public/ex-pixel/' + name, import.meta.url));
+  const entry = JSON.parse(media('motions.json')).yuuka[0];
+  const scene = motionScene('yuuka', entry);
+  assert.equal(scene.attack.total, wholeClips.yuuka.attack);
+  assert.deepEqual(scene.attack.releases, [19, 22, 26]);
+  assert.equal(scene.exLength, wholeClips.yuuka.ex);
+  const cells = new Set();
+  for (const [clip, count] of Object.entries(wholeClips.yuuka)) {
+    if (clip !== 'ex') assert.equal(motionScene('yuuka', entry, clip).attack.total, count);
+    for (let face = 0; face < 6; face++) {
+      const data = media(wholeFrame('yuuka', clip, 0, face).name);
+      assert.equal(data.toString('ascii', 8, 16), 'WEBPVP8L');
+      const size = data.readUInt32LE(21);
+      assert.equal((size & 16383) + 1, 2560);
+      assert.equal(((size >>> 14) & 16383) + 1, Math.ceil(count / 10) * 256);
+      for (let i = 0; i < count; i++) {
+        const { name, index, x, y } = wholeFrame('yuuka', clip, i + 0.5, face);
+        assert.equal(index, i);
+        assert.ok(x + 256 <= 2560 && y + 256 <= Math.ceil(count / 10) * 256);
+        cells.add([name, x, y].join());
+      }
+      assert.equal(wholeFrame('yuuka', clip, count, face).index, count - 1);
+    }
+  }
+  assert.equal(cells.size, 1188);
+  const s = practice('yuuka');
+  const release = s.caster.skill.rules[s.variant].steps[0].atTick;
+  const frame = (tick) => wholeBattleFrame('yuuka', 1, tick, release, scene.exTimes[0]);
+  assert.equal(frame(release).index, 42);
+  assert.ok(frame(release - 1).index < 42);
+  assert.match(frame(59).name, /idle-1/);
+  assert.equal(frame(59).index, 0);
 });

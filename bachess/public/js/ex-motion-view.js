@@ -1,5 +1,6 @@
 // Review both strips on the same 60 Hz clock. The normal attack has its
 // own 30 Hz preparation, shot events and exit, independent of EX releases.
+import { wholeClips, wholeFrame, drawWhole } from './whole-frames.js';
 import { pixelIndex } from './ex-pixel-index.js';
 
 export function attackClock(entry) {
@@ -25,13 +26,18 @@ export function attackClock(entry) {
   };
 }
 
-export function motionScene(key, entry) {
+export function motionScene(key, entry, clip = 'attack') {
   const ref = pixelIndex[key];
   const attack = attackClock(entry);
+  if (clip !== 'attack') {
+    attack.total = wholeClips[key][clip];
+    attack.releases = [];
+  }
   const exLength = Math.round(30 * Object.values(ref.clips)[0]) || ref.duration;
   const last = 1 + 2 * Math.max(attack.total, exLength);
   const exTimes = ref.events.map(([frame]) => (frame * exLength) / ref.duration);
   return {
+    clip,
     entry,
     attack,
     exTimes,
@@ -55,7 +61,7 @@ function text(c, txt, x, y, size, color, weight = 700) {
   c.fillText(txt, x, y);
 }
 
-function panel(c, x, label, caption, color, phase, progress, events, index, sheet, face) {
+function panel(c, x, label, caption, color, phase, progress, events, index, sheet, face, image, full) {
   const glow = c.createRadialGradient(x, 245, 12, x, 255, 246);
   glow.addColorStop(0, color + '34');
   glow.addColorStop(1, '#12274300');
@@ -76,7 +82,8 @@ function panel(c, x, label, caption, color, phase, progress, events, index, shee
   c.fillStyle = '#07132799';
   c.fill();
   c.imageSmoothingEnabled = false;
-  if (sheet.naturalWidth) c.drawImage(sheet, index * 88, face * 88, 88, 88, x - 176, 43, 352, 352);
+  if (full) drawWhole(c, image, full, x, 351, 314);
+  else if (sheet.naturalWidth) c.drawImage(sheet, index * 88, face * 88, 88, 88, x - 176, 43, 352, 352);
   text(c, phase, x, 414, 17, '#f0f8ff');
   c.fillStyle = '#456077';
   c.fillRect(x - 153, 438, 306, 4);
@@ -86,16 +93,24 @@ function panel(c, x, label, caption, color, phase, progress, events, index, shee
     c.fillStyle = at <= progress ? '#ffffff' : color;
     c.fillRect(x - 154 + 306 * at, 433, 2, 14);
   }
-  text(c, 'FRAME    ' + String(index + 1).padStart(2, '0') + '    /    32', x, 476, 13, color);
+  text(
+    c,
+    'FRAME    ' + String((full?.index ?? index) + 1).padStart(2, '0') + '    /    ' + (full?.count ?? 32),
+    x,
+    476,
+    13,
+    color
+  );
 }
 
 export function drawComparison(c, scene, key, direction, image) {
-  const { entry, attack, exLength, exTimes } = scene;
+  const { entry, attack, exLength, exTimes, clip } = scene;
   const elapsed = (scene.frame - 1) / 2;
   const face = direction === 'auto' ? 1 : Number(direction);
-  const time = elapsed && !(elapsed % attack.total) ? attack.total : elapsed % attack.total;
-  const phase =
-    time < attack.start ? '조준 준비' : time < attack.start + attack.length ? '기본 공격' : '자세 복귀';
+  const whole = wholeClips[key];
+  const time = !whole && elapsed && !(elapsed % attack.total) ? attack.total : elapsed % attack.total;
+  const action = { idle: '대기', run: '달리기' }[clip];
+  const phase = time < attack.start ? '조준 준비' : time < attack.start + attack.length ? '기본 공격' : '자세 복귀';
   const ex = Math.min(elapsed, exLength);
   c.save();
   c.fillStyle = '#102238';
@@ -109,15 +124,17 @@ export function drawComparison(c, scene, key, direction, image) {
   panel(
     c,
     210,
-    '기본 공격',
-    label,
+    action ?? '기본 공격',
+    action ? '전신  ·  30 fps' : label,
     '#56e4f4',
-    phase,
+    action ? '반복 재생' : phase,
     time / attack.total,
     attack.releases.map((t) => t / attack.total),
     attack.frame(time),
-    image('basic/' + entry.key + '.png'),
-    face
+    whole ? null : image('basic/' + entry.key + '.png'),
+    face,
+    image,
+    whole && wholeFrame(key, clip, time, face)
   );
   const exLabel =
     key === 'shimiko'
@@ -141,8 +158,10 @@ export function drawComparison(c, scene, key, direction, image) {
     ex / exLength,
     exTimes.map((t) => t / exLength),
     exFrame(ex, exLength),
-    image('actors/' + key + '.png'),
-    face
+    whole ? null : image('actors/' + key + '.png'),
+    face,
+    image,
+    whole && wholeFrame(key, 'ex', ex, face)
   );
   c.restore();
 }

@@ -1,5 +1,6 @@
 // The pixel lab keeps all media local. The downloadable HTML embeds exactly
-// the same PNGs as the Pages build. Decode only the selected actor in full.
+// the same images as the Pages build. Decode only the selected actor in full.
+import { wholeClips, wholeBattleFrame, wholePath, drawWhole } from './whole-frames.js';
 import { exFrame } from './ex-motion-view.js';
 import { pixelIndex, statusRows } from './ex-pixel-index.js';
 import { statuses, drawExAction, drawExArea, drawStatus } from './ex-effects.js';
@@ -15,17 +16,16 @@ export function image(name) {
   }
   return pictures.get(name);
 }
-export async function loadPixelActor(key, basic) {
+export async function loadPixelActor(key, basic, direction, clip) {
+  const face = direction === 'auto' ? (basic ? 1 : 4) : Number(direction);
+  const layers = wholeClips[key]
+    ? [wholePath(key, 'ex', face), wholePath(key, basic ? clip : 'idle', face)]
+    : ['actors/' + key + '.png'];
+  if (basic && !wholeClips[key]) layers.push('basic/' + basic + '.png');
+  if (!basic) layers.push('status.png', 'impact.png');
   for (const name of pictures.keys()) {
-    if (
-      (name.startsWith('actors/') && name !== 'actors/' + key + '.png') ||
-      (name.startsWith('basic/') && name !== 'basic/' + basic + '.png')
-    )
-      pictures.delete(name);
+    if (/^(whole|actors|basic)\//.test(name) && !layers.includes(name)) pictures.delete(name);
   }
-  const layers = ['actors/' + key + '.png'];
-  if (basic) layers.push('basic/' + basic + '.png');
-  else layers.push('status.png', 'impact.png');
   await Promise.all(layers.map((name) => image(name).decode()));
 }
 const layer = document.createElement('canvas');
@@ -71,8 +71,8 @@ export function pixelAreas(c, visuals, age, pinned, palette, still) {
 }
 
 export function drawActor(c, sim, key, p, direction, still) {
-  const sheet = image('actors/' + key + '.png');
-  if (!sheet.naturalWidth) return;
+  const whole = wholeClips[key];
+  const sheet = whole ? null : image('actors/' + key + '.png');
   const ref = pixelIndex[key];
   const attack = sim.visuals.find((v) => v.team === 'enemy')?.area;
   const dx = attack ? Math.cos(attack.heading) : 0,
@@ -94,7 +94,13 @@ export function drawActor(c, sim, key, p, direction, still) {
   c.fill();
   c.stroke();
   c.imageSmoothingEnabled = false;
-  c.drawImage(sheet, phase * 88, face * 88, 88, 88, Math.round(p.x - 70), Math.round(p.y - 123), 140, 140);
+  if (whole) {
+    // Keep the authored release frame on the simulation tick that grants the shield.
+    const tick = sim.caster.skill.rules[sim.variant].steps[0].atTick;
+    const frame = wholeBattleFrame(key, face, f, tick, ref.events[0][0]);
+    drawWhole(c, image, frame, p.x, p.y, 112);
+  } else if (sheet.naturalWidth)
+    c.drawImage(sheet, phase * 88, face * 88, 88, 88, Math.round(p.x - 70), Math.round(p.y - 123), 140, 140);
   c.restore();
 }
 
