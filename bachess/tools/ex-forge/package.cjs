@@ -5,8 +5,8 @@ const {buildSync}=require('esbuild');
 const base=resolve(__dirname,'../../public');
 const out=resolve(process.argv[2]);
 mkdirSync(out,{recursive:true});
-const files={};
-for(const sub of ['','actors/'])for (const name of readdirSync(join(base,'ex-pixel',sub))) {
+const files={motions:JSON.parse(read(join(base,'ex-pixel/motions.json'),'utf8'))};
+for(const sub of ['','actors/','basic/'])for (const name of readdirSync(join(base,'ex-pixel',sub))) {
   if(name.endsWith('.png'))files[sub+name]='data:image/png;base64,'+read(join(base,'ex-pixel',sub,name)).toString('base64');
 }
 const js=buildSync({absWorkingDir:base,entryPoints:['js/ex-lab.js'],bundle:true,format:'iife',minify:true,write:false}).outputFiles[0].text;

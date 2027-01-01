@@ -1,6 +1,6 @@
 // Export transparent board overlays and replay measurements from the PC engine.
 import { createRequire } from 'node:module';
-import { cpSync, mkdirSync, writeFileSync } from 'node:fs';
+import { readFileSync, cpSync, mkdirSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { join, resolve } from 'node:path';
 import { CW, CH, SKILL_MULT } from '../../public/js/data.js';
@@ -17,14 +17,16 @@ const dir = resolve(process.argv[2]);
 mkdirSync(join(dir,'ranges'),{recursive:true});
 const write = (path, value) => writeFileSync(join(dir,path),value);
 const entries = Object.entries(pixelIndex);
+const motions=JSON.parse(readFileSync(join(media,'motions.json'),'utf8'));
 const avatars = createCanvas(52,56*entries.length);
 const thumbs = avatars.getContext('2d');
 const data = {
-  version:1, forge:'0x0funky/agent-sprite-forge@6b4e565a14712af701d94acd13cdbbeb1633d14a',
+  version:2, forge:'0x0funky/agent-sprite-forge@6b4e565a14712af701d94acd13cdbbeb1633d14a',
   clock:{referenceHz:30, practiceHz:60, timeScale:.42, firstTick:1, minimumDelayTicks:6},
   board:{cols:8,rows:8, targetHp:4000, targetDefense:0, skillMultiplier:SKILL_MULT},
   media:{
-    actors:{cell:88,anchor:[44,77],frames:16,rows:['좌전방','정면','우전방','좌후방','후면','우후방']},
+    actors:{cell:88,anchor:[44,77],frames:32,rows:['좌전방','정면','우전방','좌후방','후면','우후방']},
+    basic:{cell:88,anchor:[44,77],frames:32,clock:'motions.json'},
     impact:{cell:64,frames:12}, status:{cell:24,frames:8,rows:statusRows}, common:{cell,frames,rows},
     ranges:{cell:160,columns:['ally','enemy'],attackColors:teamRangeColors},
   },
@@ -79,7 +81,7 @@ for(const [key,ref] of entries){
       while(s.frame<s.last)s.step();
       if(!results.length){
         data.skills[key]={name:d.name,nameEn:d.nameEn,school:d.school,weapon:d.weapon,reference:ref,
-          plan:{...exPlans[ref.student],label:pixelDrills[key].label},actor:path,impactRow:ref.impact,
+          plan:{...exPlans[ref.student],label:pixelDrills[key].label},actor:path,basic:motions[key],impactRow:ref.impact,
           rangeRows:overlays(key,s),skill:c.skill,results};
       }
       const steps=c.skill.rules[s.variant].steps;

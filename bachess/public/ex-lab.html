@@ -22,7 +22,9 @@
   <div class="grade"><span>성급</span><div id="stars"><button data-star="1" aria-pressed="true">★</button><button data-star="2">★★</button><button data-star="3">★★★</button></div></div>
 </aside>
 <section>
-  <div class="brief"><div><span class="ex">EX</span><h2 id="title"></h2><strong id="kind"></strong></div><p id="desc"></p></div>
+  <div class="brief">
+    <div id="views" hidden><button id="compare">동작 비교</button><button id="combat">EX 전투</button></div>
+    <div><span class="ex">EX</span><h2 id="title"></h2><strong id="kind"></strong></div><p id="desc"></p></div>
   <div class="scene">
     <canvas width="1680" height="1020" aria-label="EX 전투 훈련장. 훈련 기체를 드래그하면 배치를 바꿀 수 있습니다."></canvas>
     <div class="legend"><span>아군</span><span>표적</span></div>
@@ -37,6 +39,8 @@
       <select aria-label="재생 속도" id="rate"><option value=".25">0.25×</option><option value=".5" selected>0.5×</option><option value="1">1×</option><option value="2">2×</option><option id="original" value="clip">EX 길이</option></select>
     </div>
     <div class="options">
+      <button id="priorFrame" title="1/30초 뒤로" hidden>◀ 이전</button><button id="nextFrame" title="1/30초 앞으로" hidden>다음 ▶</button>
+      <select id="form" aria-label="기본 공격 형태" hidden><option value="0">기본형</option><option value="1">전환 후</option></select>
       <select id="variant" aria-label="훈련 조건" hidden></select>
       <label><input type="checkbox" id="pin" checked>범위 고정</label>
       <label><input type="checkbox" id="status" checked>상태 표시</label>

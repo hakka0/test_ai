@@ -507,3 +507,21 @@ footer span {
   flex:none;width:52px;height:56px;image-rendering:pixelated;border-radius:10px;
   background-color:#204364;background-image:var(--avatars);background-repeat:no-repeat;
 }
+#views[hidden] { display:none }
+#views {
+  float:right;gap:4px;background:#e8eff7;border-radius:9px;padding:3px;
+  margin-left:8px;
+}
+#views button {
+  font-weight:800;font-size:14px;border-radius:7px;min-height:38px;
+  padding:0 14px; color:#446179;
+}
+#views [aria-pressed=true] {color:white;background:#166ca3}
+.comparing .legend,.comparing #stage,.comparing #result,.comparing #reset,
+.comparing .grade,.comparing label:not(:has(#repeat)),.comparing #palette,
+.comparing #variant,.comparing #original {display:none}
+.comparing canvas {cursor:default}
+.comparing #priorFrame,.comparing #nextFrame,.comparing #form {
+  padding:5px 10px;color:#165a84;border-radius:6px;background:#ebf6ff;
+}
+.comparing #form[hidden] {display:none}

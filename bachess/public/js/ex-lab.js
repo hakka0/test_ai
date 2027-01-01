@@ -1,5 +1,6 @@
 import { pixelIndex } from './ex-pixel-index.js';
-import { drawActor, loadPixelActor, pixelAction, pixelAreas, pixelStatus } from './ex-pixel-art.js';
+import { drawComparison, motionScene } from './ex-motion-view.js';
+import { image, drawActor, loadPixelActor, pixelAction, pixelAreas, pixelStatus } from './ex-pixel-art.js';
 import { BOARD_H, BOARD_W, PC_MODE, DEFAULT_UNITS } from './data.js';
 import { exPlans } from './ex-plans.js';
 import { drills as standardDrills, pixelDrills, pixelVariants, training, formation } from './ex-lab-battle.js';
@@ -10,28 +11,31 @@ const $ = (id) => document.getElementById(id);
 const canvas = document.querySelector('canvas'),
   c = canvas.getContext('2d');
 const pixel = Boolean(globalThis.EX_PIXEL_FILES) || new URLSearchParams(location.search).get('pixel') === '1';
+let motions,
+  loadVersion = 0;
+let comparing = pixel && new URLSearchParams(location.search).get('view') !== 'combat';
 const drills = pixel ? pixelDrills : standardDrills;
-const actor = id => pixel ? pixelIndex[id].student : id;
-const durationOf = id => pixel ? Object.values(pixelIndex[id].clips)[0] : exPlans[id]?.seconds;
+const actor = (id) => (pixel ? pixelIndex[id].student : id);
+const durationOf = (id) => (pixel ? Object.values(pixelIndex[id].clips)[0] : exPlans[id]?.seconds);
 const icons = {
   yuuka: 'M20 3 34 9V19Q34 29 20 37Q6 29 6 19V9Z M20 9V29 M12 13 28 23 M28 13 12 23',
   aru: 'M20 2V13M20 27V38M2 20H13M27 20H38M20 6A14 14 0 1 0 20.01 6 M20 16A4 4 0 1 0 20.01 16',
-  hibiki: 'M9 5V16M20 2V13M31 5V16 M5 22 9 28 13 22 9 16Z M16 19 20 25 24 19 20 13Z M27 22 31 28 35 22 31 16Z M5 34H35',
+  hibiki:
+    'M9 5V16M20 2V13M31 5V16 M5 22 9 28 13 22 9 16Z M16 19 20 25 24 19 20 13Z M27 22 31 28 35 22 31 16Z M5 34H35',
   alice: 'M3 32 18 17 15 11 30 10 37 3 30 17 29 24 23 22 8 37ZM9 23 3 12 14 15M18 31 28 36 26 27',
   serina: 'M5 12H35V33H5Z M13 12V6H27V12 M20 16V29 M13.5 22.5H26.5',
 };
 const defs = Object.fromEntries(DEFAULT_UNITS.map((u) => [u.key, u]));
 if (pixel) {
-  defs.toki_armed=defs.toki;
-  $('mode').textContent='기존 훈련장';
-  $('mode').href='ex-lab.html';
+  defs.toki_armed = defs.toki;
+  $('mode').textContent = '기존 훈련장';
+  $('mode').href = 'ex-lab.html';
   if (globalThis.EX_PIXEL_FILES) $('mode').hidden = true;
-  $('direction').hidden=false;
-  $('palette').value='ally';
-  $('rate').value='1';
-  $('pin').checked=false;
-  $('heading').textContent='도트 EX 훈련장';
-  $('labNote').textContent='81명 · 토키 변신 전후 포함. 전투 수치는 오토체스 기준이며 방향 선택은 그림에만 영향을 줍니다.';
+  $('direction').hidden = false;
+  $('palette').value = 'ally';
+  $('rate').value = '1';
+  $('pin').checked = false;
+  $('heading').textContent = '도트 EX 훈련장';
 }
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
 let key = 'hibiki',
@@ -52,14 +56,25 @@ function play(value) {
   $('play').setAttribute('aria-label', value ? '일시정지' : '재생');
 }
 function fresh() {
+  if (comparing) return motionScene(key, motions[key][Number($('form').value)]);
   return training(key, star, points, $('debuff').checked, $('break').checked, pixel, Number($('variant').value));
 }
 function reset(resume = true) {
   sim = fresh();
-  if (pixel && key==='koyuki') $('desc').textContent = drills[key].detail.replace(/\d+회/, sim.caster.skill.rules[sim.variant].steps.length+'회');
+  if (pixel && !comparing && key === 'koyuki')
+    $('desc').textContent = drills[key].detail.replace(
+      /\d+회/,
+      sim.caster.skill.rules[sim.variant].steps.length + '회'
+    );
   sim.step();
   carry = 0;
   $('seek').max = sim.last;
+  if (comparing) {
+    $('ticks').replaceChildren();
+    play(resume);
+    render();
+    return;
+  }
   // Preflight the same deterministic scenario so the markers also reflect misses.
   const preview = fresh();
   while (preview.frame < preview.last) preview.step();
@@ -78,35 +93,65 @@ function reset(resume = true) {
   play(resume);
   render();
 }
+function refreshActor() {
+  const version = ++loadVersion;
+  const normal = comparing ? motions[key][Number($('form').value)].key : null;
+  reset(false);
+  loadPixelActor(key, normal)
+    .then(() => {
+      if (version === loadVersion) reset(!motion.matches);
+    })
+    .catch(() => {
+      if (version === loadVersion) $('desc').textContent = '시트를 읽지 못했습니다. 학생을 다시 선택해 주세요.';
+    });
+}
+function view(showComparison) {
+  comparing = showComparison;
+  document.body.classList.toggle('comparing', comparing);
+  $('compare').setAttribute('aria-pressed', comparing);
+  $('combat').setAttribute('aria-pressed', !comparing);
+  $('priorFrame').hidden = $('nextFrame').hidden = !comparing;
+  $('original').hidden = comparing;
+  if (comparing && $('rate').value === 'clip') $('rate').value = '1';
+  canvas.setAttribute(
+    'aria-label',
+    comparing ? '기본 공격과 EX 동작 비교' : '전투 훈련장. 기체를 드래그해 배치를 변경합니다.'
+  );
+  document.querySelector('footer').textContent = comparing
+    ? '같은 방향에서 두 동작을 비교합니다. 기본 공격은 자체 주기로 반복하고, EX는 클립 길이에 맞춰 재생합니다. 눈금은 발사와 발동 시점입니다.'
+    : '시전자와 표적을 드래그해 배치를 바꿀 수 있습니다. 전투 수치는 오토체스 기준입니다.';
+}
 function select(id) {
   key = id;
-  points = formation(key,pixel);
+  points = formation(key, pixel);
   if (location.hash.slice(1) !== key) location.hash = key;
   $('title').textContent = defs[key].skill.name;
   $('kind').textContent = drills[key].label;
   $('desc').textContent = drills[key].detail;
-  if(pixel) {
-    const variants=pixelVariants[key] ?? [];
-    $('variant').hidden=!variants.length;
-    $('variant').replaceChildren(...variants.map((label,i)=>new Option(label,i)));
+  if (pixel) {
+    const variants = pixelVariants[key] ?? [];
+    $('variant').hidden = !variants.length;
+    $('variant').replaceChildren(...variants.map((label, i) => new Option(label, i)));
     $('direction').onchange = render;
-    $('stage').textContent='시트 준비 중';
-    const selected=key;
-    loadPixelActor(key).then(()=>{if(key===selected)reset(!motion.matches)}).catch(()=>{
-      if(key===selected) $('stage').textContent='시트 불러오기 실패';
-    });
+    $('form').value = '0';
+    $('form').hidden = !comparing || motions[id].length === 1;
+    if (comparing) {
+      $('desc').textContent = defs[id].name + '   /   ' + defs[id].weapon + '   ·   6방향   ·   동작별 32프레임';
+    }
   }
   const duration = durationOf(key);
   $('original').disabled = !duration;
   $('original').textContent = duration ? 'EX ' + duration.toFixed(2) + '초' : 'EX 길이 없음';
   if (!duration && $('rate').value === 'clip') $('rate').value = '.5';
-  $('rate').title = 'EX 길이는 원본 클립 시간에 맞춰 시전 연출의 재생 속도를 바꿉니다. 시간 막대는 전투 시간입니다.';
+  $('rate').title =
+    'EX 길이는 원본 클립 시간에 맞춰 시전 연출의 재생 속도를 바꿉니다. 시간 막대는 전투 시간입니다.';
   $('breaker').hidden = key !== 'yuuka';
   for (const b of $('roster').children) {
     b.setAttribute('aria-pressed', b.dataset.key === key);
     if (b.dataset.key === key) b.scrollIntoView({ block: 'nearest' });
   }
-  reset(!pixel && !motion.matches);
+  if (pixel) refreshActor();
+  else reset(!motion.matches);
 }
 function frameText(text, x, y, color, size = 14) {
   c.font = '900 ' + size + 'px sans-serif';
@@ -120,6 +165,12 @@ function frameText(text, x, y, color, size = 14) {
 }
 function render() {
   c.setTransform(2, 0, 0, 2, 0, 0);
+  if (comparing) {
+    drawComparison(c, sim, key, $('direction').value, image);
+    $('seek').value = sim.frame;
+    $('clock').textContent = ((sim.frame - 1) / 60).toFixed(2) + ' / ' + ((sim.last - 1) / 60).toFixed(2) + 's';
+    return;
+  }
   c.drawImage(floor, 0, 0, 840, 510);
   const { battle, caster, frame, last, visuals, log } = sim;
   const now = frame / 60,
@@ -143,30 +194,33 @@ function render() {
   const rangeMode = $('palette').value;
   const palette =
     rangeMode === 'enemy' ? [...teamRangeColors].reverse() : rangeMode === 'ally' ? teamRangeColors : null;
-  if(pixel) pixelAreas(c,visuals,age,$('pin').checked,palette,still);
-  else for (const v of visuals) {
-    if (!v.warning || (v.field && (age(v) >= 1 || $('pin').checked))) continue;
-    const done = age(v) >= 1;
-    if (!done || $('pin').checked) drawExArea(c, project, v, still ? 0.5 : Math.min(1, age(v)), done, palette);
-  }
+  if (pixel) pixelAreas(c, visuals, age, $('pin').checked, palette, still);
+  else
+    for (const v of visuals) {
+      if (!v.warning || (v.field && (age(v) >= 1 || $('pin').checked))) continue;
+      const done = age(v) >= 1;
+      if (!done || $('pin').checked) drawExArea(c, project, v, still ? 0.5 : Math.min(1, age(v)), done, palette);
+    }
   c.restore();
   const sorted = [...sim.units].sort((a, b) => a.y - b.y);
   for (const u of sorted) {
     const p = project(u.x, u.y);
-    const cast = u === caster && !still && $('effects').checked ? active.findLast((v) => !v.field && !v.pulse) : null;
-    if(pixel && u===caster) drawActor(c,sim,key,p,$('direction').value,still);
-    else drawDrone(
-      c,
-      p,
-      u,
-      u === caster ? key : null,
-      still ? 0 : now,
-      cast ? { plan: exPlans[key], warning: cast.warning, t: age(cast), phase: cast.phase } : null
-    );
+    const cast =
+      u === caster && !still && $('effects').checked ? active.findLast((v) => !v.field && !v.pulse) : null;
+    if (pixel && u === caster) drawActor(c, sim, key, p, $('direction').value, still);
+    else
+      drawDrone(
+        c,
+        p,
+        u,
+        u === caster ? key : null,
+        still ? 0 : now,
+        cast ? { plan: exPlans[key], warning: cast.warning, t: age(cast), phase: cast.phase } : null
+      );
     if (u.shield > 0) drawShield(c, p.x, p.y - 21, 43, still ? 0 : now);
   }
   if ($('effects').checked) {
-    if(pixel) pixelAction(c,key,active,age,still);
+    if (pixel) pixelAction(c, key, active, age, still);
     else for (const v of active) drawExAction(c, project, v, age(v), still);
     if (key === 'yuuka') {
       const a = project(sim.units[2].x, sim.units[2].y),
@@ -204,8 +258,8 @@ function render() {
       c.fillRect(p.x - 27, p.y + 5, 54 * Math.min(u.shield / u.maxHp, 1), 3);
     }
     if ($('status').checked) {
-      if(pixel) pixelStatus(c,battle,u,p,u===caster,still);
-      else drawStatus(c,battle,u,p.x,p.y-64);
+      if (pixel) pixelStatus(c, battle, u, p, u === caster, still);
+      else drawStatus(c, battle, u, p.x, p.y - 64);
     }
     if (u === caster || (!u.team && u !== caster))
       frameText(u === caster ? defs[key].name : Math.round(u.hp) + ' / ' + u.maxHp, p.x, p.y + 29, '#e6faff', 12);
@@ -344,11 +398,26 @@ function setupSearch() {
   $('next').onclick = () => navigate(1);
   $('query').oninput();
 }
-function setup() {
+async function setup() {
   if (pixel) {
-    const atlas=globalThis.EX_PIXEL_FILES?.['avatars.png'] ?? 'ex-pixel/avatars.png?v=1';
-    $('roster').style.setProperty('--avatars','url("'+atlas+'")');
-    $('variant').onchange=()=>reset();
+    motions =
+      globalThis.EX_PIXEL_FILES?.motions ?? (await fetch('ex-pixel/motions.json?v=2').then((r) => r.json()));
+    $('views').hidden = false;
+    $('compare').onclick = () => {
+      view(true);
+      select(key);
+    };
+    $('combat').onclick = () => {
+      view(false);
+      select(key);
+    };
+    $('form').onchange = refreshActor;
+    $('priorFrame').onclick = () => seek(Math.max(1, sim.frame - 2));
+    $('nextFrame').onclick = () => seek(Math.min(sim.last, sim.frame + 2));
+    view(comparing);
+    const atlas = globalThis.EX_PIXEL_FILES?.['avatars.png'] ?? 'ex-pixel/avatars.png?v=2';
+    $('roster').style.setProperty('--avatars', 'url("' + atlas + '")');
+    $('variant').onchange = () => reset();
   }
   for (const id of Object.keys(drills)) {
     const b = document.createElement('button');
@@ -358,11 +427,11 @@ function setup() {
       '<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="' +
       iconFor(actor(id)) +
       '"/></svg><span><b></b><small></small></span>';
-    b.querySelector('b').textContent = defs[id].name + (id==='toki_armed'?' · 변신 후':'');
-    if(pixel) {
-      const thumb=document.createElement('div');
-      thumb.className='avatar';
-      thumb.style.backgroundPosition='0 -'+(pixelIndex[id].impact*56)+'px';
+    b.querySelector('b').textContent = defs[id].name + (id === 'toki_armed' ? ' · 변신 후' : '');
+    if (pixel) {
+      const thumb = document.createElement('div');
+      thumb.className = 'avatar';
+      thumb.style.backgroundPosition = '0 -' + pixelIndex[id].impact * 56 + 'px';
       b.querySelector('svg').replaceWith(thumb);
     }
     b.querySelector('small').textContent = defs[id].skill.name;
@@ -382,13 +451,14 @@ function setup() {
   $('again').onclick = () => reset();
   $('seek').oninput = () => seek(Number($('seek').value));
   $('reset').onclick = () => {
-    points = formation(key,pixel);
+    points = formation(key, pixel);
     reset();
   };
   for (const name of ['status', 'effects', 'pin', 'palette']) $(name).onchange = render;
   for (const name of ['break', 'debuff']) $(name).onchange = () => reset();
   const xy = (e) => ({ x: (e.offsetX * 840) / canvas.clientWidth, y: (e.offsetY * 510) / canvas.clientHeight });
   canvas.onpointerdown = (e) => {
+    if (comparing) return;
     const p = xy(e);
     const i = sim.units.findIndex((u) => {
       const q = project(u.x, u.y);
@@ -421,7 +491,7 @@ function setup() {
   };
   setupSearch();
   const initial = location.hash.slice(1);
-  select(Object.hasOwn(drills, initial) ? initial : 'shiroko');
+  select(Object.hasOwn(drills, initial) ? initial : comparing ? 'yuuka' : 'shiroko');
   window.addEventListener('hashchange', () => {
     const id = location.hash.slice(1);
     if (key !== id && Object.hasOwn(drills, id)) select(id);
@@ -430,5 +500,9 @@ function setup() {
 }
 let previous = performance.now(),
   clipEnd = 0;
-if (PC_MODE) setup();
+if (PC_MODE)
+  setup().catch((error) => {
+    $('desc').textContent = '훈련 자료를 읽지 못했습니다. 페이지를 다시 열어 주세요.';
+    console.error(error);
+  });
 else document.querySelector('main').textContent = 'PC에서 마우스로 사용할 수 있는 훈련장입니다.';
